@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795966709;
-	b=iA+i57Yx34JLkRMsG5KOuTTYfi8JfF1laFwZdWfQAicK+ieiQ7jSgChRl4ohc64DpwKu
-	 t5FUBM/D5ajbnkFAqn30cD7FQzK0p40e8N4Ke9td5EpIyeb5ayJNqI/+cj8vZwdn3hYxt
-	 7eSIFxeWMNwaHul4dHtT2h9C5aHIYhelaSxyeYg7ho4/sLiMgBEYeDNT1NLC7+WPXKbGF
-	 PgU3Zfpkka2/OBw50Rz2Yhe9jf8buCI8jgiIsw6/kXj2hgREZMLBRHNYOSnHFm9NdaBdx
-	 JitJxQgjXCCwRqq8thDEmbJYTuKwcAPHX5wR4c97ZnFPfJGrD4pGbEgB5cSSzzwwAdQ==
+	b=nMYBZnKA8uMBzBj5uGAA4N+fU+Q3fTbGqqVaukuX7T1WddVmGhrTk5e/n17kB14A7SiT
+	 SWOTU6b0OdZJqEVnxX0deNSCfNHrxZFB55ChjsXD9jyUMoNBe92g48tIdr2ioG3e9+Sti
+	 fMqU8asP9olgBtaIhWptfYRHtX3sKjPA0X7RI4ieQmpnJUFmOvqVOPjtCh+yddM8r5bSW
+	 u6Sm4dYrQPBhmg6ran/rKY8ZXyM6A43Q7l8U807xMm7fslNYr7LJyY6Cc+Z91+2Yw9buR
+	 TViRmMutJInyUV9jIo46mMfXreoIR6mTY6t/mWOgC6f4y02vP5PeKB/JEPAs84zuIkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795966709;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
@@ -14,85 +14,85 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=JIbmw46R9ZUZogqU1hTRS+NNwFDMw0BeUx7Bzi6Anv8=;
-	b=npoosC0zOiJBxL0oM+CTHurGKmqtbk2IUW727cGTcqfdY9O6eK4HikKwr/5FF9ZDoUDq
-	 uiCV4gQTU7tigCCGFBLdHtlBMUNDhD10yt3/vt8d8MkrT3l2JgUr26BPHiZD5oLnw/ooI
-	 qAiPxTjLcA7NmP0i5KgmLD38+zpSmcqI9+NzH1ii4rK+/pWNE2NTcJadUUiXm10obETPv
-	 SrUE4pb5vVlKHvldZ+EY8MnsYP9H0WWH45eJl20YbK2GB1WTRvzxIODmLLzMpWoQlWDdG
-	 0OP+JlVzMhSZRgzQZ4bEvbmJ72ztydt68eqRbquQJ+VbfU66q3DLMK3JlQqql24EKtg==
+	bh=TjnVagC0ob2+AyHObwUjsYBsAE9deDQehUZumaZ8qiY=;
+	b=15FSqtK6mPMO4an0T1I5AplhZz9YnRqfEkgS2t2iUGabOWshwdLoqsEj0MdpHycuNv90
+	 39qhQy6j96N/Enl4D8v+vyW2puC0WxxIg3jjpKR9/koyvdkdsrcoCMDQV/8ZjzXCGBjEh
+	 u/Vzi+jYtvO1Ykm6INFDWpBn2h0mH05rH/7s8usj/tPqFTy9xHCSGwaF02uzos3nbaV1t
+	 yWHc0JgG3gqbXyPiXm3r20AtRcuv29AO+yDyqIjXeIFDKt8gd10evRSC/9rxtyP6vlySY
+	 s8l+ZUhbAzU1uI6MJ9XVQ4g5/JXdYiKudSnDtQnuKfteni/U0H4lCQQOKljuLuoawng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NJ9N+sbS;
-	arc=none smtp.remote-ip=209.85.221.227
-Received: from mail-vk1-f227.google.com (mail-vk1-f227.google.com [209.85.221.227])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=aw4UcJP9;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99097606A33B
-	for <brcm80211@lists.linux.dev>; Sun, 29 Nov 2026 15:38:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99097606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3782606A686
+	for <brcm80211@lists.linux.dev>; Sun, 29 Nov 2026 15:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3782606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NJ9N+sbS
-Received: by mail-vk1-f227.google.com with SMTP id 71dfb90a1353d-5ece3ab2e91so3371730e0c.2
-        for <brcm80211@lists.linux.dev>; Sun, 29 Nov 2026 07:38:26 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=aw4UcJP9
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1243127a91.2
+        for <brcm80211@lists.linux.dev>; Sun, 29 Nov 2026 07:38:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795966705; x=1796571505;
+        d=1e100.net; s=20260707; t=1795966708; x=1796571508;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JIbmw46R9ZUZogqU1hTRS+NNwFDMw0BeUx7Bzi6Anv8=;
-        b=Imyot8L/aYBvRwttPsv6eIdORM8hpbyxyabzOzq1pTuD2EqazNzUP+jzaBNXL/Z/lc
-         cTAkzbZDIKPdjt9+zFBGNEUYQET3BsG1vPZIZVEJHaPwj9koejxFZnPO1hvjoEs3gwzP
-         8qOwMhRqntVxu+MUHzxWn8Umpqp93lOli/BctqI3sPZ3EKBdOS8oZYQK4njMYEqUah+o
-         Eh1LgxT1zwnT4VwiiPzbtsDAjUJU8Uq6i8qR3sT1im7zD/9ZTIdSkZuk09uXK9VqptC9
-         6TJrB+F0XZAUaYNjaYsRUWTTapZ3Jvnr1EyV3AajVJRrmbgBj976QSrdljuprNQ6qpqP
-         b35w==
-X-Forwarded-Encrypted: i=1; AL+hErGvNblnJpYwT6uB2V3gMcYxI5xlctE8SAP4RRG/1O8OmhXJJ/1p4FfTy0RL1gWY8Z5w740BJZLxrPY=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9/wzPQd52jL4WKxR0mOBQZyxT3SOKD0xkSBjk/3073RotuDTuA
-	oHZC+HnNaI2FRz+GV2Zjn9u2pYhpy/BTmzRjWi3FLtWqlZjOk5Ew8xdlvZRCieBFypPGwiyz/uE
-	sKY549k/I8YHsJymoJqvcqcrtmZAuvOQD487fPV2Mtr7iot6M0JJ8etkCMckJpLqVSTM8M5IZYe
-	uQrX22XrFULUWMmFnExDVCDkCsSDsJ4MRVmUJlhQN8bJqwdN/5eUaeyZuFq6E0zd5uT0tRKXVfQ
-	oGiXVi1mGDLYHmRT5WfLQ==
-X-Gm-Gg: AZFdTZe4AX8koSTFJJKAvb6kBQsTdif3106AMgw0bp/kb0dCP3a69I4/fx3FOoBsW7b
-	MtD31T59pRixFLmnl4GD7D44JLzwjtSmjtWNwOXWr2SEJ1Ebn3z5w9WWJT/Tse2YRRbXjg3fSjp
-	ms8zSoqQrIYsnFxbJi4mfaxkFnLpIzMjMxP3rw2e2ErtYMiAajl8VmuCHp9lX9DlyEn5XXB4aiQ
-	bcMB0sEH1D8tjwyj4xIk6NsXG7lHoH2v8QIy6ce9BT8YUJkSC4Vqw9/JZzj8ki+bIa04RPAD3oW
-	AEEWtuadWBKIm4Fa/plsD/CxR+/uz0+H7/nLzNIPIeaImNmnMNLjOQhUmlMrl4aUDhgAuEHCiyS
-	to6JMJl7IrDOGK9PYDb2a6yJHF/jO/A3yrpNLCDfkfjPH/oDZYS9aKgFDLMjooS40u1O4PBCQW8
-	MfRQVI1a+EPuE56MUOdBMtncxdzFLch1SqA29d1eA=
-X-Received: by 2002:a05:6122:c8b:b0:5ea:bda1:76a0 with SMTP id 71dfb90a1353d-5ee8aebc983mr17008229e0c.7.1795966705359;
-        Sun, 29 Nov 2026 07:38:25 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-99e6e1b27b8sm2517190241.18.2026.11.29.07.38.25
+        bh=TjnVagC0ob2+AyHObwUjsYBsAE9deDQehUZumaZ8qiY=;
+        b=EsxBbDD9Wiqa3HqSn4w4Kgd4f/N2q6te24cNs2Lb+UnZMIGBi9jMYmNsd/o8lOMYkj
+         wnVBnkbNSZrcyNcR0lP386Z1EU/fp48IO7tcO9edx0IS4BIaNIPVZVq6Esu+eUr8ApfC
+         5PEWvorCudJW6IrJpkk7OAyu8utXG4W0GQpri5hiptKJOuduDMlix9islyonmdYECVej
+         BAhEfFST7WHJ8iXJZ5mWffbFUZ8JBLb9SJLp7mruD2zw1ozayBeJELWD4CSWjeD24R0j
+         bSIruYATCNh+YhQZyQtEZviNrl76UmOjU3uPW117oSEKM7EFadFHFD3dGxSyi7/6Ks17
+         Zs/w==
+X-Forwarded-Encrypted: i=1; AL+hErF14v0V4pRrEDWFb3Nv5XDjxyZErKJvPtVxC+glXmiy9ohD0u6SL3WXwsKmFFU/13VZ02vNrFSBaYQ=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9xaeMaTl/0brfRcr4+dKnr8ij/N6R+4wWyu2DYVUqkEfKv+HEp
+	Zq9VcOTOkZeZN8/S9LFRe84TUNX4+mAyvT3XG09aR7y3whUEqoqPyZ/Dv6ztvBCmFLKmZ9odYkF
+	bHnJOmzo4+NHtiZNtaudJrnIankTHfu3VHqm2W1k/eXzy1sAdtVJbfaRMr91k7zjveFORrqDAF4
+	fYlY0QuZL+cWyVZ/yOLOS83bdgBxnr4y1kR8EmLJAbwIZg1Fgrt0SjF/PQL3Tm/6SQzTelhrR4J
+	3yf/89TIYZdVAW9efk4Fw==
+X-Gm-Gg: AZFdTZd7+YlbnbJx9aCpF7cBA9fc2MNaGd5RZ0/x2rcB+aZmLlL4X4FmAk14IiPAWGC
+	tZXBqRtKArC9hcZNEMA/JFumsVq+rOhVbUGEKVKhNh5cpYZIHdRIIxC76ioSsi9Nwqx8JqXZ21r
+	6y413gHFDmGQEzqM+6x8c4KijnqGz0nEIjeK2XCsVzF00ChCqoMx1oyUdrrjtSAC9XH5jH1Il0t
+	dzyJU8g8fRBVhKnpUISujQfKDRqUUH3dyY/gwaWNs23gyWUdspola9eK0qCqhdhdib2sGD7zoP8
+	Afl9ctA0MmHZoMr8SNIrScAbdgMeuTRgfb7tLUoHyQAwpE+K2VcakcyM61j0A1Xq7hwct3fLiZ1
+	184BEAUZWW+uc9PNCA8CrvSlZ/nDGYMY4zXoPCO0fvCaIaCc34OyKyXXQsj7Eq9MYGzYj80hr8z
+	I3q761+hmoL9RqONAKJ6VR6Vrh4bo0FST4zE47MQR74A==
+X-Received: by 2002:a17:90b:3843:b0:3b5:29e:11b3 with SMTP id 98e67ed59e1d1-3b5029e144emr13600184a91.61.1795966707765;
+        Sun, 29 Nov 2026 07:38:27 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41add899dsm20253049a91.3.2026.11.29.07.38.27
         for <brcm80211@lists.linux.dev>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 07:38:25 -0800 (PST)
+        Sun, 29 Nov 2026 07:38:27 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92101559a2bso154481776d6.3
-        for <brcm80211@lists.linux.dev>; Sun, 29 Nov 2026 07:38:25 -0800 (PST)
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92135a58c91so107965646d6.1
+        for <brcm80211@lists.linux.dev>; Sun, 29 Nov 2026 07:38:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1795966704; x=1796571504; darn=lists.linux.dev;
+        d=broadcom.com; s=google; t=1795966706; x=1796571506; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JIbmw46R9ZUZogqU1hTRS+NNwFDMw0BeUx7Bzi6Anv8=;
-        b=NJ9N+sbS3dpK7dGmyuf8kQ4pAhyWdjRX6NT8IrSsHY0taYccV+YvSs1+i/HfwfPgR2
-         pSWjo6en+P244z02lQh3XBfdZF2bD+vZMr5QZANpaHdWzTHhHl96JO4eAibw5Ma9Fshc
-         UiTcUweskEefcDrc6bMms2Am8G0oMKyIldEaU=
-X-Forwarded-Encrypted: i=1; AL+hErFZpj8Sbm5p+k29EJCw91mkXZ3bTt5NijWeImIONElRjhmGcqGhD8uSepxJlzI5xD+uyexSu823Zh4=@lists.linux.dev
-X-Received: by 2002:a05:6214:861f:b0:91e:9664:6e93 with SMTP id 6a1803df08f44-92134a95f76mr569730496d6.25.1795966704525;
-        Sun, 29 Nov 2026 07:38:24 -0800 (PST)
-X-Received: by 2002:a05:6214:861f:b0:91e:9664:6e93 with SMTP id 6a1803df08f44-92134a95f76mr569730006d6.25.1795966704010;
-        Sun, 29 Nov 2026 07:38:24 -0800 (PST)
+        bh=TjnVagC0ob2+AyHObwUjsYBsAE9deDQehUZumaZ8qiY=;
+        b=aw4UcJP9fo23gdY42u0QEcrTM/am6ajgtjdJ2IZFXh8cyS+KVM9E8ycEXUlRPmg6DB
+         d9VjzWOyKczCRT9HjXRghZKSezzxOu/T3bXLc6C+Ym8PEjUBz5A4fnUCeDmNu6y3FXPH
+         fT3AzCs4ZJB3GwcHhXu7BCch3D2nQCUXctvuo=
+X-Forwarded-Encrypted: i=1; AL+hErFcwwbyMfy8SaDp97wxpp3JcKSM1YFe1ZOM+Rvecv+SP9AD5BCwyI0Fb8lwv2Gty6fYLJaFYapLifY=@lists.linux.dev
+X-Received: by 2002:a05:6214:3d85:b0:921:3dda:a7a7 with SMTP id 6a1803df08f44-9213ddaa812mr539833396d6.5.1795966706694;
+        Sun, 29 Nov 2026 07:38:26 -0800 (PST)
+X-Received: by 2002:a05:6214:3d85:b0:921:3dda:a7a7 with SMTP id 6a1803df08f44-9213ddaa812mr539833146d6.5.1795966706352;
+        Sun, 29 Nov 2026 07:38:26 -0800 (PST)
 Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bfe82dsm268054636d6.0.2026.11.29.07.38.21
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bfe82dsm268054636d6.0.2026.11.29.07.38.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 07:38:23 -0800 (PST)
+        Sun, 29 Nov 2026 07:38:25 -0800 (PST)
 From: Arend van Spriel <arend.vanspriel@broadcom.com>
 To: Andre Eikmeyer <dev@deq.rocks>
 Cc: arend.vanspriel@broadcom.com,
@@ -105,12 +105,12 @@ Cc: arend.vanspriel@broadcom.com,
 	Janne Grunau <j@jannau.net>,
 	Aditya Garg <aditya.garg@linux.dev>,
 	Yossef Osman <Yossef.Osman@proton.me>
-Subject: Re: [PATCH wireless-next v3 3/6] wifi: brcmfmac: create and remove the AWDL interface
-Date: Sun, 29 Nov 2026 16:38:18 +0100
-Message-ID: <20261129153819.1017394-1-arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH wireless-next v3 5/6] wifi: brcmfmac: add vendor commands for AWDL
+Date: Sun, 29 Nov 2026 16:38:19 +0100
+Message-ID: <20261129153819.1017394-2-arend.vanspriel@broadcom.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261127124104.233236-4-dev@deq.rocks>
-References: <20261127124104.233236-4-dev@deq.rocks>
+In-Reply-To: <20261127124104.233236-6-dev@deq.rocks>
+References: <20261127124104.233236-6-dev@deq.rocks>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -123,10 +123,10 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Fri, 27 Nov 2026 13:41:01 +0100, Andre Eikmeyer <dev@deq.rocks> wrote:
-> Firmware with AWDL support creates an interface of type AWDL with
-> interface_create. The host gives the MAC address, the firmware
-> interface index 2 and the AWDL BSSID 00:25:00:ff:94:73.
+On Fri, 27 Nov 2026 13:41:03 +0100, Andre Eikmeyer <dev@deq.rocks> wrote:
+> AWDL election, peer discovery and services run in user space, the
+> firmware carries the AWDL frames and data. Add vendor commands of the
+> Broadcom OUI on the primary interface, described in vendor.h:
 
 [...]
 
@@ -134,64 +134,65 @@ On Fri, 27 Nov 2026 13:41:01 +0100, Andre Eikmeyer <dev@deq.rocks> wrote:
 > Tested-by: Aditya Garg <aditya.garg@linux.dev>
 > Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
 > ---
->  .../broadcom/brcm80211/brcmfmac/Makefile      |   3 +-
->  .../broadcom/brcm80211/brcmfmac/awdl.c        | 292 ++++++++++++++++++
->  .../broadcom/brcm80211/brcmfmac/awdl.h        |  53 ++++
->  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |   6 +
->  .../broadcom/brcm80211/brcmfmac/core.c        |  65 +++-
->  .../broadcom/brcm80211/brcmfmac/core.h        |   7 +
->  .../broadcom/brcm80211/brcmfmac/fweh.c        |  17 +
->  7 files changed, 434 insertions(+), 9 deletions(-)
->  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
->  create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
+>  .../broadcom/brcm80211/brcmfmac/awdl.c        | 726 +++++++++++++++++-
+>  .../broadcom/brcm80211/brcmfmac/awdl.h        |  64 +-
+>  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |   5 +-
+>  .../broadcom/brcm80211/brcmfmac/feature.c     |   6 +
+>  .../broadcom/brcm80211/brcmfmac/feature.h     |   5 +-
+>  .../broadcom/brcm80211/brcmfmac/vendor.c      |  82 ++
+>  .../broadcom/brcm80211/brcmfmac/vendor.h      |  97 +++
+>  7 files changed, 959 insertions(+), 26 deletions(-)
 
 [...]
 
+> +static void brcmf_awdl_remove_work(struct work_struct *work)
+> +{
+> +	struct brcmf_awdl *awdl = container_of(work, struct brcmf_awdl,
+> +					       remove_work);
+> +	struct brcmf_pub *drvr = container_of(awdl, struct brcmf_pub, awdl);
+> +	bool gone;
+> +
+> +	rtnl_lock();
+> +	wiphy_lock(drvr->wiphy);
+> +	/* After a STOP, a suspend or the detach there is nothing left */
 > +	spin_lock(&awdl->lock);
-> +	own = awdl->adding && ifp->ndev &&
-> +	      ether_addr_equal(ifp->mac_addr, awdl->mac);
-> +	late = !own && awdl->abandoned && ifp->ndev &&
-> +	       ether_addr_equal(ifp->mac_addr, awdl->abandoned_mac);
-> +	if (own) {
-> +		ifp->awdl = true;
-> +		strscpy(ifp->ndev->name, "awdl%d", IFNAMSIZ);
-> +		/* Keeps udev from giving it a name from the bus path */
-> +		ifp->ndev->name_assign_type = NET_NAME_PREDICTABLE;
-> +		awdl->ifp = ifp;
-> +		awdl->adding = false;
-> +		complete(&awdl->if_event);
-> +	} else if (late) {
-> +		awdl->abandoned = false;
-> +	}
+> +	gone = awdl->ifp && awdl->fw_removed;
 > +	spin_unlock(&awdl->lock);
+> +	if (gone && !brcmf_awdl_del(drvr))
+> +		brcmf_awdl_send_result(drvr, BRCMF_VNDR_EVTS_AWDL_STOPPED,
+> +				       -ENOLINK, NULL);
+> +	wiphy_unlock(drvr->wiphy);
+> +	rtnl_unlock();
+> +}
 
 [...]
 
-> +	if (awdl->ifp)
+> +	if (awdl->op != BRCMF_AWDL_OP_NONE)
 > +		return -EBUSY;
-> +	if (brcmf_awdl_ifidx_used(drvr)) {
-> +		bphy_err(drvr, "interface index %d is in use, no AWDL\n",
-> +			 BRCMF_AWDL_IFIDX);
-> +		return -EBUSY;
-> +	}
+> +	if (!awdl->ifp)
+> +		return -ENOENT;
 > +
 > +	spin_lock(&awdl->lock);
-> +	ether_addr_copy(awdl->mac, mac);
-> +	awdl->adding = true;
-> +	reinit_completion(&awdl->if_event);
+> +	awdl->op = BRCMF_AWDL_OP_STOP;
 > +	spin_unlock(&awdl->lock);
+> +	schedule_work(&awdl->ctrl_work);
+> +	return 0;
+> +}
 
-A retry is still allowed while an abandoned interface event can arrive.
-When the retry uses the same MAC, as it normally will, a late event from
-the first create matches "own" before "late" and is accepted as the
-retry's event.
+After an unsolicited removal sets fw_removed and queues remove_work,
+AWDL_STOP can still see ifp and queue ctrl_work. If remove_work gets the
+locks first, it sends AWDL_STOPPED(-ENOLINK), then ctrl_work consumes the
+accepted STOP and sends a second AWDL_STOPPED(-ENOENT).
 
-If the retrying interface_create returns an error, awdl->ifp is then left
-pointing at an unregistered interface. If it succeeds and sends another
-event, brcmf_add_if() may replace and free the first ifp while awdl->ifp
-still points to it. Please do not issue another create while abandoned is
-set, unless the two create generations can be distinguished independently
-of the MAC address.
+The driver state remains safe here, and the two events can be viewed as the
+unsolicited removal followed by the result of the accepted STOP. I leave it
+to you as I do not know whether user space can handle duplicate STOPPED
+events, or whether the pending STOP should be coalesced with the
+unsolicited-removal work (have remove_work consume pending STOP).
+
+You may add my acknowledgement in v4.
+
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 
 Regards,
 Arend
