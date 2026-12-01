@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110715;
-	b=hMNbh/8ISML397bDUIEuxzhZb0J/9v55DuRFB8GJGivrN7FEE/uHzYLbo33TFpwy3dXG
-	 tkA1ATn2o/v89If/2LNjOSpXHi6qV+jEOBhbbPbdlzZNkOLTFf8BpEXR5uTzEZHNXKBVK
-	 kpi8bEksm0whloERbYl73/jl63q6o65/JwtBJaio/fmR2RPMCoBJL9UnAhzm6fbqrRNy5
-	 mqxZtg11Si9rtHi/qyBl5KfwpbAbHuaUf3ZJuHx0lGtVvhkEXWp8jDZB5Q5X0i+W+BapA
-	 6cm/Lap1URTFyHwQD1uKrVxFWML9NXPIzDuyecqEACYhZVeypH2oMVaIisM9Zn/PaIQ==
+	t=1796116340;
+	b=F5BkYga5pRJ56HKd94qg2Xf4ANeApZl8HYkYLcBHID5ySKWRzacdVz/DeTIKRFy1Lww/
+	 ho/5I/ln0GBnb8rRdrdt+XY0FDXi+K9l49GfAPfvLPvtKjSAd3OIlqw84z7IbNsQbEnYW
+	 54ejDAJrjlqNY5ve3AEXM8AcTINEziEDWByHX4G4SmWtCnpdJFlywQxxI4ftMWmSl5QW9
+	 Zd37s69w5PA9t/ybOFASn675KkYt4n6Auk1p35/GgnpZSQ28Wo3eabNnyyCV+KZSIEFDl
+	 kaV5ZOLqcz0H8AryliG1KUlQG2BkV0VjSllbjg48xYa47JpYqTOjBTYHSjWYkiOtCiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110715;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=32VdYGfIOWk0GcWpPsmVZUjAlZd+TdaQenBABB7smoE=;
-	b=kxRuxrrUvXU4vB2cfm7GYx/hM30gqJVwc+yWz3nx+2SazHQSYkITrlF1y1EL8qFkFvkR
-	 d8YnUQvlOt838IVpCKzBG8furPLhRehuWnPtvIefkeVlca3ULGyilXzAYRveSqznTbeZE
-	 1uGKMEGtGaxGaLISUEj+U5mzTycJLdu1Y3IJ9mhffjOdcrrT0tZ1M7mbhY1VZQ1NBf9RS
-	 mKs5rbY7MkhvgfatQYcJE2Cd7fNc2Ukzg2GtIVgK7J1Xol899NIBFiREJu/N2lTOaryvD
-	 sNVaakWySBhr23lD2g0MIYr5t7fnheBcxeywiTPotnCfbQ0nCYDiqwRnpnixDvj09Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116340;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b2WBIYR4vw6Hv5C7gxVCZ9XULc218gFgH4DqTDTtBEY=;
+	b=FUzSLE8MCPuJTetifuMupBRHa6Rg9GbCA+F9gQSuOmbY0xWH4C3Ew/shgkjT52+3MukS
+	 9A/c7Tw81hKz9nOMLUJZgka7ppbFmTCO+jyqD2kHZ8ZIyzfJBxqf8VI7nylisK2tYumdb
+	 N+/FpE7786p3bjCA/4I3NM7Ul6VUONQSLm81rqMbxxZ1pkPgRSbXgBbRtuUJDyg4D7gW+
+	 hO2/SFv2/2G9t4KajfeQdyOLQJC+xk8dLRaLIFilxhQbX4noijE9rJLIqQYPjCRLpTgMz
+	 Mos59089DR6woYyV7uemE64MCU6/lSKxotPJRo+CDFcd/oyJWcvVN8ti5MdG3y607fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGLyG7eX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KgGkQinA;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59333606A327
-	for <brcm80211@lists.linux.dev>; Tue,  1 Dec 2026 07:38:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94C7606A31A
+	for <brcm80211@lists.linux.dev>; Tue,  1 Dec 2026 09:12:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C94C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGLyG7eX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADFBC1F0089A
-	for <brcm80211@lists.linux.dev>; Tue,  1 Dec 2026 07:38:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110714;
-	bh=32VdYGfIOWk0GcWpPsmVZUjAlZd+TdaQenBABB7smoE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KGLyG7eXb42VGBITTFFc7zU+G0nkHm9itVeSWi44mXEqo+tlj4AgfnyzVNC+769CN
-	 9yngdXr15iT+A0vEkJCn6rveDyeIS2li5FckKGFuQ9a/X732CYX3gumhEA5EPp/ebD
-	 +ar6yxcGp2G5nkHoLga5NdRJ0Q8vM6HDPMXcq00M0g8seAlsCOKSzcG8bELHAYJIBi
-	 4ZnSyDtHovuD20PGlotZiz+769tLRqoCDTkhg2+tNFlQYZG68DRH11FCefGOSbfxYv
-	 TLV3MhUCqC5rozG1JvvTw93mGAXo+bOXfuGhoXv9IsHG3o5PpTTSscJ/NnlPL9FzFw
-	 nug9tLQ8sufVw==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5bcdae234ecso7025019e87.3
-        for <brcm80211@lists.linux.dev>; Mon, 30 Nov 2026 23:38:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGAsHY84oBUK5MCPplfak2Imam4K20YEgW0e9hsDtKWaBVH+ITDyZSbVbFoCPDR8lM+0u+prjNcmR0=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8imfu/LCmKOvPe2R4TEdThkWL/06y1R0Y+gOiL/iByi/ZZDfua
-	A5E8FyPkoyvkYG6YE7XKj40UKRkJZPY+YnK4HNj6i+3rU00Z3nHFA9guN7Hhg/I7Tw2VQ/QeOas
-	GudcdADHztyaGRiM0zk4mfTyesdlFum4=
-X-Received: by 2002:a05:6512:6d0:b0:5c1:5bcc:befc with SMTP id
- 2adb3069b0e04-5c1bc7fb293mr10185441e87.38.1796110713459; Mon, 30 Nov 2026
- 23:38:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KgGkQinA
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385d8a00598so19975366eec.1
+        for <brcm80211@lists.linux.dev>; Tue, 01 Dec 2026 01:12:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796116339; x=1796721139; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b2WBIYR4vw6Hv5C7gxVCZ9XULc218gFgH4DqTDTtBEY=;
+        b=KgGkQinAxVAUVXVTcKjtTt95OLrkp3BaiRS8HIfOIabWt+1M6c2iXmtAY4LIdmSP1Z
+         zuqpgYnoLGYnjTk11fCedpAulZSJ7/TANf8Nd6JSllM7t8e4joHtQYdPtDRWFqUwKOly
+         nVUw2DItVXAHUyv/q2pZPKULqrpyJagmmag7RYMG+Wcm7tH2sJOEQMKOyJqqH2BFeIkn
+         aCtMg5W58zyueF+Y6hDu/vQPeoOVsjVQNEhkgBnH9lvI55f8844XStJsZsNqK1vQ+yLO
+         PqsSq1LReM/2MSglqwePYCZyZpmeD99JQmn72tlThrsThlOQ/w5yCZ5389jTcdde/QQi
+         VNbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796116339; x=1796721139;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b2WBIYR4vw6Hv5C7gxVCZ9XULc218gFgH4DqTDTtBEY=;
+        b=NE3Zr/lNrA0QwUm8hg/9Smz7labi5p3IM4WxdhElj7W97md+LrXfxV2DQILVzmfHZ1
+         nsjXLYLd1cl329p5OB65trKUQTp7tRBRpbLNYN0vtyEGQ8lWaa+9JyOa0thrhmwx9PVT
+         VwQ46BcVIHPyUVXGgwN3t9Qe3NGzsEx2hvKMuYTcgH+2Dv01MXlh2hNUfUCBqbduwL0Y
+         GThIEyhxisbSECsIPylQ0EF15DUp9QvWs03m+wNLms9uDYGi3nxQLyILqQ8xmx3HJqOo
+         6wndLAEBD/TLdoaid3UxczkAFjd681NI7dz8b0yDBsDWUYjzdKjeZ2GLQETgOay5hOI+
+         eYlA==
+X-Forwarded-Encrypted: i=1; AL+hErFHaYGtV64iv0Yh2nbk2DErKr9HOsSpekuawOYXs8YSbA5okF0MQHWfUI5m0aL1iteXu5pSs2So3oM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+52/Qy5WGiLKPrtQJb823JG5tM4+EP/ElYaiJnHe9boZz9sNfa
+	enoHsExaBMEHaXmQaaX6mkkhS6CzOixdHXd9kzwhaxasN90D28qyOeX5
+X-Gm-Gg: AZFdTZc1LuVKDRQJ2l7HhxobrBOlibmaIK8U2eh5EwBT6MxYUJTTAIzmHFMFF30iZEM
+	iNbve/9birQ0MvmpRnYjRmwIZCYos47u48815DrjIRMxfi81wLNCZhGOhvOrJg5r2PvITqq7KVY
+	aOvaADOmIK2FxmDE/JD+GrqotkvAxMQvHx7siIFuk29yEXQi8SbVJs8Xw+CBlImbUsa3bh0DI0U
+	kEvs9DVkLQ0RSCLvIzGPQ0PDVPLawqKoQG3U/hcYTVtcXrE2Ev2GZegpcGXfiAHKwP5Yvi3muyH
+	7+GbXcHlmXeQr5M+7uhvZtnO4iZMz54a79CcByg3a3Fy9dr1SPkj6MZFlho4CdS2GQ0EiC402j4
+	aHHA7GdvbcixQ/y3yfxpN34ZOV4IbPGGOzuFYNnCN4D+mFgU8MYfgWoXNiBxTqoZp/uRf3TV7mS
+	L7dCxJ/GDftj3P57BawsAG7nXiOvHI+L6FQxrI9+KB4LBeFyQIC/uNEMyUkggvt/hB3obbUjW33
+	RX011Cp8nes7H61DkByldmwjueq5YODTeWBVXCYugI1P/RikG4HQX3FBh3izG8/jtzzaO6lxxC8
+	jKDLvIpTT0cZ2sZg1XqNp5YZQjXX146GQXmxA7JUlOpYXbfNtpI6hA==
+X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr32867679eec.11.1796116339017;
+        Tue, 01 Dec 2026 01:12:19 -0800 (PST)
+Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm107323886eec.28.2026.12.01.01.12.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:12:18 -0800 (PST)
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com
+Subject: [PATCH wireless 0/2] wifi: brcmfmac: check a glom length and a ring index from the device
+Date: Tue,  1 Dec 2026 17:12:13 +0800
+Message-Id: <20261201091215.3661018-1-maoyixie.tju@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -59,47 +95,28 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 08:38:21 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=mnvWW-r4i9HSCuxQ-KvXXvLL9cbekiup5MtxG44mzMQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qa-AWtLDGEa4QPAed8cOSMM2SgLMAczszMs8OaKpNRLNixPHNclOyYa5A
-Message-ID: <CAD++jL=mnvWW-r4i9HSCuxQ-KvXXvLL9cbekiup5MtxG44mzMQ@mail.gmail.com>
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: pcie: Do not leak Apple
- board type strings
-To: arina.kharlamova@mbzuai.ac.ae
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>, Hector Martin <marcan@marcan.st>, 
-	=?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, Kalle Valo <kvalo@kernel.org>, 
-	linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
-	brcm80211-dev-list.pdl@broadcom.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:56=E2=80=AFPM Arina Kharlamova via B4 Relay
-<devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org> wrote:
+These patches add two checks on values that the device sends. Patch 1
+rejects an SDIO glom descriptor whose lengths add up to more than
+U16_MAX. Patch 2 rejects a D2H ring write index at or above the ring
+depth on PCIe.
 
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->
-> brcmf_pcie_prepare_fw_request() builds the Apple board type strings with
-> devm_kasprintf() on the PCI device. The function runs at probe, on every
-> bus reset (firmware crash recovery or a write to the debugfs "reset"
-> file) and on every resume that has to re-probe the chip.
-> Each call adds up to five more strings to the devres list of the PCI
-> device, and they are only freed when the driver is unbound.
->
-> The strings only depend on the board settings, which come from DT,
-> ACPI or DMI, and on the OTP data, so build them once with kasprintf(),
-> keep them in brcmf_pciedev_info, and free them together with it.
->
-> Fixes: 6bad3eeab6d3 ("wifi: brcmfmac: pcie: Perform firmware selection fo=
-r Apple platforms")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Both bugs were found with a CodeQL-based static analysis tool that we
+are developing. Each bug was reproduced in a userspace harness under
+AddressSanitizer. Not tested on hardware. Compile-tested with W=1 on
+next-20261116.
 
-The patch looks good, makes the kernel a better place so:
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+I used an LLM to help write the harnesses and these patches.
 
-Yours,
-Linus Walleij
+Maoyi Xie (2):
+  wifi: brcmfmac: sdio: reject glom chains longer than U16_MAX
+  wifi: brcmfmac: msgbuf: reject an out-of-range D2H ring write index
+
+ .../wireless/broadcom/brcm80211/brcmfmac/commonring.c    | 8 ++++++++
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c  | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+
+-- 
+2.34.1
+
