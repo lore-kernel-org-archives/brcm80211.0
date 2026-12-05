@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796488061;
-	b=XIIP2oscNOSiBfVo2BzmrBEVB2fwHXVTo35Kva+w1z8BsNj1OSPGoHST1gWY4Fph15UP
-	 KOZ5FhVesgYS7+Rb3nBbFW7pWntF1OkYZym1LeQ5+CQNCfKt5VdywmXw4RgoIA6SCgNEZ
-	 eIMR1EcRJO+fPtrEJWuDq1/CqZToiy9sKrKbfoIAv9yjUl2pBXUUC/bMKl/xQmRMZiHBm
-	 sXKazhmLQobo0VBP/2WEU4vQHpeQXeIS2mKkoefrAJcSxuA2AmU7atekBtX9WIVudoi4F
-	 bL3VPXz7pbNC/IP71vhP3dg5jg7/To1m0/6zSXNKf7NDFeEMj3x3DSlFnA5jaAzeETA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-	b=146e/svrCrxSzl+idOAg3BeWlNXIkje5M0T0jAA16wMqrqqK0nyC7C0O8Rr7+kM/snNm
-	 CvvWfZdOgTq/Y1ntOTyJUOm56S+l7nc/YTePw/jeSzQzpPB3p8kbENFC34VMlgkps51/g
-	 D543LLw+c51YOVA5ZaHV0OJ3m5K1hLMQWZHE+oZqKkQKZjj1zPE6Ox+MbFsWuWAUKdsgl
-	 CuyX2gcOIJbS1J/EfKBH/NJJXTvd9cK/rUvBZxdyb16+QEPRsPg4Z7PirlSsds3cpyrJP
-	 +Jg20NPw4X+9RdvlM2NA340eQbQuzCWEJZ5H9fybqTeQryeMh3wfEJItI+uxaja1Dcw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gcfs9fh9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
-Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B606606A31F
-	for <brcm80211@lists.linux.dev>; Sat,  5 Dec 2026 16:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B606606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gcfs9fh9
-Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-4b28d7c729fso1586764b6e.0
-        for <brcm80211@lists.linux.dev>; Sat, 05 Dec 2026 08:27:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796488060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cWpbURaJq6IEDXX8gD5FJcWyk23xO9cgjtrKwvhPmyOxHaSPclejGNI5xSSoUuVad4
-         StGvvnsFa3PDBXVsbPKZPrZ8RLMaJVq7PHCsXCcNvk1kQov2rI6EnOhHBYbr2V3NQo5b
-         YO4v+JI+eP3Cc0jFt6KbHdvVGJiTCtHxGNk7Hf9hEOjZlT3+JSt3ycDnP6dvzxINKpUU
-         VtEECkfywMVwwHxkaWtaX3pxhMYzw7EIsi/F28Na07txkfXoqGm9XzRvx7b1N21k7Suv
-         pybQzvYpJAl3JXvQG72ODumaP4+VK9ZqV+UWxx2HsHpeatIMKuBabJ69FAX6HzYNz9R2
-         MyuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-        fh=lbtlvYjZiqndf0RvH2VvS4oyvHNGhDu9m6DrycFX75o=;
-        b=a75nOHgGnFGKzwCpDnZj5bKWEa+N9PC33RWhD1CpTclqDDEP4b+xZ4mzoWVGI3JdAw
-         UKgiNUgX9wDBAXdK6qTfHm9SsnLYcmZrnP6CxHLAOWreFELmvARli+xEpMHZ+c5uFGjU
-         iNoUVh5XgwHDhTha2gHtP1cZc7YuDmWb8Rdnk7zLCsTW/2R6QwpZNqZLZ7DRpbOaaHZ4
-         7VidObrHXgKMD8g8exhdOMA+bViU+V5vOwcpO3AAemZYrTrTovMmHSfc/8+u7vUmFNwa
-         v1gI/1s+laKB+W2dbkIbXvMJYCFLO9z8cO8IjtpBojMuGQO33MbT1uCRs+RfHsoVH6US
-         ebtQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796489387;
+	b=eTzCuxbqLeH6ug5F8uv0csBNAhFFvRAUfQshnSbrUEvbuWBPUhJMViLyP2tofgvHQTIw
+	 L/lp0rOF2wI5mrZZSJ4BJYSlAYjiHb5i700x03wPGzkBNhMgXIPbI8CUFSVPkSGEDkBvN
+	 yCnElvolpH8UWYxScFUko6kBSs7miUp0K8ZuzB64gAIiZpnQRonHvjy/eqZ7tJA8Z0FqQ
+	 uP0yVxRw6OuRwkSzBTwhNaPnbR7P9TAiYOE8UOVSLj93piSIax5We3hEmQK3In7DJsaes
+	 iEKOq4h+Amfs4VuJ3b47hBRtdbfZ22+axVUyPT4pOr42J5LGbtPDZjyXQ74scMW/Z8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489387;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fAsl91gRET/7Lkz4Vqfdf7Ma9MLWS0IBunG0Paib//I=;
+	b=NoWOe7vB3Wu34cNsmIDjJCVAYahFzzpPZCcytevCrRA3CCaeYHOVpKYRVuL8xA3591y7
+	 h5a2oEknNLqcYyAL2OUHRx9174Mkk1keZQyZZJxd6YN7qrdGV1rR6PibucHqKS0+2e5FC
+	 Lnci37pXEVOPQxeQBCIGLcj2IrN6qRpkRfY6paCvR9Xk0rzM71UkZKfktg5VzZQsMqhUQ
+	 AHHle4nnpTUFmD637UNFfQna4ytpMG5WkqJyF2Dplhe+qxOV5c/4/c3n4GM5UoZZByt8h
+	 xa2qgWLRXz7px/yhofo4dpQscbCXbmDyFJogidmitp3ov8Yay4ZkNVN/eaoGatFT2kA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 429D4606A31F
+	for <brcm80211@lists.linux.dev>; Sat,  5 Dec 2026 16:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 429D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796488060; x=1797092860; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-        b=Gcfs9fh9s0vpMsJIjR+AfL1jepVvfwf8R1seDvMXZBUMsyxK35VJaNM9UtGOa8JJQ9
-         nUr8Rydw1nchokOYDrFbai0itZS4OWCwN2D0VBYYPeHoYWml+rv9evr3KajxmoebPiEA
-         kNZ+un8QgHQ6tcu++jJ20S5WS4bWQyd0eA9YZQKty7Xq+Toa5U0eO7DbErKQjQcXyaot
-         Kv/X1XwmDt5PA+3ex68I1hvHgXlJhfB5TZmSDRLWNHw2RZ0t9UZkxABLYwb+oj/3R6L4
-         rQF0e3Qz6aQIzvtJsnpLWDxPbTWCX+MQUgEHMOPQEfuN3yVD4oRBMHAeyajXlK7GE6l0
-         7MjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796488060; x=1797092860;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6eOkNOGNGL3GQTVAOwv6siIQHqjm/j8JpfR3r8OuI5w=;
-        b=xqPGn+sQnJgmGGwVH+z9LxOJcRqkGe87kCjxuoIjk+GkQPLNnnfUN6oCOeX/K0yZS6
-         Uu0GjPt9iZc1BnL9HGqAncBiIepCusKrPq99n/KT+XGD3z/xxNm2IiEG/JxU+HHTwsZ4
-         7ckSIM0Pfe07wYevtycspfLZJBH9zbUfENCdI3Q/ULoNpSiAo3zAr9X8eCaaRNSF76gJ
-         qCUaUtoljW+6dZbxskcRza2M0lputTGRJvslCR6ssy4PkeQJutxBQHqB652cw0c8N7Oj
-         jE1QDXXlN2DQUmaX7gHSNdjMUQvupyDrTbY7lAe25L8imXy8KG9Na4A6BQQsLBfY+nBe
-         Gc9A==
-X-Forwarded-Encrypted: i=1; AL+hErEkWue5snCm+D/W60BsMvwAJl1BFqAHbWAenZSa2zqRNNO1slxBRylJ6Sj+oUBtMfu5vHpYruYaxrk=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+VlenBIho7NCmj+1YJllRdRC29m/l2AvBn3JejqSb3H1I0N/YS
-	UCTCwp8t6MgDzE/4fjsnpjZov1jCHNxxCNzaoUswKusVoxU/ZAQAI/4C6FZtCo62tUO3SFlfyLs
-	pgGeCAl6yXc3ccCluROvIZ2jeRbIE91Y=
-X-Gm-Gg: AZFdTZdOuEytdlZVbU6br0uL4gibnPcVwYfJ9Ezzf1q9ZDjPEDN+gABl7KlMA30d9Uk
-	RZsf5z8CyLbBUtEMg/kyuTnAJwc/mDKCPoOcb6wsYUhNbkXcI5PX/AednS6vbjzoynfGvYZScxH
-	iPhRfFZQbGD5WJ7xZxbz0C9R3gziX03lRErV6BlUngE3Nkpr+AdJFbgKC70d0UbGt5V34StOjs+
-	ijx4PVcJaEWi416lTARlLF20+JHS8UMCAl8GIVlBmwCCxo+gqH05VP2zKXjaf+5ULirAjA0Jaxi
-	Zi186GmMHT6NmysAG9uEQ9sQO8EnbFryYn6MpaPWl46lR2V2JjIC1gnQwNGYkz5Ly+d+j7mka98
-	UcNnlyg8jgI3npH95aTeyqc5pt6diuaHhmbVvbmHowFCSmFzWbXHXF63jJk/lMD0Y2hne00QcL/
-	YRl/Au3vZIYRLg5pxlBDjg3YP1eD9pQfw=
-X-Received: by 2002:a05:6808:c1a5:b0:4f4:9314:af39 with SMTP id
- 5614622812f47-57f207f56c0mr5181884b6e.28.1796488060069; Sat, 05 Dec 2026
- 08:27:40 -0800 (PST)
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=fAsl91gRET
+	/7Lkz4Vqfdf7Ma9MLWS0IBunG0Paib//I=; b=DKeKdmKveujgkTyQXYS3J+ktp+
+	WCAx8BwcTRHbqlprYlVNkic6EeXq1xcUtz5EX5dVSisMyrU320/8X23rI+tjRUNf
+	n8utXMLAAyR3ypWYx2Y8hGYi5HGs+8W8g9r/Cu1Sdij/V4BcLNDLKmUBn7lAi9H7
+	5q0LyBRV3EtDf8QWg=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2vP+jQBRrYW6UAg--.38777S2;
+	Sun, 06 Dec 2026 00:49:40 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] wifi: brcmfmac: avoid WARN on unexpected PNO result metadata
+Date: Sun,  6 Dec 2026 00:49:39 +0800
+Message-Id: <20261205164939.4080-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -104,90 +58,110 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127061147.506129-6-ragulbaby@gmail.com> <20261203091446.3360602-6-arend.vanspriel@broadcom.com>
-In-Reply-To: <20261203091446.3360602-6-arend.vanspriel@broadcom.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 6 Dec 2026 00:27:03 +0800
-X-Gm-Features: Aa3M54ru2EH-uiYblZ9OikM3yDDLEJ5K5LwTrdFoskn9b_fm_THXH8fY1CTKzA0
-Message-ID: <CABOQOSXu3gkGP4GL_caT4v_LA0UmDDhiThga0rtOvLR2N=cgYg@mail.gmail.com>
-Subject: Re: [PATCH wireless-next v2 05/11] wifi: brcmsmac: round short-GI
- L-SIG lengths up to whole symbols
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: Ragul Balaji <ragulbaby@gmail.com>, linux-wireless@vger.kernel.org, 
-	Johannes Berg <johannes@sipsolutions.net>, brcm80211@lists.linux.dev, 
-	brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkC2vP+jQBRrYW6UAg--.38777S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxAw45uF1fJr4xtFy5WryrXrb_yoWrJw13pa
+	43JFyYyrWUGa129w4fXanFyF4Yqws7J3sYkrW2kr9xuF98uFn8Jr4UtFyF9r1qkrZ5A3ya
+	vF4vyw1UGrWDWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUs8nYUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00HugABs-
 
-On Thu, 3 Dec 2026 at 17:15, Arend van Spriel
-<arend.vanspriel@broadcom.com> wrote:
->
-> On Fri, 27 Nov 2026 14:11:35 +0800, Ragul Balaji <ragulbaby@gmail.com> wrote:
-> > The L-SIG length of a mixed-mode frame covers its HT part in 4 us
-> > legacy symbols.  For a short guard interval, the HT PHY's TXTIME counts
-> > the data symbols at the guard-independent bits per symbol, then rounds
-> > their 3.6 us each up to 4 us units.
-> >
-> > brcms_c_calc_lsig_len() instead divides the bits by the short-GI rate,
-> > which rounds the symbols down before scaling them and uses the rounded-
-> > up rates of the MCS table, so it can count one symbol less than the
-> > frame takes.  Count the symbols at the long-GI rate and scale them.
-> >
-> > Signed-off-by: Ragul Balaji <ragulbaby@gmail.com>
-> > Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-> > ---
-> >  drivers/net/wireless/broadcom/brcm80211/brcmsmac/main.c | 8 +++++---
-> >  1 file changed, 5 insertions(+), 3 deletions(-)
->
-> [...]
->
-> > @@ -7114,9 +7114,8 @@ brcms_c_calc_lsig_len(struct brcms_c_info *wlc, u32 ratespec,
-> >                * the payload duration calculation matches that
-> >                * of regular ofdm
-> >                */
-> > -             /* 1000Ndbps = kbps * 4 */
-> > -             kNdps = mcs_2_rate(mcs, rspec_is40mhz(ratespec),
-> > -                                rspec_issgi(ratespec)) * 4;
-> > +             /* 1000Ndbps = kbps * 4, at the long-GI rate */
-> > +             kNdps = mcs_2_rate(mcs, rspec_is40mhz(ratespec), false) * 4;
-> >
-> >               if (rspec_stc(ratespec) == 0)
-> >                       nsyms =
-> > @@ -7129,6 +7128,9 @@ brcms_c_calc_lsig_len(struct brcms_c_info *wlc, u32 ratespec,
-> >                           CEIL((APHY_SERVICE_NBITS + 8 * mac_len +
-> >                                 APHY_TAIL_NBITS) * 1000, 2 * kNdps);
-> >
-> > +             /* short-GI symbols (3.6 us) in 4 us units, rounded up */
-> > +             if (rspec_issgi(ratespec))
-> > +                     nsyms = CEIL(nsyms * 9, 10);
-> >               /* (+3) account for HT-SIG(2) and HT-STF(1) */
-> >               nsyms += (tot_streams + 3);
-> >               /*
->
-> Please make the commit message more clear with a numeric example, such as
-> MCS7, 20 MHz, short GI and a 1500-byte MPDU: 47 HT symbols require 43 L-SIG
-> units, while the old calculation can produce 42.
->
-> As this changes the L-SIG length placed in every HT short-GI mixed-mode TX
-> header and A-MPDU, it should not be part of the shared-code refactor.
-> Please send it as a standalone fix targeting wireless, with an appropriate
-> Fixes tag.
->
-> This change better be tested on brcmsmac hardware. Do you have any devices
-> to verify this. I can have a look what I have lying around here and give it
-> a spin. Capturing a sniff would be ideal, but my setup lacks it.
-This was tested by me in a quite roundabout way, I managed to add
-BCM43227 support to brcmsmac and tested the changes there. Some other
-bugs were found, but only this one affects bcm4323x series adapters,
-so was added in. I can send some of these in as a patch series.
+brcmf_notify_sched_scan_results() and brcmf_wowl_nd_results() parse the
+PNO scan results reported by the firmware.  Two fields of the result
+header are currently validated with WARN_ON(): a status other than
+BRCMF_PNO_SCAN_COMPLETE, and a result format version other than 1 or 2.
+Both are device-provided values, so a malformed or newer firmware event
+can trigger the warning and taint the kernel.  The unsupported version is
+additionally parsed as a version 1 result, which yields a wrong offset to
+the network information.
 
-About the BCM43227 port:
-Most of it was adding register accesses here and there, and totalled
-+422/-27, with about ~350 of them being lists of register access, the
-rest being quite simple new logic being added. I can also send this in
-as an RFC if anyone wishes to see it.
+Handle these cases the way other invalid firmware data is handled in this
+driver (see brcmf_inform_bss()): report a partial result through the scan
+debug channel and reject an unsupported result version with bphy_err()
+instead of warning.  A version 1 or 2 result is processed as before.
 
-> Regards,
-> Arend
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Best regards,
-Jie Feng
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 62d072b6369e..8d78c2e75da3 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -3850,9 +3850,6 @@ brcmf_get_netinfo_array(struct brcmf_pno_scanresults_le *pfn_v1)
+ 	struct brcmf_pno_net_info_le *netinfo;
+ 
+ 	switch (pfn_v1->version) {
+-	default:
+-		WARN_ON(1);
+-		fallthrough;
+ 	case cpu_to_le32(1):
+ 		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v1 + 1);
+ 		break;
+@@ -3860,6 +3857,8 @@ brcmf_get_netinfo_array(struct brcmf_pno_scanresults_le *pfn_v1)
+ 		pfn_v2 = (struct brcmf_pno_scanresults_v2_le *)pfn_v1;
+ 		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v2 + 1);
+ 		break;
++	default:
++		return NULL;
+ 	}
+ 
+ 	return netinfo;
+@@ -3904,9 +3903,10 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
+ 	status = le32_to_cpu(pfn_result->status);
+ 
+ 	/* PFN event is limited to fit 512 bytes so we may get
+-	 * multiple NET_FOUND events. For now place a warning here.
++	 * multiple NET_FOUND events.
+ 	 */
+-	WARN_ON(status != BRCMF_PNO_SCAN_COMPLETE);
++	if (status != BRCMF_PNO_SCAN_COMPLETE)
++		brcmf_dbg(SCAN, "PNO scan not complete: status %u\n", status);
+ 	brcmf_dbg(SCAN, "PFN NET FOUND event. count: %d\n", result_count);
+ 	if (!result_count) {
+ 		bphy_err(drvr, "FALSE PNO Event. (pfn_count == 0)\n");
+@@ -3914,6 +3914,12 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
+ 	}
+ 
+ 	netinfo_start = brcmf_get_netinfo_array(pfn_result);
++	if (!netinfo_start) {
++		bphy_err(drvr, "PNO result version %u unsupported\n",
++			 le32_to_cpu(pfn_result->version));
++		err = -EOPNOTSUPP;
++		goto out_err;
++	}
+ 	datalen = e->datalen - ((void *)netinfo_start - (void *)pfn_result);
+ 	if (datalen < result_count * sizeof(*netinfo)) {
+ 		bphy_err(drvr, "insufficient event data\n");
+@@ -4076,6 +4082,11 @@ brcmf_wowl_nd_results(struct brcmf_if *ifp, const struct brcmf_event_msg *e,
+ 	}
+ 
+ 	netinfo = brcmf_get_netinfo_array(pfn_result);
++	if (!netinfo) {
++		bphy_err(drvr, "PNO result version %u unsupported\n",
++			 le32_to_cpu(pfn_result->version));
++		return -EOPNOTSUPP;
++	}
+ 	if (netinfo->SSID_len > IEEE80211_MAX_SSID_LEN)
+ 		netinfo->SSID_len = IEEE80211_MAX_SSID_LEN;
+ 	memcpy(cfg->wowl.nd->ssid.ssid, netinfo->SSID, netinfo->SSID_len);
+-- 
+2.34.1
+
