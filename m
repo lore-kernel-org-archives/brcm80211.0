@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.10.52.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489387;
-	b=eTzCuxbqLeH6ug5F8uv0csBNAhFFvRAUfQshnSbrUEvbuWBPUhJMViLyP2tofgvHQTIw
-	 L/lp0rOF2wI5mrZZSJ4BJYSlAYjiHb5i700x03wPGzkBNhMgXIPbI8CUFSVPkSGEDkBvN
-	 yCnElvolpH8UWYxScFUko6kBSs7miUp0K8ZuzB64gAIiZpnQRonHvjy/eqZ7tJA8Z0FqQ
-	 uP0yVxRw6OuRwkSzBTwhNaPnbR7P9TAiYOE8UOVSLj93piSIax5We3hEmQK3In7DJsaes
-	 iEKOq4h+Amfs4VuJ3b47hBRtdbfZ22+axVUyPT4pOr42J5LGbtPDZjyXQ74scMW/Z8g==
+	t=1796713451;
+	b=KVBCdK8r+lge+3RLhzWXmqEc9Mkfd2I2LwBY3McZCnrQdPqclJptKpYIJLC7w7ZvF4S2
+	 s7dg6Wjsfm389dtqe7Asqs8Xta9wz4+JdpWvgBwh99c+5zoY8HCcTtktDpgz/ZZrHMudf
+	 9AoGafWLQ+pZnwP9G+4xP+l9Iqa7kWPuB7UGt2mFQTJCNYEriT/SdkgHqxgRxx4iO27Y3
+	 x17oPYl9+cG10ErfmwbwRn/0SuHjgjgsC7XaAAvMCoTgUlsW3j15rFiHtiNuQ/wkG1ibp
+	 8Iq/j7fm6b49GWAkHECBDhFTZtarWBog9HzJ5JTvfInQIAoU3WlbD9qNNzh8zyZ9NzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489387;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=fAsl91gRET/7Lkz4Vqfdf7Ma9MLWS0IBunG0Paib//I=;
-	b=NoWOe7vB3Wu34cNsmIDjJCVAYahFzzpPZCcytevCrRA3CCaeYHOVpKYRVuL8xA3591y7
-	 h5a2oEknNLqcYyAL2OUHRx9174Mkk1keZQyZZJxd6YN7qrdGV1rR6PibucHqKS0+2e5FC
-	 Lnci37pXEVOPQxeQBCIGLcj2IrN6qRpkRfY6paCvR9Xk0rzM71UkZKfktg5VzZQsMqhUQ
-	 AHHle4nnpTUFmD637UNFfQna4ytpMG5WkqJyF2Dplhe+qxOV5c/4/c3n4GM5UoZZByt8h
-	 xa2qgWLRXz7px/yhofo4dpQscbCXbmDyFJogidmitp3ov8Yay4ZkNVN/eaoGatFT2kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713451;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:X-Amp-Result:Received:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=z597LDeKq36rq78R1tt4bdFZrAYrHzjq7pyDPEd1NfE=;
+	b=2xZ9nG6NxpdV00tvh5gt6LcQ5jWJn8rhOcqQU2WMd83MKc9KN1h1s17rDxFXVrf5IFsx
+	 hTecSlNoqsV/4iGaKJzcA6KXUQ9Dhv6pHDbV/itToB47IL+1dap91Y+mUwmx/Az2NphWS
+	 1kx85yUpUMMhndcZxHKpR960CtBOgoY6u9i1ni6xDinknx9Yh07e0PJ77IGJZ8IJk3DTa
+	 CNrdNPRCLkr0OUoy7+B1ED7XupA5ZPLsTvagnOVk+X8TkbEgnCNvZvWIXvze8cuKOPDgf
+	 JOapVemlQUW8F7PgVNhNjfYdtLt8K0qV/ZrwT/hClo3jei0N7/ECHoS9ELBo+Yz2Ngw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 429D4606A31F
-	for <brcm80211@lists.linux.dev>; Sat,  5 Dec 2026 16:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 429D4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=fAsl91gRET
-	/7Lkz4Vqfdf7Ma9MLWS0IBunG0Paib//I=; b=DKeKdmKveujgkTyQXYS3J+ktp+
-	WCAx8BwcTRHbqlprYlVNkic6EeXq1xcUtz5EX5dVSisMyrU320/8X23rI+tjRUNf
-	n8utXMLAAyR3ypWYx2Y8hGYi5HGs+8W8g9r/Cu1Sdij/V4BcLNDLKmUBn7lAi9H7
-	5q0LyBRV3EtDf8QWg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.118])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2vP+jQBRrYW6UAg--.38777S2;
-	Sun, 06 Dec 2026 00:49:40 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] wifi: brcmfmac: avoid WARN on unexpected PNO result metadata
-Date: Sun,  6 Dec 2026 00:49:39 +0800
-Message-Id: <20261205164939.4080-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=infineon.com;
+	spf=pass smtp.mailfrom=infineon.com;
+	dkim=pass header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=OFi98CLH;
+	arc=none smtp.remote-ip=217.10.52.204
+Received: from smtp9.infineon.com (smtp9.infineon.com [217.10.52.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD1A606A31D
+	for <brcm80211@lists.linux.dev>; Tue,  8 Dec 2026 07:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD1A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=infineon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infineon.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=OFi98CLH
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
+  t=1796713451; x=1828249451;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=KpAPqgq3GFv5idRVHOG93ho7mrOHiJMQMvl+jksRyio=;
+  b=OFi98CLHxyYi1DQgtcxYKC6ElIzBBA05nwjzJ6SMR+2AFNLWTUJULIQY
+   Qx5HBvDZjipAl3qw02/+tX0YpxycAJBjQMIb19w0/CcByhbsGRx9zVyzc
+   ANAbxs0ZjbKdOqSpli7ep2ITGGXdnNIMShaio65ZkbE9JC2OYusFDCFUX
+   M=;
+X-CSE-ConnectionGUID: 5ZmVrzpKTwCn+5/+gmCxcA==
+X-CSE-MsgGUID: vbEv8s7iRN2V0Jf4dWEdVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="121416102"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794870000"; 
+   d="scan'208";a="121416102"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO MUCSE803.infineon.com) ([172.23.29.29])
+  by smtp9.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 08:04:03 +0100
+Received: from MUCSE809.infineon.com (172.23.29.35) by MUCSE803.infineon.com
+ (172.23.29.29) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 08:04:03 +0100
+Received: from ISCN5CG5251XQT.infineon.com (10.161.6.196) by
+ MUCSE809.infineon.com (172.23.29.35) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 08:04:01 +0100
+From: Jason Huang <Jason.Huang2@infineon.com>
+To: <linux-wireless@vger.kernel.org>
+CC: Johannes Berg <johannes@sipsolutions.net>, Arend van Spriel
+	<arend.vanspriel@broadcom.com>, <brcm80211@lists.linux.dev>,
+	<wlan-kernel-dev-list@infineon.com>
+Subject: [PATCH wireless-next] wifi: brcmfmac: support external authentication v2 requests
+Date: Tue, 8 Dec 2026 15:03:47 +0800
+Message-ID: <20261208070347.3731555-1-Jason.Huang2@infineon.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -59,109 +80,168 @@ List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkC2vP+jQBRrYW6UAg--.38777S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw45uF1fJr4xtFy5WryrXrb_yoWrJw13pa
-	43JFyYyrWUGa129w4fXanFyF4Yqws7J3sYkrW2kr9xuF98uFn8Jr4UtFyF9r1qkrZ5A3ya
-	vF4vyw1UGrWDWa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUs8nYUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUSD2sUK00HugABs-
+Content-Type: text/plain
+X-ClientProxiedBy: MUCSE802.infineon.com (172.23.29.28) To
+ MUCSE809.infineon.com (172.23.29.35)
 
-brcmf_notify_sched_scan_results() and brcmf_wowl_nd_results() parse the
-PNO scan results reported by the firmware.  Two fields of the result
-header are currently validated with WARN_ON(): a status other than
-BRCMF_PNO_SCAN_COMPLETE, and a result format version other than 1 or 2.
-Both are device-provided values, so a malformed or newer firmware event
-can trigger the warning and taint the kernel.  The unsupported version is
-additionally parsed as a version 1 result, which yields a wrong offset to
-the network information.
+From: Carter Chen <carter.chen@infineon.com>
 
-Handle these cases the way other invalid firmware data is handled in this
-driver (see brcmf_inform_bss()): report a partial result through the scan
-debug channel and reject an unsupported result version with bphy_err()
-instead of warning.  A version 1 or 2 result is processed as before.
+Firmware-initiated roaming can select an AP that is missing from the
+supplicant's scan results. Without the target AP's information, the
+supplicant may select SAE hunting-and-pecking even when the AP requires
+hash-to-element, causing authentication to fail.
 
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Handle version 2 external authentication requests, which can include
+the target BSS information. Add that information to the cfg80211 BSS
+cache before requesting external authentication so the supplicant can
+retrieve the target AP's capabilities.
+
+Signed-off-by: Carter Chen <carter.chen@infineon.com>
+Signed-off-by: Owen Huang <Owen.Huang@infineon.com>
+Signed-off-by: Jason Huang <jason.huang2@infineon.com>
+Assisted-by: GitHub-Copilot-CLI:gpt-6.1-sol
 ---
- .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c    |  7 ++
+ .../broadcom/brcm80211/brcmfmac/cfg80211.h    |  2 +
+ .../broadcom/brcm80211/brcmfmac/cyw/core.c    | 67 ++++++++++++++++---
+ .../brcm80211/brcmfmac/cyw/fwil_types.h       | 13 ++++
+ 4 files changed, 78 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 62d072b6369e..8d78c2e75da3 100644
+index 57689026525e..06ea4ba5e049 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -3850,9 +3850,6 @@ brcmf_get_netinfo_array(struct brcmf_pno_scanresults_le *pfn_v1)
- 	struct brcmf_pno_net_info_le *netinfo;
+@@ -8704,3 +8704,10 @@ void brcmf_cfg80211_detach(struct brcmf_cfg80211_info *cfg)
+ 	brcmf_free_wiphy(cfg->wiphy);
+ 	kfree(cfg);
+ }
++
++s32 brcmf_cfg80211_inform_single_bss(struct brcmf_cfg80211_info *cfg,
++				     struct brcmf_bss_info_le *bi)
++{
++	return brcmf_inform_single_bss(cfg, bi);
++}
++BRCMF_EXPORT_SYMBOL_GPL(brcmf_cfg80211_inform_single_bss);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
+index 1aa99390a951..a91a8e7b7f61 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
+@@ -501,5 +501,7 @@ void brcmf_cfg80211_free_vif(struct net_device *ndev);
+ int brcmf_set_wsec(struct brcmf_if *ifp, const u8 *key, u16 key_len, u16 flags);
+ int brcmf_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 			   struct cfg80211_mgmt_tx_params *params, u64 cookie);
++s32 brcmf_cfg80211_inform_single_bss(struct brcmf_cfg80211_info *cfg,
++				     struct brcmf_bss_info_le *bi);
  
- 	switch (pfn_v1->version) {
--	default:
--		WARN_ON(1);
--		fallthrough;
- 	case cpu_to_le32(1):
- 		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v1 + 1);
- 		break;
-@@ -3860,6 +3857,8 @@ brcmf_get_netinfo_array(struct brcmf_pno_scanresults_le *pfn_v1)
- 		pfn_v2 = (struct brcmf_pno_scanresults_v2_le *)pfn_v1;
- 		netinfo = (struct brcmf_pno_net_info_le *)(pfn_v2 + 1);
- 		break;
-+	default:
-+		return NULL;
+ #endif /* BRCMFMAC_CFG80211_H */
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
+index e43cbd1fc732..2f00b10c5abc 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
+@@ -245,23 +245,68 @@ brcmf_cyw_notify_ext_auth_req(struct brcmf_if *ifp,
+ 	struct brcmf_auth_req_status_le *auth_req =
+ 		(struct brcmf_auth_req_status_le *)data;
+ 	s32 err = 0;
++	struct brcmf_auth_req_status_info_le_v2 *auth_req_v2 = NULL;
++	struct brcmf_bss_info_le *bi = NULL;
++	struct brcmf_cfg80211_info *cfg = drvr->config;
++
+ 
+ 	brcmf_dbg(INFO, "Enter: event %s (%d) received\n",
+ 		  brcmf_fweh_event_name(e->event_code), e->event_code);
+ 
+-	if (e->datalen < sizeof(*auth_req)) {
+-		bphy_err(drvr, "Event %s (%d) data too small. Ignore\n",
+-			 brcmf_fweh_event_name(e->event_code), e->event_code);
+-		return -EINVAL;
++	/* v1 is shorter than v2 header, and v1 flags may equal 2 (ABORT),
++	 * so check both length and version to detect v2.
++	 */
++	if (e->datalen >= sizeof(*auth_req_v2) &&
++	    le16_to_cpu(((struct brcmf_auth_req_status_info_le_v2 *)data)->version) ==
++	    BRCMF_AUTH_REQ_STATUS_VER_2) {
++		auth_req_v2 = (struct brcmf_auth_req_status_info_le_v2 *)data;
++		/* Inform bss info to cfg80211 layer as during roaming
++		 * Supplicant might not have scan results,if scan results
++		 * are not found the SAE auth uses HNP by default and
++		 * Target AP will reject the connection.
++		 */
++		if (e->datalen > sizeof(*auth_req_v2)) {
++			bi = (struct brcmf_bss_info_le *)&auth_req_v2->bss_info_le;
++			if (e->datalen - sizeof(*auth_req_v2) < sizeof(*bi) ||
++			    e->datalen - sizeof(*auth_req_v2) < le32_to_cpu(bi->length)) {
++				bphy_err(drvr, "Ext auth req bss info truncated. Ignoring event\n");
++				return -EINVAL;
++			}
++			if (bi) {
++				err = brcmf_cfg80211_inform_single_bss(cfg, bi);
++				if (err) {
++					bphy_err(drvr, "failed to update bss info, err=%d\n", err);
++					return err;
++				}
++			} else {
++				bphy_err(drvr, "External Auth request bss info is null\n");
++				return -EINVAL;
++			}
++		}
++		memset(&params, 0, sizeof(params));
++		params.action = NL80211_EXTERNAL_AUTH_START;
++		params.key_mgmt_suite = ntohl(WLAN_AKM_SUITE_SAE);
++		params.status = WLAN_STATUS_SUCCESS;
++		params.ssid.ssid_len = min_t(u32, IEEE80211_MAX_SSID_LEN,
++					     le32_to_cpu(auth_req_v2->ssid_len));
++		memcpy(params.ssid.ssid, auth_req_v2->ssid, params.ssid.ssid_len);
++		memcpy(params.bssid, auth_req_v2->peer_mac, ETH_ALEN);
++	} else {
++		if (e->datalen < sizeof(*auth_req)) {
++			bphy_err(drvr, "Event %s (%d) data too small. Ignore\n",
++				 brcmf_fweh_event_name(e->event_code), e->event_code);
++			return -EINVAL;
++		}
++
++		memset(&params, 0, sizeof(params));
++		params.action = NL80211_EXTERNAL_AUTH_START;
++		params.key_mgmt_suite = ntohl(WLAN_AKM_SUITE_SAE);
++		params.status = WLAN_STATUS_SUCCESS;
++		params.ssid.ssid_len = min_t(u32, 32, le32_to_cpu(auth_req->ssid_len));
++		memcpy(params.ssid.ssid, auth_req->ssid, params.ssid.ssid_len);
++		memcpy(params.bssid, auth_req->peer_mac, ETH_ALEN);
  	}
  
- 	return netinfo;
-@@ -3904,9 +3903,10 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
- 	status = le32_to_cpu(pfn_result->status);
+-	memset(&params, 0, sizeof(params));
+-	params.action = NL80211_EXTERNAL_AUTH_START;
+-	params.key_mgmt_suite = WLAN_AKM_SUITE_SAE;
+-	params.status = WLAN_STATUS_SUCCESS;
+-	params.ssid.ssid_len = min_t(u32, 32, le32_to_cpu(auth_req->ssid_len));
+-	memcpy(params.ssid.ssid, auth_req->ssid, params.ssid.ssid_len);
+-	memcpy(params.bssid, auth_req->peer_mac, ETH_ALEN);
  
- 	/* PFN event is limited to fit 512 bytes so we may get
--	 * multiple NET_FOUND events. For now place a warning here.
-+	 * multiple NET_FOUND events.
- 	 */
--	WARN_ON(status != BRCMF_PNO_SCAN_COMPLETE);
-+	if (status != BRCMF_PNO_SCAN_COMPLETE)
-+		brcmf_dbg(SCAN, "PNO scan not complete: status %u\n", status);
- 	brcmf_dbg(SCAN, "PFN NET FOUND event. count: %d\n", result_count);
- 	if (!result_count) {
- 		bphy_err(drvr, "FALSE PNO Event. (pfn_count == 0)\n");
-@@ -3914,6 +3914,12 @@ brcmf_notify_sched_scan_results(struct brcmf_if *ifp,
- 	}
+ 	err = cfg80211_external_auth_request(ifp->ndev, &params, GFP_KERNEL);
+ 	if (err)
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h
+index 669564382e32..1b1a675509b7 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h
+@@ -58,6 +58,19 @@ struct brcmf_auth_req_status_le {
+ 	u8 pmkid[WLAN_PMKID_LEN];
+ };
  
- 	netinfo_start = brcmf_get_netinfo_array(pfn_result);
-+	if (!netinfo_start) {
-+		bphy_err(drvr, "PNO result version %u unsupported\n",
-+			 le32_to_cpu(pfn_result->version));
-+		err = -EOPNOTSUPP;
-+		goto out_err;
-+	}
- 	datalen = e->datalen - ((void *)netinfo_start - (void *)pfn_result);
- 	if (datalen < result_count * sizeof(*netinfo)) {
- 		bphy_err(drvr, "insufficient event data\n");
-@@ -4076,6 +4082,11 @@ brcmf_wowl_nd_results(struct brcmf_if *ifp, const struct brcmf_event_msg *e,
- 	}
- 
- 	netinfo = brcmf_get_netinfo_array(pfn_result);
-+	if (!netinfo) {
-+		bphy_err(drvr, "PNO result version %u unsupported\n",
-+			 le32_to_cpu(pfn_result->version));
-+		return -EOPNOTSUPP;
-+	}
- 	if (netinfo->SSID_len > IEEE80211_MAX_SSID_LEN)
- 		netinfo->SSID_len = IEEE80211_MAX_SSID_LEN;
- 	memcpy(cfg->wowl.nd->ssid.ssid, netinfo->SSID, netinfo->SSID_len);
++#define BRCMF_AUTH_REQ_STATUS_VER_2 2
++
++struct brcmf_auth_req_status_info_le_v2 {
++	__le16	version;
++	__le16	len;
++	__le16  flags;
++	u8 peer_mac[ETH_ALEN];/* peer mac address */
++	__le32 ssid_len;
++	u8 ssid[IEEE80211_MAX_SSID_LEN];
++	u8 pmkid[WLAN_PMKID_LEN];
++	struct brcmf_bss_info_le bss_info_le[];
++};
++
+ /**
+  * struct brcmf_mf_params_le - management frame parameters for mgmt_frame iovar
+  *
 -- 
-2.34.1
+2.25.1
 
