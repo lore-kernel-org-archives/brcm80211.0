@@ -1,112 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244911;
-	b=4PIkBK9gQ1YfseYWf/Pb4R2gGKQ/iHv+iop9AThtem+C1yAJncrXNE8GN4BGE/zUamxF
-	 AU13B505LBb0S1CUr7NyOM3zcmhOP0+9g+ZrjT8fgtbdXLcVdR5SCD6mAhdxWcI+2wmP5
-	 Zlvwglx9SaZL8dojbntRHPJynQHX605bazuxXrMSKlmjI1F+xmLVocras3WHGZ5A0DqD8
-	 k7HQNcjIbr+w6J3HZhAnOn8vxbosT1a4M/AU4T0BHf6rkKRHjNO2wuKqv7yffoJCnySEc
-	 gTVbD/ni3CTz9X2JFniuVcfL3fkA4XJqbdlGvRQJWJ+QPDXeWtskJRFME50aBh6zEjw==
+	t=1797247061;
+	b=bVYh6vCAgM4nkGxhGw3TcAr/blIH61pnbaJoN3gC+pRvJ9Pp1+SxnQTYREkWGE6Bx64C
+	 lj+bKq1px6T+oi4bGPOTUVhu5NMVLrO0P8TyEwnFlCi8X9wOxKtA/OLHBCEyiKr7EImh4
+	 fZfK/OXBtmK/XDxD32cuPQsNxU9WAOLsj4SPNPiK/u/RabrVLqW3jlYdilb6yCwT9+tDR
+	 of+I0h1ihpJDobdPWq45i0/mKfJKrlaRMhDQZRZNASAXDqLXiNpvr8cf5lJ7C+AmDZEK3
+	 3wIxN4LxXzvzyB2nkaAv3yt4esey76wxSIbtVUi0Ykw65pEyaJ7FZ23UWYLczkxFa5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244911;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
-	b=5fVWP2BO/LDKwIt7AySxLdIguPu+reY4JHRDBVOdeX5NldjrZ1PYSh1gpelv7JHUKjnQ
-	 LGC/6JCLtHCbOsg14N15QIx9YX8tbChRiKg4gR+sQl2L3SnDZguhG0tRcpCUD3hi7SVmL
-	 OBn2zRKUuOhtg6bsstL4lWwdpwihIwO5t/Myks2NsNM60GUewSyMQMVau5kbt/0EK0lCt
-	 hFdbq3hKRDCTYNQ32eGDcuSJtJlQc5AQjRdJODNf1ze0ILnw2TCQjnK3Iy04DXSU1axPb
-	 0uugRFMUt40YIbru8rNS+QgQYR6i1exzuK9w39dhkgErJKJlfhZPcroBdTNmjmHPXkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247061;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=a42XNpUud1piDtIuv43Jz1G35epmmfuLj8y9SseKjEo=;
+	b=T45OLr9DoIGd888j3d/WFFyhyRVdiAP/VE2KJNYln4fyfHGIuAsrDuGgR3ZOhM8RT6lR
+	 stUufgCufMxH74UV0Ugb4JEHWbkKVD9KKya7qZGOYBmFemvA5JVSs2s/E01fW3ZU0sddk
+	 79o5GqIJLHA9mvmISMKk7te5efhJcW4zqhqMBIu0mXd2itRa7dGJEeBklf4ffTTM7Zq2p
+	 7u613vZmWtgpPEaQERPoVyWYV9m2pS9B6XRqQZMiFnMhOTdEVIW7ojpZjY/TT7iwMgGVT
+	 RWrenIOCw/5+HdaSQY2p9MANa0BWLCa6L4eQalD/v7nA2xFL9YQCc28k0OXwsXPTo6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PfoD8O6Y;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mythread.it;
+	spf=pass smtp.mailfrom=mythread.it;
+	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=Rr1nrwr5;
+	arc=none smtp.remote-ip=62.149.156.41
+Received: from smtpcmd0641.aruba.it (smtpcmd0641.aruba.it [62.149.156.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A226606A336
-	for <brcm80211@lists.linux.dev>; Mon, 14 Dec 2026 10:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A226606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F754606A690
+	for <brcm80211@lists.linux.dev>; Mon, 14 Dec 2026 11:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F754606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PfoD8O6Y
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6c413d329e7so1916256a12.2
-        for <brcm80211@lists.linux.dev>; Mon, 14 Dec 2026 02:41:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797244910; x=1797849710; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
-        b=PfoD8O6YpZHAZLPNZeFSamoDeK0tQxlhS3c1eZ0pVszCnHtXqtW+NAp4Ksu5ifAu13
-         irtyrlZl3L5xOWT4qP3fvQAiB/BkbOFJM8ET8lr8+yDz0yGcA1+Y4+TfiC4jXIebBOKL
-         n+e1wZ5LaHF0uHtT9vfzI35JK0zEzW0kBeHh+VrsEDByA6GtScgU/fB3dvhyVeZ1npyX
-         VGqkxLNIMQzNXWaT5fejcKSwz/ttxeWcke75Y5C4yDLxRnO9QQQLVPWSIJj8mvb4r0Qi
-         1Z67jnHO3hvRmcjLWJf9jDt5MHcib4oBrFvAOI3RDGN+E/CFg++muTxLp1ePPFVRTfNA
-         81dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797244910; x=1797849710;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RQakMLyq1JcndsgfnT98vWEPYdxaD1tx8fYTzRi6pvU=;
-        b=R3ZAf04GvHyu0iEa+KYEv58TopzgUaqNScG8aHpn7S+4ovjMGRHW1X1XZeHjjbASiq
-         aPxr470BhElP92+lPNKoIu87TMwvFPJX4esxH+hcDDW2a3Kg4HSpByIi21e7vZaH5kAw
-         iEwJmaLZSeE5vIOHd/Zac9MxX9RIfpoLWDTMyr6Sjd1IuGQNZ9Y8OfzAW57E8VeQq8GW
-         CMSgg6ot5FpYjRTDXkI0DJXQ819JqYD2qspeGv6e8zl7rLl6cl/ZKenOZwv/XaM6jm6k
-         qCRZyxeGm2TmjMwAZQbWaHZaIEvUwtDsEwqz5bX4xYkTDHf4+rHAKaqwhdmugXFLy+Zr
-         uXFg==
-X-Forwarded-Encrypted: i=1; AL+hErHlB1z/eTlqMjJZMf+9tqbzp6TfEITGRjvMFBTcU7x2UVP99fMXJJ41IXr7WfBe4JmjuTCSd/5RMGo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEFgz+k8lzD5OAloSJ9kazeVoVJ2V1bW0RZQAm5dhBaknxnsoQW
-	U7vqlQeq61nLtFqzJ15XAfUOD9i43eqJ5bJvMFZ95+0w/OD08y1OohHt
-X-Gm-Gg: AZFdTZdsDXtMzd7Ar5Pvu+Na41MJDeOzOfA5LvopdJs/WSHPRkpavS2WlgeCKOLS0qg
-	o/RO+/4J5H9//kq6KS7Qp7Jtq8zCzGCuL3gdiVdd8xCRYyrfsRhLhjgm+oONfJPiHvgKAAjb4Vd
-	CvQTw8gO8KJ/CUI6xwwZOgeilpnKJ2UKwzBS5yAXGwaiwVVRcHYqfqNodQYnPSEWFEFG8yTM1LX
-	ttVNL8pyuhkRSRVb/LO0vZoGYd6ZYv8s/De/ufoM/6Q7MRP9ffB+GEDA5nfwBovxgnQv8Gi/vp5
-	V4fjaU2v1vO0gTGuCZJpOcfy2Dl1kuDovXWouZwIlo5qyPdFuU1rytIQmums9xBlGCkZAJ+T4mX
-	+Hn+xUunO6MhJ7zti7br+nSobYbDyWoE9eV3Wbdz8hHBMahirmxHHuDKfmv9pOdfx2gSeJBfCfp
-	55ED46N1+4+Q/gUnJvv0mBBATkSdqNa9jkKv5nPZV5crH7bLkRPUc77XaVX1ixj6jbxLAaZmFj7
-	kT20Iv/RAKz/rzw2mmtY61Xjy665vn5eI/kGiM5pYcom9ASbP7Hs4L1X5wc0ftQRiJXMxZYr9xk
-	rmMfqa0rgCwe4fXTqC/WpJGUkR4T0rb4BqNNUczTjXHVAhfIKQ==
-X-Received: by 2002:a05:6402:d0b:b0:6b7:9ced:824 with SMTP id 4fb4d7f45d1cf-6c3c5ed295fmr2814000a12.26.1797244909291;
-        Mon, 14 Dec 2026 02:41:49 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:bfe9:2afd:b7e0:2df])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c71ce25a8fsm87805a12.37.2026.12.14.02.41.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 02:41:48 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Alessio Ferri <alessio.ferri@mythread.it>
-Cc: Jie Feng <hjf3108@gmail.com>,
-	anand.gore@broadcom.com,
-	arend.vanspriel@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	brcm80211-dev-list.pdl@broadcom.com,
-	brcm80211@lists.linux.dev,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	florian.fainelli@broadcom.com,
-	johannes@sipsolutions.net,
-	krzk+dt@kernel.org,
-	kursad.oney@broadcom.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	robh@kernel.org,
-	ulfh@kernel.org,
-	william.zhang@broadcom.com,
-	zajec5@gmail.com
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
-Date: Mon, 14 Dec 2026 11:41:48 +0100
-Message-ID: <20261214104148.2958113-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora> <20261214072724.2754410-1-wafgo01@gmail.com> <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=Rr1nrwr5
+Received: from DELL-MOBILE03.ad.smart.it ([94.34.125.0])
+	by Aruba SMTP with ESMTPSA
+	id d43ixrs84NNN9d43ixV9wm; Mon, 14 Dec 2026 12:17:35 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
+	t=1797247055; bh=o8y6dv1RUBNM9xPbPQiw2XCAJySkjSHcGnS0ZDKF5kA=;
+	h=Date:From:To:Subject:MIME-Version:Content-Type;
+	b=Rr1nrwr5QfxfW72xsgKJcUpLkW0FQRqGe6X7+tjcV9tkk8nxYLzAdfPMPpxcZelCl
+	 ZF4Z5zbDK+PMtHrnpgdkrYvaL7afBi5X24MAWoaYViGFN9akTEU4B+okAglq+MfM0J
+	 Q4gqIB+7Xi0rgF/LtK7QU47YX6PBpUoVPv9t8mCqnGFBXMvEf9CqIUa1k1HD2iTNCr
+	 16IPInRkQe2rFoLl3xS6QVzu/p6rrD7tmRUUal5OltM3CNXcCSq3/Nn5TQcRzPM2MJ
+	 jhu/NKUo1Rkm6a/YPEY6GB44sJQz+I9y5y7FEissyVf9VCUf+Fig3yeFEzfLoHUukX
+	 +frw/vgEQ56KA==
+Date: Mon, 14 Dec 2026 12:17:33 +0100
+From: Alessio Ferri <alessio.ferri@mythread.it>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: Jie Feng <hjf3108@gmail.com>, anand.gore@broadcom.com,
+ arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
+ brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev,
+ conor+dt@kernel.org, devicetree@vger.kernel.org,
+ florian.fainelli@broadcom.com, johannes@sipsolutions.net,
+ krzk+dt@kernel.org, kursad.oney@broadcom.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
+ ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+Message-ID: <20261214121733.71d6013e@DELL-MOBILE03.ad.smart.it>
+In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
+References: <20261213113411.2139181-1-wafgo01@gmail.com>
+	<20261213165920.492db17b@fedora>
+	<20261214072724.2754410-1-wafgo01@gmail.com>
+	<20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+	<20261214104148.2958113-1-wafgo01@gmail.com>
+X-Mailer: Claws Mail 4.2.0 (GTK 3.24.41; x86_64-pc-linux-gnu)
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -116,62 +76,87 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfAD3CX0nGJaU4a65oLqiDxrI+cK/T4BxAm7so8oIUbPC2mJ6tXVXLjeP2SLr7Xaw9XdcMvl4o8Z/L99jOmfnNy4KHC6J0w5Der0MTuPQfIWIoKjZGee5
+ PQhUya+Ce555Oqr05hR+G/sAx4gunUKGF9ICQt2H14HbNNgSDJehwyBmUrmeUTAJskDShrL6/vIA4N+fjxfSkNPY6S7cpeBr1YUU5Y++yhFIO27as8aL8was
+ Z1q0rEj59Xqb+tAah9R9ZkliaoPLS3ACFQFCqqUjLQKOVVGVnvxPU2pd4pNgAt8iZiesioVkRaeBDNk/WJCBExjCIRP3BFhynlS5z2NKTilfnwWRFTE8RoII
+ AUEPwjtEr3iXjfh+CHc3vUe5mKemzE2YolpDVFLrV8NeQhgao5rljiIzcc4/aMMe95rkuMHI7Jd0xK3T+A/0e2YEMjLp+T+NtTgIZNDolIBY93aMwPJI8ezQ
+ G+Zdyldk099pzz/6Uf6lGH4LAr/WuJ6dDXNbv2FSm6+h9iEfssmkZJmp+aMMtvkN5XLvIiAGZobIJAkpjXtJ0hS3f3n6T7IKpKJApQjImsXuC/9OOv/PjPYi
+ vrP8z1f2ehgRTgtDUnT9D/xWDvveE/PGRTBieGLJBuxQqE2Bap6OSjdWUOVu7SPITG3VUi+TPsQi78LKh6fiTi69qPqfsDi03kNcOgjG3aykSrMpmAm7kXlu
+ jAqjyHQudDkiimqItI0XbcH2ogcRGo+A4RuP7rWJ8pXvzPTDFseiVtoAiNn2nXcW+PqnXgL3JruGjxrGTX3l9OTBwG7vAt6uC8wTEgwB8YW8FwLvLbG0YiQj
+ qLPAhd1avg29/qH59ruTD5+AtNCaUZ0mDcKnE2Pv4ABFiG/XYx+IbUFDrxT/h5Ec7tsbQMQZoffYeBZDQ0ZOSwHNRj5aowUC+VYKnc+1ovbkShjOjKxga3eN
+ DQW1sxyNeEwbNYfl4jVjaZq0mxM=
 
-Hi Alessio,
+On Mon, 14 Dec 2026 11:41:48 +0100
+Wadim Mueller <wafgo01@gmail.com> wrote:
 
-(Cc Jie, see the b67 question at the end.)
+> Hi Alessio,
+> 
+> (Cc Jie, see the b67 question at the end.)
+> 
+> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
+> > From insmod wl to wl up with bss out, some rounds of perical, and wl
+> > down.  
+> 
+> Ok.
+> 
+> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
+> >
+> > Probably need some adapting for kernel 4.1, because I did it for
+> > kernel 4.4, but I can help you.  
+> 
+> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
+> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
+> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
+> through /dev/mem, but the module can read it from the kernel itself
+> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
+> A32 emulator should fit. The d11 cores are not behind PCI, both slices
+> sit on an embedded backplane, so I will use win_phys= with the two
+> slice windows. I will report back when the self-test passes.
+> 
+> > Not enough, I need to recreate a virtual chip that wl can drive.  
+> 
+> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
+> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
+> ucode). Would you model the SoC like your bcm4708 machine, or put the
+> cores behind a fake PCI device? And does the PSM interpreter already
+> handle the rev 130 ucode?
 
-On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
-> From insmod wl to wl up with bss out, some rounds of perical, and wl
-> down.
+I would put the core behind a fake PCI device, the emulated hardware
+should resemble the real thing.
 
-Ok.
+> 
+> > Which kind of secrets your nvram contains? I plant all values on the
+> > fake router board for wl to read them.  
+> 
+> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
+> passphrases. I will replace these with dummy values and send you the
+> rest as it is, off-list.
 
-> https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
->
-> Probably need some adapting for kernel 4.1, because I did it for kernel
-> 4.4, but I can help you.
+Ok, you can drop or fake all of this parts, just hand me the keys empty
+or with fake data.
 
-Thanks, I will try the ARM build. What I see in the vendor 4.1 config
-for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
-no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
-through /dev/mem, but the module can read it from the kernel itself
-and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
-A32 emulator should fit. The d11 cores are not behind PCI, both slices
-sit on an embedded backplane, so I will use win_phys= with the two
-slice windows. I will report back when the self-test passes.
+> 
+> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
+> > initial AX support, using some of the tools I described.  
+> 
+> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is
+> for the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
+> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
+> similar" you wrote about? On which board did you test it, and how does
+> it work today?
+> 
+> Upstream will not take two drivers for the same core, and I do not
+> want to compete with you. I would prefer to work on one driver
+> together. I can test b67 on my RT-AX56U and compare with brcmax, if
+> you tell me where the b67-bcma tree is. Then we can see what to keep
+> from each.
 
-> Not enough, I need to recreate a virtual chip that wl can drive.
+By the way, when I wrote to you yesterday, I didn't know that Jie had a
+PR ready.
 
-Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
-cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
-ucode). Would you model the SoC like your bcm4708 machine, or put the
-cores behind a fake PCI device? And does the PSM interpreter already
-handle the rev 130 ucode?
+> 
+> Thanks,
+> Wadim
 
-> Which kind of secrets your nvram contains? I plant all values on the
-> fake router board for wl to read them.
-
-MAC addresses, the WPS PIN, the admin password and the old SSIDs with
-passphrases. I will replace these with dummy values and send you the
-rest as it is, off-list.
-
-> Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
-> initial AX support, using some of the tools I described.
-
-I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is for
-the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
-much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
-similar" you wrote about? On which board did you test it, and how does
-it work today?
-
-Upstream will not take two drivers for the same core, and I do not
-want to compete with you. I would prefer to work on one driver
-together. I can test b67 on my RT-AX56U and compare with brcmax, if
-you tell me where the b67-bcma tree is. Then we can see what to keep
-from each.
-
-Thanks,
-Wadim
