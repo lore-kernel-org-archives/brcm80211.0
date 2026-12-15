@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345859;
-	b=StXUJhkLMNKuAfduGMC4TOdb9JDXnNezLOG4ObNNDXXb5VF7lVZpIzDOuVdoYhWSZoLO
-	 9wj4mmOmIT3ixYZM7R3dVVHOTfqrHAZeMwk/K/E1IE32KBdmquRGt0SFK94iFAGO1Cfr9
-	 HRczO3H+HeSd7WuzkO95yrHlLNtYBTktrfkSYsmoAMnfFBpEWfyFjlQZLq2LT8VeMvgcH
-	 4K/hUTewABg3yigIdHLy4s2lnhaz6d2Yx9ZcgeaXMdAO+Zm3GEpVXA1SVLMj+R6aP1n5o
-	 9S7uxAWE1mQrZxnFVcvcMlIMq9tvPHsb3Y6BPCznEbcOvp+1hyLvjjTEA8qtziUXP5Q==
+	t=1797360571;
+	b=abwVNlr/cSj9vtQG0uqXW6M4xAi9ma2jTalOMpg2PoerDl1I9AZ3sb13lLZn3vu7Eo77
+	 TvOpsohSYq4Rq+QMXyBRygGtu7IQzeIWGXfjgdOlao/s5xJgQ6IVkpo99DXt0MJSr5RNH
+	 kX7yCGWl+Id13bhYG29O2+HbbVVTWzfNuV0dnlPXDHWkLdEsCj65VxuV92QcgawKzy4YN
+	 r8djOozpUZvasnxx32vmb2Z7WqUPl4qyDEcYfP5KQM9oeBiveoh1niqNmiP5C6M8OAN4q
+	 7u8SSQuOYzDAd+i9ZeE6id62mONJwdUqRA+ff+Dg1PoDYu4z3ZlXHEnqKigOiIZ9W8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345859;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=pRmoxe199j1aF2EqmPUrR2l+124gYTR2OPb3gRK9NPY=;
-	b=r0RLkgbN2h1eWE+mtKKD5wflgYC2bwh+jNl0hWyg8vsM7Q12ABlP+g605zDdHRZPTzTr
-	 NiI4Dctcn6n+eat6t5qSUul0+WjrJQzcGY1uR6d9R/B6TBr6D62Nw/D3nVrX47yk8wZWJ
-	 tZNYep0e6HbyEZ5Vv6YJ8D0UMOM0klEPgaE7+bnx9rR5eAzBmU05xYqWyD/shpoH+63eH
-	 sg05yxWrD1MJ05WxRsJ0A3rrLQhnEsviX6GwepwhuuuMHzYRUrE8LTebLtl1lKlHFRWto
-	 fhS9WjmYapw3d5eJfuTmzDkKokFG39ZZMWekgPsz/Do88r5rd0ymo/MOZERh4rFkjVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360571;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=dhjGpwhLCUiF73N8GgtVBdxlhlz2v43rvG7YlfbzfuJ38FcfD4dVPbI4V+ygzchUYVPe
+	 UPqx8Vt5CrSK5B6xA9UyVXP8Y7UgU/V7pq92rvw3EZAb71jFZkTszSXL5CsaG4myvM7TP
+	 djW/z7TT4RPKHaanABdlkcEnrPEkzxZZuLDu0Jog8f1tRqkJXG6N7AFvVaApM57kiTq/s
+	 Crvut3PRVO7/IFxpToW1Vbw9GX1U06orGlaXwMptlXegXBmFluhRQhf2fFlTgYs3V80sk
+	 GyKd2VZ/Edl1Vap6aPq+L+NA/lPkACtrMz6H1rBwsQaQRG/urtSqMPWQ7kdR//1MNvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q2jhsUQ/";
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="q1/1rIXw";
+	arc=none smtp.remote-ip=91.218.175.131
+Received: from mta0.migadu.com (out-131.mta0.migadu.com [91.218.175.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED063606A33A
-	for <brcm80211@lists.linux.dev>; Tue, 15 Dec 2026 14:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED063606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C548C606A329
+	for <brcm80211@lists.linux.dev>; Tue, 15 Dec 2026 18:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C548C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q2jhsUQ/
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so1342037a12.1
-        for <brcm80211@lists.linux.dev>; Tue, 15 Dec 2026 06:44:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797345857; x=1797950657; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pRmoxe199j1aF2EqmPUrR2l+124gYTR2OPb3gRK9NPY=;
-        b=q2jhsUQ/Pfb7tsU+8d5uYmJDtHF7H7PvY0fIhk5RWpknEvjU5Ft0s8DRgPPdMVscff
-         D8UfSLgLL3eb+E29XUGFT1LzsqKIUjuvb44wJSDcHuzFkBl+TzBfIAeaAw1Dq7OPPfq6
-         jHwHDCy9+ph9givGeJfZT+kl4xZTOEO6SLt0UsLtdcVSk8MmJ1vgV7I14gwqxa+1BDyr
-         +zl6rEc77becZCfhwUdsBeh1gar88dDdaR+XarWoSjkwf2REzqTWjeMFmpP6gPKX7Mlh
-         O0V1cTfpr7kLla1r+yn+TT0ZfeKBMNKrIW+p63xjzL+bN7+rOCysdbAxM4QBNMIiWPbU
-         qStw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345857; x=1797950657;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pRmoxe199j1aF2EqmPUrR2l+124gYTR2OPb3gRK9NPY=;
-        b=KvFXKyGs/csJY5gLN3zM73M0yRK7T8Bt6q007pV+utuYD/LhUZI8iZfcNA6DD15vFz
-         +y/SRAe28Qj/rOUQtRtJGWRzINDQ/stBXBLI1M7FkshwBvwH5xAp41ejL0Pc9L7f3alZ
-         vCaR8yrk2PdWfnUjD9/d74bgy37mbW1V9mvS+5w7/6siygqZGe9D6P7zgo6Ua67xipJd
-         7VizbzAby0erMarsTiPxZx5qEzjFl3EBz6gNkpi+70HpKL1Jv31ol3dT8sTjcLSO4y+j
-         eAoe1f6WYD8IPYUjfeVh7hp//zPwBb9fJzeGNYGQsGbvLbqkjeg70ozsYbbc+1LFpint
-         fJhA==
-X-Forwarded-Encrypted: i=1; AL+hErHK2x8D82ombiJ5vL51IjlO31J1K6wAplplQ28dFfRNBt+ne9V+QGNgPu36V4ObA+npLKbxrjpvtHU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHUc5GYWDFTQYCzu90mdZcrntlXfyUWiQ/aqBwTSpZ7XGQmRiuh
-	nHfHwtqF7brsNTGCxi5H+atrWKfOcDRhzhisklBV8aZaY4sYUrz3uGkUmDWJlSsq
-X-Gm-Gg: AZFdTZdFXgWCp7mGTsDs8Obmz1HR7RTJ0ADCNutux+Jvs3AAs675AMr1sCoOmN83xQJ
-	N2vr6L2R4orev3/pT/x7VQVgcrwLkiq5KXQYFSZlUAqe6UQBKNqhoHVo5mLlOho9R3DWVWLpfeg
-	3+F1xzMFuNapFue8U/zl6hoY6tnx6ffC9nYG65YVdZaobY1BOqCkIeaqRneb2w5YQzeSReI1sNp
-	XGSvDIPg3gROogMWwQJjTlTK1P6klhl8zxyuQEbvz6yxhjOFjLIVEcjQRZQ6N/JoC2JOUNOCKAc
-	Z4oy6NDfqjujbzHYWvLU4U+RQiVrbjyKZgG6Ktk1x/2vtjAlI6iKKdIVQ2ovKU6eGWUNZwlVx4d
-	Mi5k0v+7B+9myiw/csJP7mRm7aRf5dioG4S1GHvw9e2bRPmaR5x4kXau2NdZq3m7PQq0SMN33bE
-	ufA9nw3zdXEa+PbsOaL01xUIDz5SHIG2OYjQcsOsBGUlpwPjnUXb3YxBLhkxA//MRAsimo1CFu6
-	zc1iF1ztDRRWpWbbr146f3ZeI7Q/t4WFDnUKh6b4rr3fKAes0mf6KrUmayvU08vqx1djTt2aIoa
-	Sxy1/usjdrK2TEBwrX9Ez4zLP8RtG1LgOAVVGRaNlaW7aC0exhermhc=
-X-Received: by 2002:a05:6402:f10:b0:6c8:7d56:a0e3 with SMTP id 4fb4d7f45d1cf-6c87d56a5b8mr895484a12.10.1797345857199;
-        Tue, 15 Dec 2026 06:44:17 -0800 (PST)
-Received: from kordpc.lan ([80.248.138.39])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8060f8c32sm782772a12.28.2026.12.15.06.44.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:44:16 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v3 2/2] wifi: brcmfmac: delete the flowrings of an AP that stops or goes down
-Date: Tue, 15 Dec 2026 15:44:12 +0100
-Message-ID: <20261215144412.31778-3-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215144412.31778-1-kudzo51@gmail.com>
-References: <20261215144412.31778-1-kudzo51@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q1/1rIXw
+X-Envelope-To: brcm80211@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360568; v=1; x=1797965368;
+ b=q1/1rIXwriK0kophEYXZaSXzFIp+aMe2TzbZhegc8kTQiyevCJZypdeoyyB6IYk6JCyBaOaa
+ B67Tct3aGxO8L1+80WAnwhOgiEIoMBzKefv7Gn7YTzAw4pWTFaSoNtTWFiiNJ2QSSjS6L1Litcn
+ 8Ku93gnt5nnaat23dOHLKLFY=
+X-Envelope-To: brcm80211@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -99,107 +58,196 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-An access point has a flowring for each station and access category,
-and one for its broadcast and multicast frames. The rings of a station
-are deleted when it leaves, by brcmf_proto_delete_peer() with its
-address. Stopping the AP deletes none of them, and neither does a
-link-down event: delete_peer then gets the address of the event, which
-names no station; on a BCM43684 it is the BSSID of the AP. When the
-interface is started again as an AP, it keeps the old broadcast ring.
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-Seen with a BCM43684 whose AP was stopped and started again at boot:
-the firmware no longer read the broadcast ring in use when the first
-start ended. The broadcasts of that BSS, ARP included, stayed in the
-ring, and once it was full flow control stopped the interface for all
-of its stations, until the ring was deleted hours later by a change of
-the interface type; the firmware then served new rings normally. The
-vendor driver deletes all the rings of an interface on a link-down
-event.
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-Do the same, and delete them in brcmf_cfg80211_stop_ap() after
-BRCMF_C_DOWN: brcmf_flowring_delete_peer() without a peer now deletes
-every ring of the interface.
-
-Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
----
-
-Notes:
-    v3:
-    - no changes; patch 1 makes the delete safe when
-      brcmf_cfg80211_stop_ap() and the link-down event overlap (Arend)
-    v2: https://lore.kernel.org/all/20261116124935.685189-1-kudzo51@gmail.com/
-    - the call in brcmf_cfg80211_stop_ap() now comes after BRCMF_C_DOWN,
-      in both branches (Arend): before it, a broadcast could open a new
-      ring between the delete and BRCMF_C_DOWN
-    - commit message: rings per station and access category, what the
-      address of the link-down event names, and the restart at boot
-      without a guess at its cause
-    v1: https://lore.kernel.org/all/20261110231145.206744-1-kudzo51@gmail.com/
-
- .../broadcom/brcm80211/brcmfmac/cfg80211.c        | 15 ++++++++++++++-
- .../broadcom/brcm80211/brcmfmac/flowring.c        |  5 +++--
- 2 files changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 28a94d94b6ca..b7381ea696fd 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -5496,6 +5496,8 @@ static int brcmf_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev,
- 
- 		if (ifp->vif->mbss) {
- 			err = brcmf_fil_cmd_int_set(ifp, BRCMF_C_DOWN, 1);
-+			/* the BSS goes away, and so do all of its rings */
-+			brcmf_proto_delete_peer(ifp->drvr, ifp->ifidx, NULL);
- 			return err;
- 		}
- 
-@@ -5511,6 +5513,10 @@ static int brcmf_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev,
- 		err = brcmf_fil_cmd_int_set(ifp, BRCMF_C_DOWN, 1);
- 		if (err < 0)
- 			bphy_err(drvr, "BRCMF_C_DOWN error %d\n", err);
-+		/* the BSS goes away, and so do all of its rings: no station
-+		 * deletes the one for broadcast and multicast frames
-+		 */
-+		brcmf_proto_delete_peer(ifp->drvr, ifp->ifidx, NULL);
- 		err = brcmf_fil_cmd_int_set(ifp, BRCMF_C_SET_AP, 0);
- 		if (err < 0)
- 			bphy_err(drvr, "setting AP mode failed %d\n", err);
-@@ -6754,7 +6760,14 @@ brcmf_notify_connect_status(struct brcmf_if *ifp,
- 	    (e->event_code == BRCMF_E_DEAUTH_IND) ||
- 	    (e->event_code == BRCMF_E_DISASSOC_IND) ||
- 	    ((e->event_code == BRCMF_E_LINK) && (!e->flags))) {
--		brcmf_proto_delete_peer(ifp->drvr, ifp->ifidx, (u8 *)e->addr);
-+		/* the address of a link event of an AP names no station:
-+		 * the BSS is down, and so are all of its rings
-+		 */
-+		if (e->event_code == BRCMF_E_LINK && brcmf_is_apmode(ifp->vif))
-+			brcmf_proto_delete_peer(ifp->drvr, ifp->ifidx, NULL);
-+		else
-+			brcmf_proto_delete_peer(ifp->drvr, ifp->ifidx,
-+						(u8 *)e->addr);
- 	}
- 
- 	if (brcmf_is_apmode(ifp->vif)) {
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
-index f03d0c68d67e..be879c1113f0 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
-@@ -479,9 +479,10 @@ void brcmf_flowring_delete_peer(struct brcmf_flowring *flow, int ifidx,
- 	u16 flowid;
- 	bool sta;
- 
--	sta = (flow->addr_mode[ifidx] == ADDR_INDIRECT);
-+	/* without a peer: every ring of the interface */
-+	sta = (flow->addr_mode[ifidx] == ADDR_INDIRECT) || !peer;
- 
--	search = flow->tdls_entry;
-+	search = peer ? flow->tdls_entry : NULL;
- 	prev = NULL;
- 	while (search) {
- 		if (memcmp(search->mac, peer, ETH_ALEN) == 0) {
--- 
-2.56.1
-
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
