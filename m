@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.10.52.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497656;
-	b=enguRqywwATJibc0wI9I/DfIGgyzrabw7SFdd8HEHs7f1GJ1nR7Rw1RqnAsEE157Xpbp
-	 N44NIqTDspb9SMmY5vn0FZzxJ10AeJwG7zRdVSrXrlZZ+00xtA+PlG9lYZGVe9hcWwwFy
-	 w9K3OWUbr1P7FVcrzmDjorq+nw1KNU8DfbiwCwypYNfNmJkuFpKjrID4qH0T/LLR7okP1
-	 hTG40I+uVqysZWlFLTcKsLK3LqmECPl3c7pQJ+lQuzOuwTs7eMhMHsA8kXQ4e3c3rCHtW
-	 32naarqbYLEraNqv9O3F18PW2i970v8PRnqcgp36V3oMNYzOYiGTbt1LiFcod0jSB+A==
+	t=1797608464;
+	b=oBEoewNyIRdYjToT7GtJCchxcHIKDMinua+ZPblGkNRc07H1Eq8gNyfcy7nOvjltAdYq
+	 b7vBZna5N6GyCxN+2boDrhHn594oe/2VzgY8/uTq5q3M33qSQucawlYz0x6oVbJpoZl7q
+	 0acv+62hf7/X8GKsIColQzuUyY5K3qzs/+Mz4wjaB+eTm6xZCVcHJm1T8/RDJMHDGVOe7
+	 VXxsslOt5nx9rWyEtavxzqZHTX7xGg/DenMAhTGmYm7qODk61KAFmBQheAb0/2MhRipzS
+	 fjdHRNuaZOf9+48nqvqI6sksh7YKrQwJkblGwBBAyk4C6bQ0lisFkmjV7T9i79NIWEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497656;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:X-Amp-Result:Received:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=2Udbhef0XJbCRW+12f7JW9KO7Au9PDJncVxAnl4Jsvs=;
-	b=SwqHkYJRmYGICh3eql9FWhPeKy1pD61T93cYKhpFX4yH6pfHl+bOmauuBDidburSMByU
-	 SLR78Emu5y2QZajehFfegNHR47DAEtilejnjw//UegwU6bizAfVpb+4a+O3lzVDb1OWt/
-	 jK7tDveQlTaQ8VP2nkoIiosV951VT95QtjrKMEDwe6UXTU1MyCaHro/mCVnAThr6afCkr
-	 d6JPRHfL4RVDYvX8XIG5IjvH8P27ySWuezkvMQRJsKdPy8oq5sWS1Zb4fJR9IChHcqYUy
-	 IWAGuTjHK+wqiLDYJSix6hnGadVHNkQEXvbF2HIcTd1P4No92yiRD/n/iPk4arCRy+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pEqrTqSfErJ+r+uqr8EStFiumZr6e0xpGYufXwpiJi0=;
+	b=Yiwg09enm6w1IhT897jGDJ4QReP10ALg8y+ZhxF7ZB/oOArJw1+RGZc2yBKyO4bBGqjT
+	 jdxvlZkjHiJnPrd0oBX8DbNcwAIY3NPlazQFQE45GGD3q1FVxpw6xeGJLa5sLS/CI7aX0
+	 AfYaNQsiSsMR2vvWOSadLZ6fviCwgOxqvA2WXydn689HEXcdEr98CEzU4DEYe6qNINJgk
+	 GG66HMUAJRCW7bf9SbU/YQt0A7MODx4woTLsAjdlJb5ldROTLhKUcdtZTFapAL/lU/saB
+	 ssTtoao3T6BIcRUSZapSlSaRUWy5DoKgwXamYw6H3XE2esgKu+5vpN8NSx7rsycsekA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infineon.com;
-	spf=pass smtp.mailfrom=infineon.com;
-	dkim=pass header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=V4wJs4ca;
-	arc=none smtp.remote-ip=217.10.52.204
-Received: from smtp9.infineon.com (smtp9.infineon.com [217.10.52.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMCaMkNi;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C88606A68C
-	for <brcm80211@lists.linux.dev>; Thu, 17 Dec 2026 08:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C88606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=infineon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infineon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DD1606A32D
+	for <brcm80211@lists.linux.dev>; Fri, 18 Dec 2026 15:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41DD1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=V4wJs4ca
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
-  t=1797497655; x=1829033655;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=aBK7U0yj7SD9ITKPnRjZKX7Pg16kx7aMoxXu/8EJbgM=;
-  b=V4wJs4caMS7s0Tpj/bqGgnNrgKd7GDCqJMPYEkO6LwPqKGEwXOk1qPRk
-   /k1IqPFukeTJSB3KD3hSQR4RcPEVtn9OQd1ZFWeF7Er3X1xgNXJaR/hn/
-   R15/6GYMsnXqnysvOSvlkyZ80BbhjDbtWtludamHh187b3mzIpeBwyj7f
-   s=;
-X-CSE-ConnectionGUID: 5lPW6UNDRGagFCpDZwXiSg==
-X-CSE-MsgGUID: TIpCPYF3QEi9r3PUgtVThQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="122792071"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794870000"; 
-   d="scan'208";a="122792071"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO MUCSE805.infineon.com) ([172.23.29.31])
-  by smtp9.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 09:54:07 +0100
-Received: from MUCSE809.infineon.com (172.23.29.35) by MUCSE805.infineon.com
- (172.23.29.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 09:54:06 +0100
-Received: from ISCN5CG5251XQT.infineon.com (10.161.6.196) by
- MUCSE809.infineon.com (172.23.29.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 17 Dec 2026 09:54:04 +0100
-From: Jason Huang <Jason.Huang2@infineon.com>
-To: <linux-wireless@vger.kernel.org>
-CC: Johannes Berg <johannes@sipsolutions.net>, Arend van Spriel
-	<arend.vanspriel@broadcom.com>, <brcm80211@lists.linux.dev>,
-	<brcm80211-dev-list.pdl@broadcom.com>, <wlan-kernel-dev-list@infineon.com>
-Subject: [PATCH wireless-next v2] wifi: brcmfmac: support external authentication v2 requests
-Date: Thu, 17 Dec 2026 16:53:53 +0800
-Message-ID: <20261217085353.2400559-1-Jason.Huang2@infineon.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMCaMkNi
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso1173513a12.1
+        for <brcm80211@lists.linux.dev>; Fri, 18 Dec 2026 07:41:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797608463; x=1798213263; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pEqrTqSfErJ+r+uqr8EStFiumZr6e0xpGYufXwpiJi0=;
+        b=gMCaMkNiEdJb8yf9tlocURREUX2Yhg0VLCRYzV6Qr7XQbBo8sB1Yvd9a1epARWKQ5e
+         +1wk8EE1//+5cH2+vpj9a08vftkKCnFEDra2hbhFfPWbtPqd+G7E4IoYS7kyLBjI/sDm
+         7Y1iXkFXrfZQUJiAoqtjnw0xGD2wTVnELsGUNy39H6XPaqtlkuaOvez0WCHMYDDl4zfy
+         +7SvJQDHX5gFHM7uHVCPnfiHGRj8pfBhfzNi6xOdlEkJ72FJuGijLB7+BeRFqmt5POf3
+         vjz1VxW5AIDPtAhDrI086nq0giySiMCiGECFhUhZpPVIbiAkE7ABk6lCyVqPc/IT0Lci
+         B5aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797608463; x=1798213263;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pEqrTqSfErJ+r+uqr8EStFiumZr6e0xpGYufXwpiJi0=;
+        b=SzC2MuJuIQYdYCp3JCUL96heBv3ttEm6zGTvTHSTwvUiYRDeFQU3CGbtg7zwtuGcDw
+         vzSPt/qcb0pbaZCHjRgm6Wc/Rwd0f0P83WLbFylKQEpMugoThL2NAYiiov5RVES98phD
+         dpBEcEX9QD5b1bAe+Fx/s9yGzPBHxuc6z4RJpXkEGMXBs1mRQjqesCM8S5nTbwmh0f7J
+         g5k0GFlJV8GoP+GKD6go2VWi3JHfqrgKU4bOTIl/pC5/sRraViMSdrlu1y2Lw2bzJXFp
+         SGsi7qtZu0eHXqnCtvCtP0KfHEMDmj6Se50Wiyok5Sibk9fOAqQKfUCgQAMeIrIoYHFI
+         lWlw==
+X-Forwarded-Encrypted: i=1; AL+hErHvumQXlXFA286q0qpkm6anNqLHhYIwN1hrD0acTYrBTsz8W4yhfyQLxIvgGoBjRXpBhDfMoxEz7Iw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHf9NeYqbE/aDqGBIvPF/Wxlw3AujQer0BkzjyWzxGUyNYwMXUY
+	mA0S5EIOhfss3pMN1SyR91WqKCc+Jzun+q7B9FvYJzYkOKCGI7EiYqt2w6gUQ06h
+X-Gm-Gg: AZFdTZf7elvoobpW1l9t12fDimwVpkiwIxLHju70+2k6vUkXIhDAE5C5w9J03oiIvJv
+	HCDM1Zlo+vBn6CzIayI31EuCCb6qlxfzjQKFpQT1NZ4Vknc17y/Tc23NrbTjQhgLrfM00XdWO4e
+	fraaJSEDz2opX1afFZJ2/X4gQDoazpkLOgAEf3Sxh1jwnFl3pqziYSaAXT5XpXaQnP4x6ETd2S+
+	11nVqkmybc0mrJwyQVsGjrTOuPjgEFnn5D+nuAvgFjOkPvCvcp+lYAWOw8m5JuTn9u00GnuWlos
+	+FmbgoOvtWUsA9nS0IDjG57bo/ZMGawittjeASI2JjYQ79LutKIaN6IDtRBsXmsYzGNQnBSYhXQ
+	1PnqAdINLCOSE+Gt1Cvs+HRfDj0EzBkFQynT8SbYh+ARAZuNkTB5Q6SMeObc5zuy95Dzzyp9d16
+	Dyc8DvF6kDZRbg9Vzq6luRLaQZWgEuCWkMksRPv6ruT/pUR2VZL5UIaq3KSjj7fp3McwFPHrtFD
+	X6gfnRtDVxiHR1BwvV5BP+ZdnXlsk8opiIN6CPTnIFe44mrYy5YilXPlzvVY1Y5OHvK7OjY8c8S
+	K0eh6GwAMUUvCqmwyNWAqQuVsk6Z8NenzM//WijnAxs6/S0+8kVtXx/T9kDzynAF4PgTP4Zeint
+	g
+X-Received: by 2002:a17:906:7956:b0:c52:75aa:9bc0 with SMTP id a640c23a62f3a-c5990f42a66mr22012066b.11.1797608462507;
+        Fri, 18 Dec 2026 07:41:02 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c089cd56sm64587766b.44.2026.12.18.07.41.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:41:02 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless-next] wifi: brcmfmac: flowring: return an invalid flowid when no ring is free
+Date: Fri, 18 Dec 2026 16:41:00 +0100
+Message-ID: <20261218154100.558614-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -80,189 +98,56 @@ List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MUCSE804.infineon.com (172.23.29.30) To
- MUCSE809.infineon.com (172.23.29.35)
 
-From: Carter Chen <carter.chen@infineon.com>
+brcmf_flowring_create() returns -ENOMEM, as a u32, when every flowid is
+in use or the ring cannot be allocated, while its caller,
+brcmf_msgbuf_flowring_create(), checks only for
+BRCMF_FLOWRING_INVALID_ID. It then queues the creation of a ring with
+flowid 0xfffffff4, whose worker writes the DMA address of the new ring
+to flowring_dma_handle[0xfffffff4], and brcmf_msgbuf_tx_queue_data()
+queues the frame to flow->rings[0xfff4], as brcmf_flowring_enqueue()
+takes a u16 flowid. Neither index is inside its array.
 
-Firmware-initiated roaming can select an AP that is missing from the
-supplicant's scan results. Without the target AP's information, the
-supplicant may select SAE hunting-and-pecking even when the AP requires
-hash-to-element, causing authentication to fail.
+Return BRCMF_FLOWRING_INVALID_ID in both cases, the value its caller
+checks for. brcmf_netdev_start_xmit() then drops the frame.
 
-Handle version 2 external authentication requests, which can include
-the target BSS information. Add that information to the cfg80211 BSS
-cache before requesting external authentication so the supplicant can
-retrieve the target AP's capabilities.
-
-Signed-off-by: Carter Chen <carter.chen@infineon.com>
-Signed-off-by: Owen Huang <Owen.Huang@infineon.com>
-Signed-off-by: Jason Huang <jason.huang2@infineon.com>
+Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
-Changes in v2:
-- Remove the redundant bi NULL check and unreachable error branch.
-- Restore direct WLAN_AKM_SUITE_SAE assignment in both request paths.
-- Wrap the new code at 80 columns.
-- Remove Assisted-by and describe tool assistance below.
 
-Tool assistance and validation:
-GitHub Copilot CLI (GPT-6.1 Sol) assisted with patch preparation and
-review fixes. Validation included source-level checks, endian and
-bounds-check models, and strict checkpatch with an 80-column limit.
+Notes:
+    Compile-tested only: the mainline driver does not run my BCM43684 (it
+    needs the BCA host interface, about 60 patches that are not upstream).
+    My tree has carried the same change since November, as part of a lock
+    for the ring table; I did not fill the table on purpose to see it.
+    
+    This does not depend on the v3 of "wifi: brcmfmac: delete the flowrings
+    of an AP that stops or goes down", which also touches
+    brcmf_flowring_create(); the two apply in either order.
 
-Checkpatch reports one false positive for BRCMF_EXPORT_SYMBOL_GPL.
-This macro wraps EXPORT_SYMBOL_NS_GPL and intentionally follows its
-function immediately, matching the existing driver pattern.
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-v1:
-https://lore.kernel.org/linux-wireless/20261208070347.3731555-1-Jason.Huang2@infineon.com/
-
-Thanks to Arend for the review.
-
- .../broadcom/brcm80211/brcmfmac/cfg80211.c    |  7 ++
- .../broadcom/brcm80211/brcmfmac/cfg80211.h    |  2 +
- .../broadcom/brcm80211/brcmfmac/cyw/core.c    | 68 +++++++++++++++----
- .../brcm80211/brcmfmac/cyw/fwil_types.h       | 13 ++++
- 4 files changed, 78 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 57689026525e..06ea4ba5e049 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -8704,3 +8704,10 @@ void brcmf_cfg80211_detach(struct brcmf_cfg80211_info *cfg)
- 	brcmf_free_wiphy(cfg->wiphy);
- 	kfree(cfg);
- }
-+
-+s32 brcmf_cfg80211_inform_single_bss(struct brcmf_cfg80211_info *cfg,
-+				     struct brcmf_bss_info_le *bi)
-+{
-+	return brcmf_inform_single_bss(cfg, bi);
-+}
-+BRCMF_EXPORT_SYMBOL_GPL(brcmf_cfg80211_inform_single_bss);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-index 1aa99390a951..a91a8e7b7f61 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.h
-@@ -501,5 +501,7 @@ void brcmf_cfg80211_free_vif(struct net_device *ndev);
- int brcmf_set_wsec(struct brcmf_if *ifp, const u8 *key, u16 key_len, u16 flags);
- int brcmf_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
- 			   struct cfg80211_mgmt_tx_params *params, u64 cookie);
-+s32 brcmf_cfg80211_inform_single_bss(struct brcmf_cfg80211_info *cfg,
-+				     struct brcmf_bss_info_le *bi);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
+index 35cbcea0abc9..b75b18f29e33 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
+@@ -143,11 +143,11 @@ u32 brcmf_flowring_create(struct brcmf_flowring *flow, u8 da[ETH_ALEN],
+ 				break;
+ 		}
+ 		if (i == flow->nrofrings)
+-			return -ENOMEM;
++			return BRCMF_FLOWRING_INVALID_ID;
  
- #endif /* BRCMFMAC_CFG80211_H */
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
-index e43cbd1fc732..f5b8d738a470 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
-@@ -245,23 +245,67 @@ brcmf_cyw_notify_ext_auth_req(struct brcmf_if *ifp,
- 	struct brcmf_auth_req_status_le *auth_req =
- 		(struct brcmf_auth_req_status_le *)data;
- 	s32 err = 0;
-+	struct brcmf_auth_req_status_info_le_v2 *auth_req_v2 = data;
-+	struct brcmf_bss_info_le *bi = NULL;
-+	struct brcmf_cfg80211_info *cfg = drvr->config;
-+	u32 bss_len;
+ 		ring = kzalloc_obj(*ring, GFP_ATOMIC);
+ 		if (!ring)
+-			return -ENOMEM;
++			return BRCMF_FLOWRING_INVALID_ID;
  
- 	brcmf_dbg(INFO, "Enter: event %s (%d) received\n",
- 		  brcmf_fweh_event_name(e->event_code), e->event_code);
- 
--	if (e->datalen < sizeof(*auth_req)) {
--		bphy_err(drvr, "Event %s (%d) data too small. Ignore\n",
--			 brcmf_fweh_event_name(e->event_code), e->event_code);
--		return -EINVAL;
--	}
-+	/* v1 is shorter than v2 header, and v1 flags may equal 2 (ABORT),
-+	 * so check both length and version to detect v2.
-+	 */
-+	if (e->datalen >= sizeof(*auth_req_v2) &&
-+	    le16_to_cpu(auth_req_v2->version) == BRCMF_AUTH_REQ_STATUS_VER_2) {
-+		/* Inform bss info to cfg80211 layer as during roaming
-+		 * Supplicant might not have scan results,if scan results
-+		 * are not found the SAE auth uses HNP by default and
-+		 * Target AP will reject the connection.
-+		 */
-+		if (e->datalen > sizeof(*auth_req_v2)) {
-+			bi = auth_req_v2->bss_info_le;
-+			bss_len = e->datalen - sizeof(*auth_req_v2);
-+			if (bss_len < sizeof(*bi) ||
-+			    bss_len < le32_to_cpu(bi->length)) {
-+				bphy_err(drvr, "Ext auth req bss info truncated. Ignoring event\n");
-+				return -EINVAL;
-+			}
-+			err = brcmf_cfg80211_inform_single_bss(cfg, bi);
-+			if (err) {
-+				bphy_err(drvr,
-+					 "failed to update bss info, err=%d\n",
-+					 err);
-+				return err;
-+			}
-+		}
-+		memset(&params, 0, sizeof(params));
-+		params.action = NL80211_EXTERNAL_AUTH_START;
-+		params.key_mgmt_suite = WLAN_AKM_SUITE_SAE;
-+		params.status = WLAN_STATUS_SUCCESS;
-+		params.ssid.ssid_len =
-+			min_t(u32, IEEE80211_MAX_SSID_LEN,
-+			      le32_to_cpu(auth_req_v2->ssid_len));
-+		memcpy(params.ssid.ssid, auth_req_v2->ssid,
-+		       params.ssid.ssid_len);
-+		memcpy(params.bssid, auth_req_v2->peer_mac, ETH_ALEN);
-+	} else {
-+		if (e->datalen < sizeof(*auth_req)) {
-+			bphy_err(drvr, "Event %s (%d) data too small. Ignore\n",
-+				 brcmf_fweh_event_name(e->event_code),
-+				 e->event_code);
-+			return -EINVAL;
-+		}
- 
--	memset(&params, 0, sizeof(params));
--	params.action = NL80211_EXTERNAL_AUTH_START;
--	params.key_mgmt_suite = WLAN_AKM_SUITE_SAE;
--	params.status = WLAN_STATUS_SUCCESS;
--	params.ssid.ssid_len = min_t(u32, 32, le32_to_cpu(auth_req->ssid_len));
--	memcpy(params.ssid.ssid, auth_req->ssid, params.ssid.ssid_len);
--	memcpy(params.bssid, auth_req->peer_mac, ETH_ALEN);
-+		memset(&params, 0, sizeof(params));
-+		params.action = NL80211_EXTERNAL_AUTH_START;
-+		params.key_mgmt_suite = WLAN_AKM_SUITE_SAE;
-+		params.status = WLAN_STATUS_SUCCESS;
-+		params.ssid.ssid_len = min_t(u32, 32,
-+					     le32_to_cpu(auth_req->ssid_len));
-+		memcpy(params.ssid.ssid, auth_req->ssid, params.ssid.ssid_len);
-+		memcpy(params.bssid, auth_req->peer_mac, ETH_ALEN);
-+	}
- 
- 	err = cfg80211_external_auth_request(ifp->ndev, &params, GFP_KERNEL);
- 	if (err)
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h
-index 669564382e32..1b1a675509b7 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/fwil_types.h
-@@ -58,6 +58,19 @@ struct brcmf_auth_req_status_le {
- 	u8 pmkid[WLAN_PMKID_LEN];
- };
- 
-+#define BRCMF_AUTH_REQ_STATUS_VER_2 2
-+
-+struct brcmf_auth_req_status_info_le_v2 {
-+	__le16	version;
-+	__le16	len;
-+	__le16  flags;
-+	u8 peer_mac[ETH_ALEN];/* peer mac address */
-+	__le32 ssid_len;
-+	u8 ssid[IEEE80211_MAX_SSID_LEN];
-+	u8 pmkid[WLAN_PMKID_LEN];
-+	struct brcmf_bss_info_le bss_info_le[];
-+};
-+
- /**
-  * struct brcmf_mf_params_le - management frame parameters for mgmt_frame iovar
-  *
+ 		memcpy(hash[hash_idx].mac, mac, ETH_ALEN);
+ 		hash[hash_idx].fifo = fifo;
 
-base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.25.1
+2.56.1
 
