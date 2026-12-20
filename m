@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774085;
-	b=zyyoGovsiGLKyyj8ib5mEikJ4F4vEBEDEhcliommQ8xaVUuK/qnmLYOmGSgiM2ARYjYe
-	 CxjUIj2aRCCkv7y6gWjRIejkRyVHndmHEjfuOlmQ09dqSp4oAMBVilAEQBZLd6OotKdvG
-	 8lCH3wJQlP/v/iDKm0nqVwyW3jH7wBXT7GV/pSJ/Ut+dyd6CRNxR29LkbQQ3kAMyTZrP0
-	 fz2/V/f3HUmRqYvDAcWqaMJVQlndz0TKd6bQ8GzCVUc41YNbY8EbCBAMLCntDfdU07mk8
-	 hJfy1RxeHQcCDIZmoAqpaUvHOLm1ICWiZqdgQ7bzZq++jCtyKvzDLAWvPRzj5finLig==
+	t=1797774088;
+	b=3teBSwwOCXwAWfngLvXTdq3nhed8evcLJrhxdRlqrrW4fAk6r3OF6dpzJIR3WUWioPmD
+	 nyd3gFsbuxEbslASxLREl+fLKsgTl+sSEGoaMVA/WtnJFTu3j2bDtg5OqHGDUwZ4Ciunj
+	 Z/VA57qsPrRniVxPUHT0WDgyLXRTyErwilP9J8BBHNgjozKSz/FwzLKwbalqW/0VttTt3
+	 89nvIzRJEQQ39/ADTLpxE7vu0Xb9M2je0+4v+2+XCGh0loJ+TaNJPk/aZUg1hCOJ7FHpX
+	 egbxv/iW1OE5cMpmfwzJUtNkFLeeDRbNDDvlL8UkGBy7CKyjWi/6tuGMTICtl32L0uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774088;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=pje7hLJ/KFLHYyJNpS5F9qFHiWudlE6WQmaoIS23lqI=;
-	b=qfl9GLEM8SnYBBwIcBuuEr7aSrCr91DTA6IqW493AnpcuT1d7wvVLsnmSPeuAkpkSXdL
-	 UeIsM2U/n3XCMyZhVr6Zo4wPBnhxh5KupMRMNFeEeCJ9q4ZikbnTTpwwAchUPkaNkWkf7
-	 oafZkocMoTqEYjWH7G739Dsn1Vaw0lnVuOBpZRfUY1BJR6RhSdS0nZmaHROM3L+EHh2Ea
-	 6Cfia9ytli+ha/6b2Jb3vVg0OteUdTxlbfQzmRJCIlc0uHSQt9EesdUfleox+7dA/BUVV
-	 93Wm1OzU7ruff9Go8/dp+RsatILEr6zRaCBvRMDs6kKvDsRvTc2jds33HrjtAFG1o8w==
+	bh=fMz7n2aaIQihBrkxxXofrSwpWz04B15/5+2AFoHZ07s=;
+	b=IFMMN+FES/ZG/eDwNR/55GEXlOCadDoEh6AWtEX4aIneZh9Kt2E1pnkTdv9Twi4qPKJ1
+	 6/iVNoi7sEdx7c9Md100Vbv5hEddSEMI4sKDU2lhvEf3azgFoEL1WCQ2+ApIs7vm/sr7a
+	 7kTxZT6548PA1c12EapCQfgVNms1u9ETd0DGXkFDFig0TDqrWir8Mgvv/E1OoqhsrI9rr
+	 dS0pluKaVRpT6ZRXRzywe8EQYvvG0JcNunH7abXK/OQp5C62ysQJatZGyexPtsB2yzHzw
+	 K4I1a8s4/Yra3howgSmdmerUNdhf2tITrUJpGbw9owMetBH1ossfPJnNmpQNZS7Y7HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SkAIvdhj;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A8dNm8ee;
+	arc=none smtp.remote-ip=74.125.82.98
+Received: from mail-dl1-f98.google.com (mail-dl1-f98.google.com [74.125.82.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB18F606A33D
-	for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 13:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB18F606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411BD606A33A
+	for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 13:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 411BD606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=SkAIvdhj
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so245996a91.3
-        for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 05:41:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A8dNm8ee
+Received: by mail-dl1-f98.google.com with SMTP id a92af1059eb24-1c00498b961so3235618c88.0
+        for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 05:41:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797774084; x=1798378884;
+        d=1e100.net; s=20260707; t=1797774087; x=1798378887;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pje7hLJ/KFLHYyJNpS5F9qFHiWudlE6WQmaoIS23lqI=;
-        b=Rq46dajQA0obG3CWJ4fAMXPvdrMWwXaLJ38O1GlPGXbNiO8jDO78IYBAbytZEa86tz
-         7a5bv2QvfItgXLfzRkNCr3J2sgdF8P59lLshXjqn8DnoMw4tQov8xmAw6HEpzex5kRKp
-         JEfVNX0wFJOvD3ijy4lYH1/+7LQ1Zj9oSG/UckPaS8VxKMA/g6W6Ted8+rFyxoAGe+DL
-         d7cgqDXD0lmjlFmcG4/ReDAE549adCf+wxbM3lscbuEVvEx9ogg1nBPh4l9BRvA0TPUf
-         GzSrqeGuZwbUZvANog+9QQ9SJKCAlisqiXqzwZs3gITJ8E9DBcpJ0s6UvwrCbotUCCFG
-         jhNQ==
-X-Forwarded-Encrypted: i=1; AL+hErElKXheW/BidkGK/V+tpOhtBkxDrEmNmDTokuHNtNFrm0ijEqUM9ZQCmVZ730NiHuitebZD6K6foxs=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGxYB6+2Sk/kVYsBqfNy0akmqNZGToTEyXm+Nx4OhUgzULqOUK2
-	62+dVpWiEfieitA4UwDP+QeEkrdrYWKTOAS0yJFwIL+oAC0OGFVG6tCh/GY/Zsea6ZiFuWrE+bO
-	XWDzGlR/y4+IKVAXrtOEaUW5WqH7EKERiCTBpS0hqVXEghmAlz02FIRePRESmANBbk34szZdEyu
-	WQk9fU3/lewD4k9zac4exBdVOtZpia4vXH2qOzSUmi+7sdFjLHM4WoCcj0l2dGWcpLhguPZuhV0
-	1XtaHMDD0lENjbmV0U10g==
-X-Gm-Gg: AZFdTZd3rgLUzOY27QCa6WKLgJB2dRYIFpNZ4DW+U01l0z6ZLAYItAeYlPmPbAxJ520
-	MT8T8BMm5pp/U+WRi7RVxBvcgNh0B3cW5kM4hY0IWgCCgZka1BQ/Y/X1hFJfUW44bcUAaCkfpF0
-	E221N8IdRD3somn8T/5KNe4ccIXEG/+JFrKEAuUigp0ph3gzqgA1KxQ7lT+CbW8tXs2W6/2lCSD
-	uUaWCgaLJzoHA9CdvwrlHYBWx+hnzEdJr8ve/HYWPgx676uGug3kDGQWjgamwV060uZ9Kd9w2Df
-	WvA3J0OQ5DElhIbp+4KDCieegmCWU/SnScybrdes1Ge2dMxmrMm7prHVnkEvba5QzzSp+4bZ4So
-	WfYQWlILWmlmtzkWKEdqXSIN2/X3yJHEd5MO9xk1oVHv/JTf+dMuhfiphsW/vNPztHYGJcEt7nb
-	rsNDqtT3Tsa0qWjKRuaUABDqS5mfXmZonHp8Mp8UVDVSkTUlOYDw==
-X-Received: by 2002:a17:90b:5291:b0:3b9:4bc8:b1f4 with SMTP id 98e67ed59e1d1-3b9b421bf79mr3823523a91.24.1797774084096;
-        Sun, 20 Dec 2026 05:41:24 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9898faa26sm2126767a91.1.2026.12.20.05.41.23
+        bh=fMz7n2aaIQihBrkxxXofrSwpWz04B15/5+2AFoHZ07s=;
+        b=iHJeaLD4SeAeR53cUu5wW8GZo5/R2NY9vUXJVVo364G0KdhGnTbM6fbZrEaMOei+LB
+         y3G1HetkJxKlLqEC7YpvhY/fI4MZjw6IxAEslg9IkYa4YRH//JUx7pAW8EcfMW17c1Dp
+         hR2/HYStM+4QPjKdwYVWNGddfK8ABJ6g1Mv0e8oyTxZ2Em239PmuMck7IeDNi1FZtIsG
+         hwhGTGwV8iAxY7Il0wSNlQjqQ0N5+mKMl3R3+10xALTqauluu4sjrt+72HpRWZ9tYtSq
+         4SSfD8fwar9o3y3ZhZJMcc/U2lTpr8VSy4hMLFQW0oY/F5hDlb5MxHEfzabENLly9mGU
+         xxLA==
+X-Forwarded-Encrypted: i=1; AL+hErGo2py9liP2QXHTZML9+LHqoXyJsam+e6RPrtHXkAWoRz6CoRVA50tsTCZrNhvT1P8x7N66GMzZhJU=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHzS2T5D5uTV5D7Q/DRbQ2cYc8Agz+XB8RzHWIcEVuNeG/VlkAt
+	e2UpSK5RBRprDF0xf9ui6EZi2YQb6zRT9tmfreJIFjcw+jWWXujEoXNwnI7Q4n1DfDlPI4sb0ac
+	oIYkj1RB3UGIuVD3qHSnmHnWUSj0M/cP/JiNYtMVKCSnLsPd8VyrKPaTfE5PLkpP9MfWuONHucC
+	5KKsUyZ3ZTArGO0GeciYIQriqW1C3I64ORj1+pJnsB/UfkwyjK3lH91zya3B3MwkMaH+hSkOnL5
+	hhhaWOw5QbwKpc37XUw6w==
+X-Gm-Gg: AZFdTZfl5xciL5zGl2F/VtPvT4cP0KdJCNRyeeza+YihmdquK/hglS8mBC0PcQIU6mz
+	zehjzkrEl1MCYefD18nbCqV8CHZMKLgbMHnP09jjCkBQ2rnnBHOFRhpKXqmSOU4RQo2FSjpKKUv
+	X7EQCmMFFyQZz5JRlm/zhfCuTAPs9PE6fJq4m4XiEfDhR4pl0UjiQTBwDFN9Md0ry6MlLq/UAkY
+	wNIoauiCquYM4ioADg0vcq/otqAsD4IJQljfWNERRh7w74WnESydrez22ulE1UwHlTpU20OMx0E
+	p86vK7cHrEQPPgzOUCTuxuAgfnR/9wCn8jE6fQtEDwIxDSkujsW/Zjj/JkQqrNL/sm+rzBeLvie
+	qTyL3/UP7ijabpkSYdk1csmkrs+Rm2+Z9WqHQkUcBMwKA0gGJwxDhBLPiIURih0VJPPczZR9fHu
+	zfTjrEGzA07ZwAW/k3gP5tDeXKjwM/LHFAGqJklbR2qAPpXdXA8AQM
+X-Received: by 2002:a05:7022:b152:10b0:1c4:cf99:8c41 with SMTP id a92af1059eb24-1c4cf998eccmr921355c88.12.1797774086951;
+        Sun, 20 Dec 2026 05:41:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id a92af1059eb24-1c1586169f3sm169523c88.2.2026.12.20.05.41.26
         for <brcm80211@lists.linux.dev>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 20 Dec 2026 05:41:24 -0800 (PST)
+        Sun, 20 Dec 2026 05:41:26 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aae88a7b5so2247551eec.1
-        for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 05:41:22 -0800 (PST)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aa164ef9bso3639717eec.1
+        for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 05:41:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797774082; x=1798378882; darn=lists.linux.dev;
+        d=broadcom.com; s=google; t=1797774085; x=1798378885; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pje7hLJ/KFLHYyJNpS5F9qFHiWudlE6WQmaoIS23lqI=;
-        b=SkAIvdhjmmUZkZSNo+q+FXtAKW00IdcH6n46LNhADO4Dz360aDYYAByEEou0hglmyH
-         leUuoyWWEd4zz/RohN5Lza6E3TLlJJB3Viic+U9IzcmYxxhBF4hbE1SlAmqaVXcSZoeA
-         Hnspzg2qSayEMNYwczGyPlzJzWhhpmMQF8J1w=
-X-Forwarded-Encrypted: i=1; AL+hErFb/1vgUiY87COCvhtAdq3zU9Kz5xicsi11Jnx3XPyWhaIps8ROLc3Kn9VMrKW6nDexWdb7wBXbAwA=@lists.linux.dev
-X-Received: by 2002:a05:7300:2d06:b0:38a:bcd5:59d with SMTP id 5a478bee46e88-38abcd506acmr557182eec.20.1797774082188;
-        Sun, 20 Dec 2026 05:41:22 -0800 (PST)
-X-Received: by 2002:a05:7300:2d06:b0:38a:bcd5:59d with SMTP id 5a478bee46e88-38abcd506acmr557150eec.20.1797774081647;
-        Sun, 20 Dec 2026 05:41:21 -0800 (PST)
+        bh=fMz7n2aaIQihBrkxxXofrSwpWz04B15/5+2AFoHZ07s=;
+        b=A8dNm8eeYGMxXRjTDUjDkVzaqYykCSi/YT/FFTLgMeyyxTM1Wl/GIi8cxnik2zHFkb
+         SZ+Uf6Mky3zDLUivNZitLbjDRY62XX1EjlBfoH0qXmR4PbNYIdNk9XAos6QXTF04kE4e
+         Gx3YL5PxPPGMJEsKWC51cZ6pSmn0GOuBtMI4o=
+X-Forwarded-Encrypted: i=1; AL+hErHmIcz6sjhV6prmZ5zJtBzyAR65RaBwIEbnfOypKwBLKrUhf0EpXD1v8TRLpCnFEwCa1hOeIYgLmMY=@lists.linux.dev
+X-Received: by 2002:a05:7300:6da0:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38a9cfa3699mr5858078eec.19.1797774085178;
+        Sun, 20 Dec 2026 05:41:25 -0800 (PST)
+X-Received: by 2002:a05:7300:6da0:b0:386:9d4b:9403 with SMTP id 5a478bee46e88-38a9cfa3699mr5858049eec.19.1797774084581;
+        Sun, 20 Dec 2026 05:41:24 -0800 (PST)
 Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm6028955eec.4.2026.12.20.05.41.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm6028955eec.4.2026.12.20.05.41.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 05:41:20 -0800 (PST)
+        Sun, 20 Dec 2026 05:41:24 -0800 (PST)
 From: Arend van Spriel <arend.vanspriel@broadcom.com>
 To: Michael Reeves <michael.reeves077@gmail.com>
 Cc: asahi@lists.linux.dev,
@@ -102,14 +102,13 @@ Cc: asahi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Daniel Berlin <dberlin@dberlin.org>,
 	Yureka Lilian <yureka@cyberchaos.dev>,
-	Neal Gompa <neal@gompa.dev>,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless-next v2 4/4] wifi: brcmfmac: Add support for PNO version 3
-Date: Sun, 20 Dec 2026 14:41:10 +0100
-Message-ID: <20261220134112.1913270-2-arend.vanspriel@broadcom.com>
+	Neal Gompa <neal@gompa.dev>
+Subject: Re: [PATCH wireless-next v2 3/4] wifi: brcmfmac: Add support for the 6 GHz band
+Date: Sun, 20 Dec 2026 14:41:11 +0100
+Message-ID: <20261220134112.1913270-3-arend.vanspriel@broadcom.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-6ghz-v2-4-0b38e2811716@gmail.com>
-References: <20261208-6ghz-v2-4-0b38e2811716@gmail.com>
+In-Reply-To: <20261208-6ghz-v2-3-0b38e2811716@gmail.com>
+References: <20261208-6ghz-v2-3-0b38e2811716@gmail.com>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -122,21 +121,52 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Tue, 08 Dec 2026 11:05:20 +0000, Michael Reeves wrote:
-> Recent firmware versions introduce version 3 of PNO settings and result
-> events. Unlike prior versions that only provide raw channel numbers,
-> version 3 provides complete chanspecs, resolving band ambiguity for
-> overlapping channel numbers (e.g. 6 GHz).
+On Tue, 08 Dec 2026 11:05:19 +0000, Michael Reeves wrote:
+> Enable 6 GHz band support when reported by the firmware and HE is
+> enabled. This includes registering 6 GHz channels, populating band
+> bandwidth capabilities, adding regulatory rules, and parsing 6 GHz
+> chanspecs in channel lists and scan results.
 
-The configuration path still drops every 6 GHz scheduled-scan channel because
-the pfn_set channel list contains bare u16 channel numbers. Version 3 is used
-for the parameter layout and result parsing, but does not enable 6 GHz PNO in
-this series. Please align the commit/cover-letter rationale with that actual
-behavior.
+[...]
 
-You may add my acknowledgement in v3.
+> @@ -234,7 +272,9 @@ static const struct ieee80211_regdomain brcmf_regdom = {
+>  		/* IEEE 802.11a, channel 36..64 */
+>  		REG_RULE(5150-10, 5350+10, 160, 6, 20, 0),
+>  		/* IEEE 802.11a, channel 100..165 */
+> -		REG_RULE(5470-10, 5850+10, 160, 6, 20, 0), }
+> +		REG_RULE(5470 - 10, 5850 + 10, 160, 6, 20, 0),
+> +		/* IEEE 802.11ax, 6 GHz */
+> +		REG_RULE(5935 - 10, 7115 + 10, 160, 6, 20, 0), }
+>  };
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+5935 MHz is 6 GHz channel 2. It is a 20 MHz-only channel and cannot be part of
+a 160 MHz channel. Please give channel 2 its own rule with a 20 MHz maximum,
+and start the rule allowing widths up to 160 MHz at 5955 MHz.
+
+[...]
+
+> @@ -7608,6 +7658,18 @@ static void brcmf_update_he_cap(struct ieee80211_supported_band *band,
+>  		mcs->tx_mcs_160 = cpu_to_le16(0xffff);
+>  	}
+>  
+> +	if (band->band == NL80211_BAND_6GHZ) {
+> +		u16 capa;
+> +
+> +		capa = FIELD_PREP(IEEE80211_HE_6GHZ_CAP_MIN_MPDU_START,
+> +				  IEEE80211_HT_MPDU_DENSITY_8) |
+> +		       FIELD_PREP(IEEE80211_HE_6GHZ_CAP_MAX_AMPDU_LEN_EXP,
+> +				  IEEE80211_VHT_MAX_AMPDU_1024K) |
+> +		       FIELD_PREP(IEEE80211_HE_6GHZ_CAP_MAX_MPDU_LEN,
+> +				  IEEE80211_VHT_CAP_MAX_MPDU_LENGTH_11454);
+> +		data->he_6ghz_capa.capa = cpu_to_le16(capa);
+> +	}
+> +
+>  	_ieee80211_set_sband_iftype_data(band, data, 1);
+>  }
+
+The SM power-save field is left at zero here, which advertises static SMPS.
+Please set IEEE80211_HE_6GHZ_CAP_SM_PS from the firmware capability, or use
+WLAN_HT_CAP_SM_PS_DISABLED if SMPS is not supported.
 
 Regards,
 Arend
