@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787404;
-	b=qPaGYFYaGYWaj7kMv6zP6gocaJRqYujmfLPzINBpq3Ri9RDn0h/GHNcIRy4ryohKtLaW
-	 qXglJD1LLCQYGGqeL4mTJEVfKRdVDZdohewQYtVNzWqIJLcX+lJxEeGo7ZjPDrooyUlP3
-	 HaY83dKbd+7ibIyUj+1rCd6RiMJG+mRboFQ8XPcs59Fdri3yiVMm6uuPgCikqzYuQR9+k
-	 96yBHcZ6qOiX4NqiiHzo222hUMw9Y4xp3i4AAzx0/5uRlOIifepYalS/t/GjWqP9peX1T
-	 mIjQ3w1jkeKccZflHGHaoFa0hUPLsiNR9c2JpZuaaf8aUhi+zIW8IVctn3Ex72tuBGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787404;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797825679;
+	b=I3+wavNcTtljU6p4c/wwNFspnKliut/pUh0wi61eE3b6to4I2ZM4wsbp/KbsNPrv9dn2
+	 uOaFb68bIAK6+oav99ao52a7aeIYVW310eOo6rbA9673r9B85WHxASjATjmREVf4ekPPr
+	 CobiTDR8n/j05YCgT3C1IX4bgB4veb/O45YAZlyfhhzkMneMe+JtnXoHaJ/O1JpNXLWS/
+	 j5Lvga+IYECX5xkLmQKDqX1fYXC7fGUYrFjw8mNWjXqIxYm47aDwAqUbA1efoV7b6AWoq
+	 8cDmvbcqgbFznUqAFBKiQtQmJN4X36w0+rbtmQ+5optX8Gklqaw+RUhiSl1S7mXXCyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797825679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+upy54kHHYbeCTw6A6O5TIv6jEloCghsDr0TGiGa+0U=;
-	b=cYyASIWQPeYTNNazwWB9Qaj1FvhKmA2yLx3bVZb6BekKPp0sDNjrZSezmZCmy0SLm5xo
-	 Y+UytBAg5OImiAXeavVO6LZgwBLGLTOXZcUDB8wn7NN2y3kM3ycOe/pT7pXSMlX7s9cD4
-	 /e4IQVPeVkm4z+vouZa1AmimXai6xhuYm8e9qnhvRz5wdrEC5n+ArJFcGK30TK7AFRtAy
-	 S59T4UCXf50ElMIktvX8wPEfBWV+Y/FmxeibVCk1W5d1wrAKy/3zp4GoNsUtepFdLZqaz
-	 3dSSFNKYON0IFl9KRGOcMeVtLi86uqKsR+ThhyJzOgsXlMg+z9s4lBVZN//eWkmzHuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+	b=M1Bb9lSTv6CwH8ADfePkDIJWvGosBVPtiF8h9Ot7ThKmQ6Yun7pv2mIX6eT5XlzVMjUU
+	 OMklOYCPaZEV609e/xZ9IejIK6cTeA1OdwoaloMv5xpy1qQm1bcI0kmmIH6fGUHDqAxp2
+	 ulb2kc6KHkxBiiawEVOvGRjKHnGc85zY4MwWrJBc8Sqr0fCf9zVEXrD+HmF+1+V5YK2Yr
+	 2lGCC+tHzO4Ju6ybwMLa+OvGUZXZIlZDj62lxWK66uJ5EBKPrl9GhQ3XA65fTEEY8uT2o
+	 7qLJegcfOljOD1bD09JlKJEHoyY3/NigTqzYNJp8xCe1iWNs/xnhZemcDNNZH+4AZnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SKxGHwwx;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tuY9s3ll;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6512D606A31A
-	for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 17:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6512D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0878A606A31A
+	for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 04:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0878A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SKxGHwwx
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so11009629eec.1
-        for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 09:23:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tuY9s3ll
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3beff02dd07so7476001fa.3
+        for <brcm80211@lists.linux.dev>; Sun, 20 Dec 2026 20:01:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797825677; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o0+59y+0FEQTxbYjFipJUefRgtmcRvvrKn9uNcfgqzjGQmUF95k6y4LJgaMDWYK8Lu
+         azhfuy+FhJmA/qwt5z9WzdXJHJ0LT2/XMDtqUqB9MqLAfG7QpH6w1EuAB32WSn33gVbN
+         L9Hnw0RVZkoOTTkJBW7/JmKNfqKS8/YgadJwSXxijKn5Aed7dSvwBxGAzs1tN/y9T18R
+         K2eBQCz710YXUX1uu5AqSZ3E1jKlVumMAYEqicJ5VHJsBxHjfl+mc1ja8zafykrdpcRx
+         Z0avEqG89joyvfNDjNyMgSFKaqE1B0GCb7liUg2DgW7g5ZBHOSGr9SHzGNSVORsO8fAf
+         /qgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+        fh=+963+kBlCqnve5y/dNb4huNXLzlev3z1W9EBMQJ+gdY=;
+        b=HZv224TRd88dn9h9AUYpbEMNQeGxR/KaDDZlSg3ogAA1mRFOgJ0eyRMUDN7pxO+Upz
+         WghO3zuj16ENJ1EUYScb0JwdfsFJVExg92MuHk8hvYdl1oeki2aazJT5nL1vv+sTrH1P
+         5zOQVYvTqjeWQgcNjiwsKRsjqmf10gwTxeLtNhGFBSPYNig4O32BPfpOLT0P4lKFRZH7
+         stBReYm+kHZEcZdU+B5GaHx3K4j+xG4dvw3f+7v/WAtdJNiDmMGmDXEwAdOJVwZH6sPO
+         4ApnhGKvpf8yxlK/HwJMMuUUZDJjLyuu8rJqp1SBm7MxvzuKar+truYdBgP2hi+TPP3r
+         xM7A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797787403; x=1798392203; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+upy54kHHYbeCTw6A6O5TIv6jEloCghsDr0TGiGa+0U=;
-        b=SKxGHwwxx+Sr6X5+nrTPzSsgkoEbz3oeT55Twk8S+wbAW4iknIe56z4VfdKzy8VHZZ
-         XOs7Vjhp0g9oaSZbu52ScEIcu2a2H0F+eRoBXxRhhigmzfLX7mdzuWOBCE4qp5PqHkpZ
-         39FJP8hlPnkChU9YFBFyHIoUQfYVTLHJBqMJP1xCJjNNPZLmOweq0rrAGVB6kxftH7ZU
-         YLe8PpEaFsYvTElqC7A/MUCDBePAs/TkRD7oHUXEXkKSiSkTdMWblyeZAC/zCRuIScXD
-         rXUPaCKccCjekhaGvbrCD8UHuPcqyo+yNUd1+EKjSrBF0aWiMcsSxYE4jQWXSTMZHfcK
-         EI9g==
+        d=gmail.com; s=20260707; t=1797825677; x=1798430477; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+        b=tuY9s3llPQnY5WpePTmCAQJKiKJFsycuiP8W6UA1bBcUkl4lH7xNl8S4NY6Yyh7Y49
+         mTjLo5QXbB49tRFwg6tyl8XElW0gNAVYiraWpfAbWhmSJlt5ZiI1j9b9OFtUtWeVVbV/
+         ps4osJs2jALUm0a0MnAiQ9PeCGl/CPGwNR1kYMUFNZV5RPsC9kkGnbkgt4i6escgqGvF
+         bE8pA8NAOeByslI8YWApFaF0EqfSd0jA14WMPZOOI0CL8b2uRVtEWaopros5YtYO1lAN
+         FhapiCxg8a4sD3PRvfoUfOcIO3VUqXYvsmRVGoSKocRJ/4alPg2zg+SYdCN4fZqPlkM/
+         dJfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787403; x=1798392203;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+upy54kHHYbeCTw6A6O5TIv6jEloCghsDr0TGiGa+0U=;
-        b=MwfHgjMqQO8qYuBGc+4LV5oNe09xk96cgUFnL8wLVYd+gtxqxLJwFRgwDyM2kdZxOH
-         VE+OaF4VgPoPzzXqLG7TUA9V0134M6nstUbNqMKVnVq+KcPyXPlHOSTBKPlDMysdnYWu
-         8mKUJM52TjdSZ/bqBialc2T9GSoiLQ0qWfHdrxVXefF3D3HT1CdmmoTmxELbTfXf1YIw
-         cJ3MbaxkymBFkUyBL/9Zv4vusMbFZToPVftAqk8xd65e8UYiq7pTMRA543+wxiEq8y5V
-         yiYwP5R1tL4zMnR78zC2CQoiri4R/zYk5UrSu/8aLB9j8kgHueXELFzmdD7NrmKkDTx8
-         iajA==
-X-Forwarded-Encrypted: i=1; AL+hErF6izPDCFPlFFeStqn874RDMXeFjfx6coDXiRqVFRC6DVmAIc5QY9Nsgi3uPpq2zLS2TUdjrHNvlWo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFSTcARMT+gQMvNMAH3F8TcP0KNmAiFM7LBqXzQ58Tql4RK++VW
-	ZHcazpFyiSDHf7haz8TNWFFt0mX/Iu0iITDBpJasJew+zPtLEIpqAqui
-X-Gm-Gg: AZFdTZfe0S32Eh7T/QTUy3BV0VKdAjAKR2kx8giY5+BVzMlH00MPnBa0wI0QnV9yrnb
-	h1Zey4RuO467NsFrxO5UjOrALNdt83ZAF43AJjdHxuFOf8YHc8lWmeKSqXvrjmx0zL/Z9HhBXY5
-	LlengCrKGbqaSHcJSrWE3CtZLZ8vIIapfVexcDthfE1xY77zl94fO1xeXCezFHoXhpBnS5D+jxB
-	DhT1EaQC7PpFYY80xAJpH67twc6WKEKnnFbPs8PQthN41FYKba42UaRomoAwyv/pyE16121kjj1
-	ezVJau5oRNdh+DxNxgxRoPlVHPo0Nv8XZlxDXBBm9S584hzI10Ev3DmkgxbPiSiXTXudWKc7PrE
-	UHaIDCd/APaL+wcz5qrAirG5UADWqlVbUbUazljVFDkQga3Tesx29hUpujHm5okSdJJJFMIdkaE
-	jGTZooXhsZX9JNMGuhJ+y99n1ali15wDYwuNwCmv/JIIqUtdK0JtqL6N9inPMly7HTKd/5UzX7y
-	w+tvVQUUl3U2evvzqdOECCjoW9rJOnRTFKjLe6U9A0TLez6zjivbQoOoGDQBbu6f97abnnldr6v
-	S1UdQimcCYMnKFjf/rKcx8sLcSxKh9ux+FaNy+XZjzQLRL9h8uCk92kdTzHmpzW3JZV7RiunpeP
-	s0+nsqkCCWabNlOm/G77rfBa8FCKmt2pzWDYCO3s8YsQelKYxQbBeKOL+PaDAfb1UytUqL6TX88
-	BuVgbHj2kNqNWVSr2r+Rj6mHiZj/+6hlXaFlRyXubvfsrPZSk=
-X-Received: by 2002:a05:693c:a797:20b0:38a:b324:3aac with SMTP id 5a478bee46e88-38ab3243d9fmr1784417eec.20.1797787403407;
-        Sun, 20 Dec 2026 09:23:23 -0800 (PST)
-Received: from suraj-HP-Laptop-15s-fq2xxx.tailee6f87.ts.net ([2402:a00:163:3509:b232:720c:7b04:9d59])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm7540243eec.4.2026.12.20.09.23.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:23:22 -0800 (PST)
-From: Suraj Sonawane <surajsonawane0215@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-mmc@vger.kernel.org,
-	Suraj Sonawane <surajsonawane0215@gmail.com>
-Subject: [PATCH wireless-next] wifi: brcmfmac: add BCM43756 SDIO support
-Date: Sun, 20 Dec 2026 22:45:39 +0530
-Message-Id: <20261220171539.53547-1-surajsonawane0215@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1797825677; x=1798430477;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+        b=toA5yuj+YQEMB2df3R0920QUn3DcbbfrrtYWi17rnx5KS1J2kKFKK4ySqcIUjBq66v
+         dYDnH4FIEDGKvxkOZCAAdQ7HrOqjsTMFeKxGsivjCS7ErGNIH9YW8roskyhPGETNMQfp
+         TnmfiNxtKSbOZlMEL8EawwfQIUlgMXP01DlfiP3Xa4T7nEDSskZMu9P1PwYcB6EL1o2E
+         AaL5WMi4vSnza6h7AF50tJhc1T48y7cRJICoupJcBTc1SxQzV3v+1KLaaI4V66znndCU
+         PfgWDIppcD9wa9Umbl0KU6n/Naz4rv4qnQP/Sh/PKbF1/YPmybRTG/ntyf3vTJun8MgI
+         djLg==
+X-Forwarded-Encrypted: i=1; AL+hErFiqoX1dktnq8G9rF99AVLwY7Hg6ozxZT0vw5fbfv1RNyDUHXfK4fSd7pyyCBqwEJQ5Fb7lzuEjlog=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFfRG1xfNZGIDEu9P5vmGx3yQGOsQBKg9V/KBSCt6CWNHgONtLT
+	bDt42kKNT/7r/slp/QRSsEM65IpqpVdAG/N7+pWxMiLYJxsHYwo/UUtDtw36dUocgw7OaRpw0Up
+	pIybRiGazx3oRDiXS8kKYXEles7HKsWI=
+X-Gm-Gg: AZFdTZfLqL/RHMiik6YgUmuQNCU+4elPHhaYzjwmW8HrdSbfx8LNEwVrc9u1VBspTKc
+	9VYZV507+mzzc9DyJgjWcqTLUDMZiiGvWYSEB05nRwJ2b9cZrusFJvhv799lCT9SWwR8NCxr+ON
+	QUKS3oVFDahs0aQ4T1W+jcYI6aZ6QDbTCANe3OqiXMe7oZImvEM+U5sgQFy3qS3Ev7aN9px+wvZ
+	bGjCWOI16JukupaafUqRiM4Lghl8rtHy4nYBZvz2ZSCUmq/EzKGS82QlEfNdmhFrlFzYLN9TIqs
+	eEynLAhflV3S2FfSOQ9W+n1LFkP8K9B6gMsKtdUiJCPxA96pEmgSsZ1Hli5CmDqpF+4oxQSeD0d
+	Yk5sxkl+93o8q8qiIFqsFUAjeyYQoOJu/MsMh0b4wNRj6IScnSvvn6qUW/g==
+X-Received: by 2002:a2e:a5c2:0:b0:3b0:4264:9886 with SMTP id
+ 38308e7fff4ca-3be7271520emr11264061fa.6.1797825676923; Sun, 20 Dec 2026
+ 20:01:16 -0800 (PST)
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -100,129 +104,67 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261208125930.2171-1-yogeshgaur.83@gmail.com> <20261218195020.1911671-1-arend.vanspriel@broadcom.com>
+In-Reply-To: <20261218195020.1911671-1-arend.vanspriel@broadcom.com>
+From: Yogesh Gaur <yogeshgaur.83@gmail.com>
+Date: Mon, 21 Dec 2026 09:31:04 +0530
+X-Gm-Features: Aa3M54ovji9xLDbHdIthMIR-KNLTGvEXP9ucgOOMlav9UhlFb5zH3D__4eO7vXo
+Message-ID: <CAG6enPzWO06vZBPaExG+Vtuu=--+QHFZ8huBYu-2-E-oGyyR+Q@mail.gmail.com>
+Subject: Re: [PATCH wireless] wifi: brcmsmac: fix shift-out-of-bounds in wlc_phy_compute_dB()
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	brcm80211-dev-list.pdl@broadcom.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The Ampak AP6276S Wi-Fi/BT module is based on the Broadcom BCM43756
-(SDIO device ID 0x02d0:0xaaec). brcmfmac does not know this device ID,
-so the SDIO card enumerates but no driver binds and no wlan interface
-is created.
+Hi Arend,
 
-Add support for it on SDIO. The chip is handled like the
-BCM43751/BCM43752 family:
+On Sat, Dec 19, 2026 at 1:20=E2=80=AFAM Arend van Spriel
+<arend.vanspriel@broadcom.com> wrote:
+>
+> On Tue, 08 Dec 2026 18:29:30 +0530, Yogesh Gaur wrote:
+> > Decrement msb first and read the second bit only when there is one. The
+> > dB result is unchanged.
+> >
+> > Fixes: 5b435de0d786 ("net: wireless: add brcm80211 drivers")
+> > Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2175538
+> > Assisted-by: LLM
+> > Signed-off-by: Yogesh Gaur <yogeshgaur.83@gmail.com>
+> > ---
+> >  .../net/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c    | 4 +++-
+> >  1 file changed, 3 insertions(+), 1 deletion(-)
+>
+> The code change is correct. The Assisted-by tag is no longer part of the
+> kernel submission process. It would still be appreciated if you identify =
+the
+> tool, briefly describe how it was used, and state how the fix was tested =
+in a
+> reply or cover letter; this does not need to be part of the commit messag=
+e.
+>
+> This long-standing issue should target wireless-next rather than wireless=
+.
+>
+> Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+>
 
-- add the BRCM_CC_43756_CHIP_ID chip ID and the SDIO device ID 0xaaec
-  (WCC firmware vendor)
-- use RAM base 0x170000, as for the 43751/43752
-- treat it as save/restore capable and set the F2 watermark as for
-  the 43751/43752
-- apply the AOS no-decode workaround used by the 43751/43752
-- load brcm/brcmfmac43756-sdio firmware and the matching CLM blob
+Thanks for the review and the Ack.
 
-Tested on a Vicharak Axon Mini (QCS6490) with an AP6276S module
-(BCM43756 rev 4), using firmware version 18.36.89 (g82208936),
-FWID 01-f6b86f6c.
+Tool: Claude Code (Opus 5.5 model). Tools used to analyze the UBSAN
+report from the launchpad bug, locate the negative shift in
+wlc_phy_compute_dB() and draft the fix and changelog. I reviewed the
+change and the dB computation manually.
 
-Signed-off-by: Suraj Sonawane <surajsonawane0215@gmail.com>
----
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c     | 1 +
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c       | 2 ++
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c       | 4 ++++
- drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h | 1 +
- include/linux/mmc/sdio_ids.h                                  | 1 +
- 5 files changed, 9 insertions(+)
+Testing: Build-tested only (W=3D1, no new warnings). Didn't have
+brcmsmac board, so no runtime-tested. The change only reorders the msb
+decrement and guards the second-bit read, thus the result is unchanged
+except for the masb =3D=3D 1 case that triggered UBSAN.
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-index c6dd4148a..b87deb2c0 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-@@ -1001,6 +1001,7 @@ static const struct sdio_device_id brcmf_sdmmc_ids[] = {
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_4359, WCC),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_43751, WCC),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_43752, WCC),
-+	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_43756, WCC),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_4373, CYW),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_43012, CYW),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_89359, CYW),
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
-index 411188010..01585acbf 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
-@@ -761,6 +761,7 @@ static u32 brcmf_chip_tcm_rambase(struct brcmf_chip_priv *ci)
- 		return 0x160000;
- 	case BRCM_CC_43751_CHIP_ID:
- 	case BRCM_CC_43752_CHIP_ID:
-+	case BRCM_CC_43756_CHIP_ID:
- 	case BRCM_CC_4377_CHIP_ID:
- 		return 0x170000;
- 	case BRCM_CC_4378_CHIP_ID:
-@@ -1490,6 +1491,7 @@ bool brcmf_chip_sr_capable(struct brcmf_chip *pub)
- 	case BRCM_CC_4359_CHIP_ID:
- 	case BRCM_CC_43751_CHIP_ID:
- 	case BRCM_CC_43752_CHIP_ID:
-+	case BRCM_CC_43756_CHIP_ID:
- 	case CY_CC_43012_CHIP_ID:
- 		addr = CORE_CC_REG(pmu->base, retention_ctl);
- 		reg = chip->ops->read32(chip->ctx, addr);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index 72dd43b6f..fdbdcbc83 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -625,6 +625,7 @@ BRCMF_FW_DEF(4359, "brcmfmac4359-sdio");
- BRCMF_FW_CLM_DEF(4373, "brcmfmac4373-sdio");
- BRCMF_FW_CLM_DEF(43012, "brcmfmac43012-sdio");
- BRCMF_FW_CLM_DEF(43752, "brcmfmac43752-sdio");
-+BRCMF_FW_CLM_DEF(43756, "brcmfmac43756-sdio");
- 
- /* firmware config files */
- MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.txt");
-@@ -657,6 +658,7 @@ static const struct brcmf_firmware_mapping brcmf_sdio_fwnames[] = {
- 	BRCMF_FW_ENTRY(BRCM_CC_4359_CHIP_ID, 0xFFFFFFFF, 4359),
- 	BRCMF_FW_ENTRY(BRCM_CC_43751_CHIP_ID, 0xFFFFFFFF, 43752),
- 	BRCMF_FW_ENTRY(BRCM_CC_43752_CHIP_ID, 0xFFFFFFFF, 43752),
-+	BRCMF_FW_ENTRY(BRCM_CC_43756_CHIP_ID, 0xFFFFFFFF, 43756),
- 	BRCMF_FW_ENTRY(CY_CC_4373_CHIP_ID, 0xFFFFFFFF, 4373),
- 	BRCMF_FW_ENTRY(CY_CC_43012_CHIP_ID, 0xFFFFFFFF, 43012),
- 	BRCMF_FW_ENTRY(CY_CC_43439_CHIP_ID, 0xFFFFFFFF, 43439),
-@@ -3440,6 +3442,7 @@ static bool brcmf_sdio_aos_no_decode(struct brcmf_sdio *bus)
- {
- 	if (bus->ci->chip == BRCM_CC_43751_CHIP_ID ||
- 	    bus->ci->chip == BRCM_CC_43752_CHIP_ID ||
-+	    bus->ci->chip == BRCM_CC_43756_CHIP_ID ||
- 	    bus->ci->chip == CY_CC_43012_CHIP_ID)
- 		return true;
- 	else
-@@ -4292,6 +4295,7 @@ static void brcmf_sdio_firmware_callback(struct device *dev, int err,
- 		switch (sdiod->func1->device) {
- 		case SDIO_DEVICE_ID_BROADCOM_43751:
- 		case SDIO_DEVICE_ID_BROADCOM_43752:
-+		case SDIO_DEVICE_ID_BROADCOM_43756:
- 		case SDIO_DEVICE_ID_BROADCOM_CYPRESS_4373:
- 			brcmf_dbg(INFO, "set F2 watermark to 0x%x*4 bytes\n",
- 				  CY_4373_F2_WATERMARK);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h b/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
-index f749337a0..14d826ffb 100644
---- a/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
-@@ -54,6 +54,7 @@
- #define BRCM_CC_4371_CHIP_ID		0x4371
- #define BRCM_CC_43751_CHIP_ID		43751
- #define BRCM_CC_43752_CHIP_ID		43752
-+#define BRCM_CC_43756_CHIP_ID		43756
- #define BRCM_CC_4377_CHIP_ID		0x4377
- #define BRCM_CC_4378_CHIP_ID		0x4378
- #define BRCM_CC_4387_CHIP_ID		0x4387
-diff --git a/include/linux/mmc/sdio_ids.h b/include/linux/mmc/sdio_ids.h
-index dfffda3d8..b9f3f2a7c 100644
---- a/include/linux/mmc/sdio_ids.h
-+++ b/include/linux/mmc/sdio_ids.h
-@@ -78,6 +78,7 @@
- #define SDIO_DEVICE_ID_BROADCOM_43455		0xa9bf
- #define SDIO_DEVICE_ID_BROADCOM_43751		0xaae7
- #define SDIO_DEVICE_ID_BROADCOM_43752		0xaae8
-+#define SDIO_DEVICE_ID_BROADCOM_43756		0xaaec
- 
- #define SDIO_VENDOR_ID_CYPRESS			0x04b4
- #define SDIO_DEVICE_ID_BROADCOM_CYPRESS_43439	0xbd3d
--- 
-2.43.0
+Johannes, could you please take this via wireless-next. Thanks.
 
+Regards
+Yogesh Gaur
+
+> Regards,
+> Arend
