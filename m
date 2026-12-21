@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.174.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854320;
-	b=k5aWsJX5j3OZJttOBtGPsFZ/VxhplMTnFveYQ4Vz3grY+4tn2rAswcsDdFgN1Hf+jGvy
-	 LXEIZfAhg+PQ1m9PLP6LlpXOoTCqch1uw3slXM9jb60BHYOurc5nFBcKEfKIPz1oo3oWe
-	 HjEAsKmkjSsAEiccNP3E/EYhv1Te15bTDAAyECg+RSPPwQGqWktB23OKILwi6UF2713sB
-	 doXIBZaM3qM0cfra60+nbyn6h+GdYjXpUuZxg6Sg93y50jkQqUJImcw+c8206T0X47g1M
-	 JPtJ6qlP+qcyzQWH0gGz5SrwfdJ63FZK7Jfh2VWQX47xD2Rl02dMhoKF3W+0oMVlFdg==
+	t=1797854321;
+	b=TCH4sa7zLROOLju98hTS3ADBubm0ghlrinqXySp5Iqkv6LXX5WdR8E7KBLIpBPOVK3YO
+	 jcDB+MOddItrOkleEPIBB1sBqmJDEL7EC4q4Su+kPW8yTMx55Utaty7CJhLC88tpjp8mo
+	 y9/nqt2Eo39SAoQovBXiXCQcc+fKr1Hgxb/FK18rEXpX1tZw36eN9cy7yfxYrasGoNU1e
+	 xfoCeqNftBzmL0tcImu63ubIjULjYfB47Ulq1Icynl2qiD5F4aPM8iOrc4l4rE3Sq/arr
+	 m/RXcleBX9Yu4qLNd/719iDxhMGmevLNm9VNYelnSsF6MME0W7+xURKFEQhE0oz+Pwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854321;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yFsL/4TbVuBsSkbKAiICFdirMEFDySP5V4VfsZfkLUM=;
-	b=YypNI3LD5tQ8OOHRg7o1V3GHJbC+yJ4enQbyZbQIx+76UpQEK1i3zWVYmitH+1D0+TXm
-	 Q67b2lw5F07EFMRloxMa7Fn+EwCuYaqCoUbNZhQ/y1hcPFKAo4TZ+VmqPKrPEr6ovrVNg
-	 t/o4Fwr6tjvtfvKY2H390SmbGlmb8c1c3+XVTG2crPw/LRAc/HWWTfEKvVv7riRgqPYpe
-	 OJzSnQtqdP1X8F90v51c4r0JObSWWHT88an2GCiY+0pQ3ADwTNqM7uNhJHY3+WFyQUPwu
-	 w/1HEXj9RkV9B6YrCTRIYiE84Nhj64q6GAFqQ1bPzFSVBHNbEsvZBkoTHPDR0JZX5Lw==
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=147+5dE9QhuFgKir6Xac4ZcYalLsieS/p6cz86d/sQ8=;
+	b=Hn9Z1chLWAFkzHg2zE9Mp3bkSSjQ4vMQ/TncoF/60UFh9jGss9ZPo4PfZcI5pBETBsAy
+	 PnmAF2dzJ9Ec8x82oCAEZaJ20OuTC4Ry4JTcYUZiPh/gjP5dT2wbqn/0yhQc1x3iv1KrR
+	 6yC890dlrQlIgf6lig+C24pycW/r4C8pqE7RbQWLBF8IimLKZkgeJhe0GXqI0XFLoq8Ph
+	 UpYF7/zXzM4a1gsA/LA65gPhYurfNlP7Bxp8FGVZkDdQVL/6Z1vN17wOxqcWhcyMKyaJ7
+	 EQHtgM1451q/7VfMkHD4ksGxfvEdn450M74OoxOYMmRe0I6yc/t19su199C3draUkHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yandex.ru;
 	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=rWAjxIu7;
-	arc=none smtp.remote-ip=37.230.174.44
-Received: from forward504a.mail.yandex.net (forward504a.mail.yandex.net [37.230.174.44])
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=O5iGL6ay;
+	arc=none smtp.remote-ip=51.250.60.163
+Received: from forward103d.mail.yandex.net (forward103d.mail.yandex.net [51.250.60.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF3D0606A31A
-	for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 11:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF3D0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB49606A33B
+	for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 11:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FB49606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=rWAjxIu7
-Received: from mail-nwsmtp-smtp-production-main-26 (unknown)
-	by forward504a.mail.yandex.net (postfix) with ESMTPS id DCA9EC001B;
-	Mon, 21 Dec 2026 14:58:31 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-26 with ESMTPSA id IwcgQXle9Sw0-7z9OmwSZ;
-	Mon, 21 Dec 2026 14:58:30 +0300
+	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=O5iGL6ay
+Received: from mail-nwsmtp-smtp-production-main-26 (mail-nwsmtp-smtp-production-main-26.yp-c.yandex.net)
+	by forward103d.mail.yandex.net (postfix) with ESMTPS id F41AAC00AB;
+	Mon, 21 Dec 2026 14:58:27 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-26 with ESMTPSA id IwcgQXle9Sw0-YbiSdflV;
+	Mon, 21 Dec 2026 14:58:27 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797854311; bh=yFsL/4TbVuBsSkbKAiICFdirMEFDySP5V4VfsZfkLUM=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=rWAjxIu7+JpFTk/nsKGRwcKPv4bw4B9VM+xwz4dPp10KopDKp2bgNhrEPMuJFcatX
-	 Tna4yqYNf427a2BSlPbBDp0zgHTmQ7wltaNiykFKYqVWWAebvKzT7c1RRDdC2jAXbN
-	 213mp44z9RHsjPBwjACXBwrnF1k2zwkQcMhLZoF0=
+	t=1797854307; bh=147+5dE9QhuFgKir6Xac4ZcYalLsieS/p6cz86d/sQ8=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=O5iGL6aysmRNfMO+G58MyJwXcQjPLZNC0jU7N2sj8vBz6LhJG93qxVTw9z61XHhtq
+	 ZHWZI1kswaIWXdP66Z5Qxqh+0e+DQGriol5/DROplXaqL7H9uX1td9uNCPK+bpIr0a
+	 WxWx4CGp+73JkYs08kqyrD36nfT69caMdp5d/JA8=
 Authentication-Results: mail-nwsmtp-smtp-production-main-26; dkim=pass header.i=@yandex.ru
 From: Sergey Armodin <dolph-in@yandex.ru>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>
@@ -54,12 +54,10 @@ Cc: linux-wireless@vger.kernel.org,
 	Angel Lindo <angellindo@gmail.com>,
 	John Linville <linville@tuxdriver.com>,
 	Hector Martin <marcan@marcan.st>
-Subject: [PATCH wireless-next v2 1/2] wifi: brcmfmac: pcie: clear the driver data when probe fails
-Date: Mon, 21 Dec 2026 18:58:17 +0700
-Message-ID: <20261221115818.238678-2-dolph-in@yandex.ru>
+Subject: [PATCH wireless-next v2 0/2] wifi: brcmfmac: pcie: survive hibernation on MacBookPro14,3
+Date: Mon, 21 Dec 2026 18:58:16 +0700
+Message-ID: <20261221115818.238678-1-dolph-in@yandex.ru>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221115818.238678-1-dolph-in@yandex.ru>
-References: <20261221115818.238678-1-dolph-in@yandex.ru>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -71,59 +69,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-brcmf_pcie_probe() sets the driver data to the bus it allocates, and
-frees the bus again when a later step fails, without clearing the driver
-data. When the driver core calls probe, it clears the driver data itself
-after a failure. brcmf_pcie_pm_leave_D3() calls probe directly, though,
-to start the device again after a resume that lost the firmware. If that
-probe fails after the driver data is set, the device keeps a pointer to
-the freed bus, and the next suspend or unbind uses it.
+On a MacBookPro14,3 with a BCM43602, Wi-Fi does not come back after a
+hibernation. The chip stays powered while the system is off, its
+firmware traps, and afterwards the chip's core registers read all ones,
+so neither the hot resume path nor a new probe from .restore brings it
+back.
 
-Clear the driver data before freeing the bus. Also skip the suspend and
-resume callbacks when there is no driver data, which is the case after
-any failed probe there.
+Patch 1 fixes a stale driver data pointer when the probe from the resume
+callback fails, and makes the suspend and resume callbacks skip a device
+without driver data. Patch 2 takes the device down in .freeze, as an
+unbind does, which resets the chip, and probes it again from a work item
+once the hibernation, or a failed restore, is over. In v2 it does this
+only on the boards listed in a new table, which for now holds the
+MacBookPro14,3; other devices keep the D3 handshake as before.
 
-Fixes: 9e37f045d5e7 ("brcmfmac: Adding PCIe bus layer support.")
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-Signed-off-by: Sergey Armodin <dolph-in@yandex.ru>
----
-v2: add Acked-by, no other change.
+Changes in v2:
+- Patch 1: add Arend's Acked-by, no other change.
+- Patch 2: restrict the remove and reprobe to the boards in
+  brcmf_pcie_hib_reset_devices, for now the MacBookPro14,3 (14e4:43ba,
+  subsystem 106b:0173), as Arend asked. Other devices keep
+  brcmf_pcie_pm_enter_D3() and brcmf_pcie_pm_leave_D3() for .freeze and
+  .restore. .restore is set again for all devices; on a listed board it
+  finds no driver data and returns. Retested on 7.3.10.
+- Cc John Linville and Hector Martin, whom the cc_maintainers check
+  flagged on v1.
 
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+v1: https://lore.kernel.org/linux-wireless/20261203163046.107857-1-dolph-in@yandex.ru/
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index 00ecb9c..4fd8605 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -2982,6 +2982,7 @@ brcmf_pcie_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- fail_brcmf:
- 	brcmf_free(&devinfo->pdev->dev);
- fail_bus:
-+	dev_set_drvdata(&pdev->dev, NULL);
- 	kfree(bus->msgbuf);
- 	kfree(bus);
- fail:
-@@ -3059,6 +3060,9 @@ static int brcmf_pcie_pm_enter_D3(struct device *dev)
- 	brcmf_dbg(PCIE, "Enter\n");
- 
- 	bus = dev_get_drvdata(dev);
-+	/* Not running: probing it again failed. */
-+	if (!bus)
-+		return 0;
- 	devinfo = bus->bus_priv.pcie->devinfo;
- 
- 	brcmf_pcie_fwcon_timer(devinfo, false);
-@@ -3095,6 +3099,9 @@ static int brcmf_pcie_pm_leave_D3(struct device *dev)
- 	brcmf_dbg(PCIE, "Enter\n");
- 
- 	bus = dev_get_drvdata(dev);
-+	/* Not running: probing it again failed. */
-+	if (!bus)
-+		return 0;
- 	devinfo = bus->bus_priv.pcie->devinfo;
- 	brcmf_dbg(PCIE, "Enter, dev=%p, bus=%p\n", dev, bus);
- 
+Not addressed here: when the bus reset after a firmware halt reads the
+RAM size while the chip returns all ones, brcmf_pcie_setup() writes past
+the TCM BAR, because rambase + ramsize is not checked against the BAR
+size. I can send a separate patch for that if wanted.
+
+Tested on 7.3.10 with the changes backported, compile-tested on
+wireless-next.
+
+Sergey Armodin (2):
+  wifi: brcmfmac: pcie: clear the driver data when probe fails
+  wifi: brcmfmac: pcie: take the device down for hibernation
+
+ .../broadcom/brcm80211/brcmfmac/pcie.c        | 114 +++++++++++++++++-
+ 1 file changed, 112 insertions(+), 2 deletions(-)
+
 -- 
 2.56.1
 
