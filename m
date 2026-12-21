@@ -1,78 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797879044;
-	b=T9YgkXZEJMKLIpgdyvia0cQE9swcE0B1JaLqqvYk9xREzJXpKDIA+ICDCqCLRF1Wq96u
-	 Aoh191qmBMYvEkukZ0XVAo71zzmg4vrLQxZVCIArOenqt3hhY/vmvCCHxPld4Bx1fbHjo
-	 qTzTFkLCC1g5zD/hGNVWOZZtUK2JrkUKFTPC1gfFvPyoaczFfLBm65Pyjfv3M5+zQIXHN
-	 nxNG0uL9uixEG+Ryv0Wlte+vnrRoVAbXQCT6TSPAM/EXs0BMfQnu0IPZqf0Y3MyKV/LGE
-	 KhqBfzOrkJzrTq4QIcrEFvimabXGfGKusjIPeRzBWBpVNeH3TDUgKMnkpFC/FtO5GTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879044;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LkiRO5b/gNj+Pur7Tb8THxonTdXgUe5TEkaX4iTcBSk=;
-	b=zPNY+AtTrT73gKpngde+Z0RRIdqcjtymktHXHFFHdnC7T6Fi4rExqzL9kx1PkGXQV+ay
-	 CEEMPFnEwLHD3fwopQamHU9/BIDGn2Y2RDjx18qDRnkc5erDERAZFBuZyCQ23QfVvcmZH
-	 4LQUUY26f2eo+BR0KaGV04DnIuT0Of7NDl/hia+8RjxgR/jPLc3w0/jL0DhHFggiDkocH
-	 6NDDkA5SZKrGGgUpuyd0PDf0oANCpx6sAbmxKWjTzd4hBlGTsAYBnGpHf3eFnuAl0q5tF
-	 N3xD6lxXd90EUbnC9QKmLjph5/LyAcPIH6AAuPMDQF0UGnqdB+tNjIZcOVz7/cjR2fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n2JdQ/hQ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A882C606AB0C;
-	Mon, 21 Dec 2026 18:50:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2JdQ/hQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797879044;
-	b=rlSD0bd8pn71GryvDX6V/EvvKdkvPHEsv+1IF6rLjmTueK6U/6Dp3R6HPuRYKnt4X1Ct
-	 +Hl8HyAjoGBV3Tmsqct+2rD7iMTZs2mU7lMKqwJPdwhn3HrU+dh0bAzDfXu3+avWC6mEA
-	 OPvELnultYMi5IuSJNDmVRfJYIC8HMoIJZ+DGT+1E1oRhBxcms9YrAaz5shlBW85k9oeW
-	 Jv/xr0DLOQDzq3eI1X35f8rQ2gFodMUujlQIpfAqcL1uxOfSKDaPIW/I/B8HNFfHgtdiH
-	 lqH8oO/x3iZVyhb34iYgSweRVVvPSF5a43ejpLEd0ByerUH0ZwAZgsVQ4X+BXkMvKeA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797879044;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LkiRO5b/gNj+Pur7Tb8THxonTdXgUe5TEkaX4iTcBSk=;
-	b=EDbSoZ6Juqjtes8uzs3SH+M1KjTTiw2VS91l87lmHUw6edYcaRX8NTFM8xHI8koO/MQ2
-	 X8/2iT+H4XhYX7V3FPx1vaRx0YvAn9xc0HxW3qiNmL8o5DKZvyiGzLAii+k2MosvTusRW
-	 NabezsFhylr+SGWd6BxtMJYxnBniIw04VOzDyNfkPUlKx4Ufa5CsrB7wxVD2DihyO6Tfw
-	 MSIo2E+YZtb5jRg/WqmeIv81sGh1KHgYEjNVobgTRKxiNEvzStBfnOrAtLuey5eFqVJty
-	 JM1XnjECo95e4PNQ/iZ6SCUqut1ERQZ7+9CB2tjXaf18N288pTVMVVfpJXaefFipsIQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797881317;
+	b=FhEHWy0kSMLWKQID1nrNIsOrDK9/8Ns9U3fvDQTiy2zILUwxLkckmzmOsuVJ54+B97g0
+	 MGjy9JwzuhVNg/d/0v4W/DT+hw8mBf8WVIFCVywcVfa8Z2w7cewof8byyWp49MnhndJST
+	 qRg8v1JteYFbx3CLi2rqWSHjnEhGls1QLxTqFL6MCnkLqV0SHxRzW/8Q6ECTP4X1EKGh/
+	 NUZpcpDxITlMmfVj/x0Xco7ri5Gvag/6151EOPzYNt2LZTziUoyRirDdmAY/Atci0C6JI
+	 JFBZ9+v4Rai/XLm8a7YRa3SIjyas6fjBrhLp3Qhq3LxvrTGFJ7lMR96fs0duWcVihHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881317;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
+	b=JKckXQUX31gLLFgAG/kna0vmAZccIQRnwC1h11ymF/YOhAwHsYeVIJ/LJqMkNGrBLLGo
+	 zP83Q/SFSjdS7hPJ/lF6TSzdRB7l1h75CCuuKxjJ59/VbwGlgKjJHeeqVh2z1Ov5Z8dL+
+	 PwzAslO8b9pexeyka1lbH/pnIUuDIKP/fPGnKKJIfgj9dUbenjava0tf51/0UN/1QJXmX
+	 AvCueKZxdcvnAMG/Lw+CmXtOoTRd3PblC2xB9boIzzZ6OJ64OZ/8R8bRPiWvCzNXPn3dV
+	 /Z/n/S+C2hOJFS/I9dY+Mmwd3cuDeE83d3mWjArkNgKBp+I8fIrfgSlFNk0hKooSs/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BIJd3blG;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AEABF1F000D9;
-	Mon, 21 Dec 2026 18:50:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879044;
-	bh=LkiRO5b/gNj+Pur7Tb8THxonTdXgUe5TEkaX4iTcBSk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=n2JdQ/hQs/Mrtk+y/xcS51QmLkqwVni8YdIxzmmK0ScdBp+Wu4jx9pQoHbKxhlGiV
-	 hlrO4M+iV3p48DX1adRFaV17tc6QiBOAkFrPvmMLBQCGM1KtHEm/ZpYSWILhrr++F7
-	 D/XovM3VHBCbrQukBV96OKE3d4orn22OszBlkxEvt1ay40ohXwPZJjWeJJwzzMMj8N
-	 8tvWgaN563OS1heId7t7oMiDZ5eEBSyt5l0ccSXlP+NejfVuBUgXvtw5+BHPmQK8/J
-	 GEdWrh82c5Qag46mTFjVvKeAxTNkd6/jMRcg7+t8N2ooTEHocZPoKDH7n1Y5imbMYT
-	 lwgpaud/01QhQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4344B563E1;
-	Mon, 21 Dec 2026 18:50:43 +0000 (UTC)
-From: optopia via B4 Relay <devnull+c729985301.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 02:50:43 +0800
-Subject: [PATCH] wifi: brcmfmac: select China revision 6 on Apple BCM43602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4A7606A330
+	for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 19:28:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4A7606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BIJd3blG
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so5776a12.1
+        for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 11:28:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797881316; x=1798486116;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
+        b=1E05SPdCAPWCza7B1TvYjUlkFRyCscrr//Wr2DfCK1SVTJ9jK2ZYbIJYLNkoP1FQO5
+         gRIGKWgeKVIQ8JNN1vz3pKGazNsAZWAhsxJVKFOBuDkn1rXnLeUFEIh8EJwGoIM17/W5
+         EgsRnGFdCpCsaV6j6HlP/4EcpxAHOlMh3Zz0ru2l2CzmIoQFhUy3nAR1reH7qq821VpW
+         9g/b5xGMKqUfzrOW3KEAvjheuBrS7qajYsLtSjxheLDLaSVeQtvQo8I9WESUb1O5rcCf
+         UZ+Xa9j1I0Xi3LPznz9chC1M/RkUGHeZodlG0D9PJxpyXrn/QQ0MwMZigG/lX//G0++C
+         rI1A==
+X-Forwarded-Encrypted: i=1; AL+hErHtKx29t0UkzwySYmy6diRpJGImuRH/fngPppGd1LYanTU5noi9+6IQT76m58yCXqtZIu2QMYgoisk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEMcScWEtSeBqmlurP05BPBSx5N4fnnALqYvryYdHfkWQUqoZB5
+	vgqemH8EnmFHeFlVYNA6lUGB/9wxWwF2tPwoD1yGaTrdau8FHZLbuPNGRNU+uNzD4tJFmC/X/K3
+	DaDkea5utzyEEiCQinNwSu6f+fdVUwqnUbtkKn7VnnCO2WO7KMfwne9rZzAB+SWrBvA9R75LDiT
+	v9brDOs/k04ijLLvStomPtGg7LFBwMwMcGMxah3zZ1HEXyOqSeWxIAe9t2RwHAQmI7pA8mDDHk9
+	0wfFMfV2heb+PTToFGycA==
+X-Gm-Gg: AZFdTZeRy4xdiRBle/CgOWLhz5Rbi+mtHPZCIIAm0xXGQ6PSpe2wgcnPnsul3ku5YsY
+	NpxzGPuTorGsH8uzUyXmL9YFfLuCHsWlEaAlVJwOeQO65FvQV/8fAJtximG4PM/EFghgDcnTLZt
+	9mbKLJ8lykBJcNoMNCWAAPg4ftuMDgOb3XWmYmoitEJ6YhPrSlIzkLxN5T+jMEqXH+Qm+p/WtlB
+	ONo9HsG0ZNjR2Cx7Zsa9yaOWai3dVgT9a29uYX8xysLISXxojEQq4pMswUPj5hAkPxDGV/bBtPY
+	unjcefKItxkcsjwXaAa+p18VcdG32vOVTEh7Mm/j83XKiRAK9NaBjfSiTinUgNRF8+IaXOR/vHj
+	RG/0+ykAzu2FxGEb+VoqT/IUUSv6jM3cjONY6Ee8+kxzlLLKlsRs4H/nJB+NUWfHb6GXupOIcGe
+	w1Cdon5Zs9OJDtPCoZnLHg8YJro+amvJCXsjQDYxREMdeXEeKGjw==
+X-Received: by 2002:a17:90b:448b:b0:3bb:7487:6390 with SMTP id 98e67ed59e1d1-3bb74876434mr4279833a91.17.1797881316090;
+        Mon, 21 Dec 2026 11:28:36 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bbab8b4abcsm627181a91.6.2026.12.21.11.28.35
+        for <brcm80211@lists.linux.dev>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 21 Dec 2026 11:28:36 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-953c4593936so293755185a.0
+        for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 11:28:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797881315; x=1798486115; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
+        b=BIJd3blG8DAiL97FizUSZasJL3Rb0QsdLHZy0Vmn+IkYA30eJB11vsovHNh7MOm3g6
+         s5uAKiIwdn70GLyd/zxlie1MH7uN6MEz6E32zCH8O8lz6Ncveh4B6B9gG2dgNTL28NZe
+         lypd+phKpYRWcy4GySST74ParmsTTcij0wVLY=
+X-Forwarded-Encrypted: i=1; AL+hErFS30pAMOtJP9wZdV2NpE2V4AGyccue0YweVOxCUSsk5l+v4NyGsKyK22qjJJlg2b+A2h7K7qVqGdQ=@lists.linux.dev
+X-Received: by 2002:a05:620a:29cf:b0:93e:c12c:f137 with SMTP id af79cd13be357-9520c70b3famr1499681885a.82.1797881314575;
+        Mon, 21 Dec 2026 11:28:34 -0800 (PST)
+X-Received: by 2002:a05:620a:29cf:b0:93e:c12c:f137 with SMTP id af79cd13be357-9520c70b3famr1499677685a.82.1797881313952;
+        Mon, 21 Dec 2026 11:28:33 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42a410sm621463285a.16.2026.12.21.11.28.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 11:28:33 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Jason Huang <Jason.Huang2@infineon.com>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	wlan-kernel-dev-list@infineon.com,
+	Arend van Spriel <arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH wireless-next v2] wifi: brcmfmac: support external authentication v2 requests
+Date: Mon, 21 Dec 2026 20:28:29 +0100
+Message-ID: <20261221192829.3304935-1-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217085353.2400559-1-Jason.Huang2@infineon.com>
+References: <20261217085353.2400559-1-Jason.Huang2@infineon.com>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -82,118 +116,31 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-apple-43602-cn-v1-1-1ffbf7708c5c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAJ1KWsC/yXMQQqDMBBA0avIrDuQjBqKV5EuYjLaKSWGREtBv
- LtRl2/x/waZk3CGrtog8U+yzKFAPypwbxsmRvHFQIqMJiK0MX4Zm9ooQhfQDnr0ynP7NC2UKCY
- e5X8N+9ftvA4fdst5gX0/AJdTn1ByAAAA
-X-Change-ID: 20261222-apple-43602-cn-ab1fd0de5865
-To: linux-wireless@vger.kernel.org
-Cc: arend.vanspriel@broadcom.com, brcm80211@lists.linux.dev, 
- brcm80211-dev-list.pdl@broadcom.com, optopia <c729985301@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797879042; l=3376;
- i=c729985301@gmail.com; s=optopia-wifi; h=from:subject:message-id;
- bh=dW6cbZmuDSaG6H0ZbB+/Cq8JH1eXftuGV92FSZf/3go=;
- b=K6amLDr5WBHNT8dJD5CKczOh7yusezT+jA1Y8vEoSWfyy+5nfi2Kvzw2J/dfMP2ifig/a9y5a
- cFc60S5iSvvCMzjrgg9Y7ncrzz7kN5dgqZIxOwhkmnL5MKlQvSCWUE5
-X-Developer-Key: i=c729985301@gmail.com; a=ed25519;
- pk=Dxkk8pijzhgN9MB2aO2ry+hFNX6AAwpw6GzZ5GgwVT0=
-X-Endpoint-Received: by B4 Relay for c729985301@gmail.com/optopia-wifi with
- auth_id=1952
-X-Original-From: optopia <c729985301@gmail.com>
-Reply-To: c729985301@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: optopia <c729985301@gmail.com>
+On Thu, 17 Dec 2026 16:53:53 +0800, Jason Huang wrote:
+> Firmware-initiated roaming can select an AP that is missing from the
+> supplicant's scan results. Without the target AP's information, the
+> supplicant may select SAE hunting-and-pecking even when the AP requires
+> hash-to-element, causing authentication to fail.
+>
+> Handle version 2 external authentication requests, which can include
+> the target BSS information. Add that information to the cfg80211 BSS
+> cache before requesting external authentication so the supplicant can
+> retrieve the target AP's capabilities.
+>
+> Signed-off-by: Carter Chen <carter.chen@infineon.com>
+> Signed-off-by: Owen Huang <Owen.Huang@infineon.com>
+> Signed-off-by: Jason Huang <jason.huang2@infineon.com>
+> ---
+>  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |  7 ++
+>  .../broadcom/brcm80211/brcmfmac/cfg80211.h    |  2 +
+>  .../broadcom/brcm80211/brcmfmac/cyw/core.c    | 68 +++++++++++++++----
+>  .../brcm80211/brcmfmac/cyw/fwil_types.h       | 13 ++++
+>  4 files changed, 78 insertions(+), 12 deletions(-)
 
-On a MacBookPro12,1 with a BCM43602 (106b:0133), a passive scan
-misses a channel 36 AP when the regulatory domain is CN. Without a
-platform country table, the ISO 3166 fallback requests revision 0.
-The same-country check also skips updates when the firmware already
-reports CN, regardless of the revision.
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 
-Request CN revision 6 on this subsystem when no platform country
-table is available. Check the revision before the same-country
-return so the driver can update CN/0 while leaving CN/6 alone.
-
-On 7.3.6-17-omarchy with firmware 7.35.177.61 (r598657), two cold
-boots used stock NVRAM and the same CN AP on channel 36 at 20 MHz.
-The packaged driver missed the AP and failed to associate. With the
-change, the station associated, acquired IPv4 and received all three
-gateway ping replies. The firmware revision was not read back on
-these boots. A separate comparison with a board-specific NVRAM
-override showed CN/0 before the change and CN/6 afterwards.
-
-OpenAI Codex assisted with the patch and submission.
-
-Link: https://github.com/omacom/omarchy/issues/20802#issuecomment-7633191550
-Signed-off-by: optopia <c729985301@gmail.com>
----
- .../broadcom/brcm80211/brcmfmac/cfg80211.c         | 29 ++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 46714d8..16d2650 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -8,6 +8,7 @@
- #include <linux/kernel.h>
- #include <linux/etherdevice.h>
- #include <linux/module.h>
-+#include <linux/pci.h>
- #include <linux/unaligned.h>
- #include <linux/vmalloc.h>
- #include <net/cfg80211.h>
-@@ -8177,6 +8178,19 @@ static bool brmcf_use_iso3166_ccode_fallback(struct brcmf_pub *drvr)
- 	}
- }
- 
-+static bool brcmf_apple_43602_china_revision(struct brcmf_pub *drvr)
-+{
-+	struct device *dev = drvr->bus_if->dev;
-+	struct pci_dev *pdev;
-+
-+	if (drvr->bus_if->chip != BRCM_CC_43602_CHIP_ID || !dev_is_pci(dev))
-+		return false;
-+
-+	pdev = to_pci_dev(dev);
-+	return pdev->subsystem_vendor == PCI_VENDOR_ID_APPLE &&
-+	       pdev->subsystem_device == 0x0133;
-+}
-+
- static s32 brcmf_translate_country_code(struct brcmf_pub *drvr, char alpha2[2],
- 					struct brcmf_fil_country_le *ccreq)
- {
-@@ -8185,6 +8199,21 @@ static s32 brcmf_translate_country_code(struct brcmf_pub *drvr, char alpha2[2],
- 	s32 found_index;
- 	int i;
- 
-+	/* Use CN/6 for channel 36 on this Apple board. */
-+	if (!drvr->settings->country_codes && alpha2[0] == 'C' &&
-+	    alpha2[1] == 'N' && brcmf_apple_43602_china_revision(drvr)) {
-+		if (!memcmp(ccreq->country_abbrev, "CN", 2) &&
-+		    !memcmp(ccreq->ccode, "CN", 2) &&
-+		    le32_to_cpu(ccreq->rev) == 6)
-+			return -EAGAIN;
-+
-+		memset(ccreq, 0, sizeof(*ccreq));
-+		memcpy(ccreq->country_abbrev, "CN", 2);
-+		memcpy(ccreq->ccode, "CN", 2);
-+		ccreq->rev = cpu_to_le32(6);
-+		return 0;
-+	}
-+
- 	if ((alpha2[0] == ccreq->country_abbrev[0]) &&
- 	    (alpha2[1] == ccreq->country_abbrev[1])) {
- 		brcmf_dbg(TRACE, "Country code already set\n");
-
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261222-apple-43602-cn-ab1fd0de5865
-
-Best regards,
---  
-optopia <c729985301@gmail.com>
-
-
+Regards,
+Arend
