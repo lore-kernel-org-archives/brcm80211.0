@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.227
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932156;
-	b=QeCjR9sRrFkD6kIcZuaAUVVl7yjeNl/bHsW/CnKkJeK1AmQbsljmXOvwbe0ZdBEBoNMH
-	 o6WD5rOj0S3D/cMrRIR1EGRGf0tK2y+DTY0lk+MDKKcFgT4h9wEouaSPtawZMOqjRMe7Y
-	 BYHcDd3onOr/5Swz5m20oxM7Hcws4/7EJNktRBWPfI++1PI8TBZYkg095cct1Wz/T6s9l
-	 x5WUCVfvXD1rnK8K+snqsk4d5wbURJVSKcvfS1mhbV0Nbyj2+nFAyQLu1D0GEngnKQPUv
-	 UPO/QR/PJ4nUi7kXctl4yKHaa5dALuFoPoduT9vv8jvLYm8GNHC/XVZjK3wRAHObTTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932156;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=T+cI04Gqn7BbUjnvFOxPy0CTf1pJSFTVSruKZuYVZho=;
-	b=gjfBRvLK5LPvZnFg5Ob2zCKMa+KoOtpKwBgpSLVOVz0Ny6l8Wy1rE4kXLRqfTIM7I+VT
-	 MHSRnZk/wj1zLoMUYsgzmO14o5ewyQnkabc5mC6wt/XP/jh9EPgMQTASa31OU3eLmUD6D
-	 c7nn1bDr0I135mOzqXUu77yvaKHzFE+s1/afajmYwiSRjGRyAJwlzxUVrsK8AAuhsmxQu
-	 BKPnJDQFfjkc7Jw0WVC8ShDy67xeAwvfwec4EVuiX4Xp/C6TyzlctWExCuTD9+Jvg818M
-	 yFBzvZvEOx7Y1RKMhcLYC5ZSxXyHSaVg+CTXsjgwt1bjQWuGIgaujq91dfSK7QjnawA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=M6EuXxq2;
-	arc=none smtp.remote-ip=209.85.160.227
-Received: from mail-qt1-f227.google.com (mail-qt1-f227.google.com [209.85.160.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797933885;
+	b=0l3QGUGL0qFhL4XLoR4L3sTAPUw5GVRHo8wH0/IimSVxfT86rW/Zt58BS2b9rk3ivSO1
+	 hQqO3JX0koLZnCLjwbWP4dhiNXCe+Mrf9w4hamln0qp+GsZsu9+NE8H02U3N8peKPDWi3
+	 yJwVh6YiTeBPi7RRvzGbpI//WYIVh7c7m2Z6QTc0hyfmOWZA3hFpRI/pQvsc97TennjWX
+	 NQMr+Ul7oz/mOqFqkQ2XYRd/T5J7tDC+QOyJRjkLFEHaDS2kGZQzeSRJboBnEkDSy2QmQ
+	 J97w0yVe16OAKLeq6BMl8l2illWb+OoDHpp01gr0SpR/8OHqjBsx5vyUeFbpEnngu0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797933885;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fP/KWy+LS6C72FdfdmfVnBe/uljDz9C8YigZ2QwERIY=;
+	b=L4KiNLPzqCTwONdnoD/KXeZ0mCOuFj/QcMRC/1L2Kew3gXetX0eanILjxz1XsSUbJbDB
+	 TzoZpbb2TqKynJs2lbP3+A49L8ZFzu38vXKKye9fjE0dGXmmRiptJMoTiIKsFI37H5cOy
+	 4Z88wOUo5M/3z3jNT6yVFh0yStzd/QQLqBpsUoPVSXqPr9gOUXT8dGEelKvLn+xBusQWw
+	 5P9j7OMAEnhVcDahLj7vFBIK+YTBWemTJFseGbc/jYIjDFOVzGKM3yERTbqKKuVf/Qk+Y
+	 jknWo5Dxy6FAJHSYBm/5KXsGDwCwr0oc6veKC0VbpczlunOamFcgSnZEsNONgbkV+lQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CryOwhMo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2E0606A31A;
+	Tue, 22 Dec 2026 10:04:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CryOwhMo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797933885;
+	b=qGYttS/d6Fo1wf4zh5IqcxgeSsCnxKG8hSHrtvUoqJaGJdTAshAKFoSfNIIIYVZLZFDl
+	 qFu7YD7a1+1V1AuQ/L8NOdZlAEZ5oREG7hAHfZyxC9u842xbLbaLBIOeXQSEnjc5Wcwfa
+	 AezRfkDbiTkN+14CzS78ZdAA8Otp0OcxQ/R9P4/LuORZ9yMf0lWKVsyM18jrHJfmxHeWf
+	 7R5WB9EBfltBteBNCUcL6u6Mbsq/hhV0pji0dXnGpk75WYPoiBQq/7N/YWIziQU/rP6wV
+	 82ZNtB/qPJCSkOpQIEPbZVE9T7He6IAZ7nvJMPzF4CE6/iavtzxCdBVYewGxSj9OPJQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797933885;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fP/KWy+LS6C72FdfdmfVnBe/uljDz9C8YigZ2QwERIY=;
+	b=fQUWumJ96yxDwGdULLk1LA8wUUxrXmk+YnhsLX8qu3j+cza5OdBClLOq5p4AYCbM7EWa
+	 N4LNnsQNrbVqWjt4w14P58fHXK6xbUTgGG9n5shiUdPBvA2FXBSvEQsHAMjyJylZ6K7ef
+	 TR+bYqbFZH09tbuMYC6rKVSWzzJyGPbPYEuC9qr6SkGMYJ4SjIysYftHDp5g9/FnKZXQ6
+	 ThsO0TIllUHvV3I3TIEZqI14BqnNb2jnfLZG0YfqLEQ7QUswb/eQ18Y0J11wZ5KE+wOc8
+	 Oc40TB5B9NLRF0kcnizQR7ib7qKHTk6qoNkX27ABfWey7bgwLRjpCT22N/j26U5UyhA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FAA1606A333
-	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 09:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FAA1606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=M6EuXxq2
-Received: by mail-qt1-f227.google.com with SMTP id d75a77b69052e-5608e3fb9f5so7133011cf.1
-        for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 01:35:55 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797932155; x=1798536955;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=T+cI04Gqn7BbUjnvFOxPy0CTf1pJSFTVSruKZuYVZho=;
-        b=ajyaQPkP+AOvCGaGj3dW4zehP6CUHhrRVuxSuqNBPp1CgGOQxSNgImTEk1upRiB5ag
-         VJ01Ihn6BDuwxKq2iMsOlW5w3B8vZUizmqcSPwL+mmWmyRRD4bHy8jvYoA/jOLIDuMfC
-         Ct/5aHrTQP4eNWsbmc7eZ9cy1Jejwpa9/CBfwEhQ5kaoI+IHv0DFbSuysS5sFWiGp0O3
-         fhpc6rWloVNM2xEXrQ1/C8PbJgZv1skq3krVeIDoeBVskqo5W1AujrovJ7cEwwCpVQfc
-         bZIAuZbaMlaN1+Itz3W1sum9JbVTfBLIaSpQu+9WCVL3jYQ3Y3L3L/lQdfZzDB7wOeQz
-         5Njw==
-X-Forwarded-Encrypted: i=1; AL+hErFiFI0i8teGszr/8OsUED/P1V91+5z4K8/Oj5cg0+Ngf336KqhwDm1TnB5yciS36K8m9QPwMikMOg8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFRRpTi0TSv4Gghvb9jrUUsFWTdgBdkM6+ISTxMNLrK/TC0FQj9
-	Omk2e1kZa+9n56dvsxI+XMep7hNNPqJZdIv1Nj0XN/+Z39tp2/9WX7qtARg1fBiJW4qE5rC8lda
-	TloJyHNa/EpTw4kH3HZe3lEnmVKOm9TlBLCs7Fhzk1dBAavee/RQcOocSzKYB3exH45ki2GcJsp
-	A+n1F6tjBJF7I0o5WKlhrvHChOXVI3GXZD/8i3y1x3r3Zh2w+nHUecNgmiZIlu+qM2DLZY4Gu+b
-	qEQB+lLG3PXR0xFUz9fHg==
-X-Gm-Gg: AZFdTZef/pqvSikk8t9yKQ0RM3woI1QD21Ww7X1oApE/bEn7JiLibOBHV8fsNM5fa0h
-	v4qcqOzbDmzFr6UpEcQbeVv0Epf95eizrXur52kUrpifbG4OMRsgoOzyiUBMr6P8jKTjXV6dCBl
-	rEtEC5jJb3Y7shZL8xKJtQ0TnO2UpkoA9NGe+MP3WiPR6VUCYc80M+E4vhfvn64g+q/OgpBcBab
-	qE+A+1eNNSexKn9Zo6jAXeaVeUQmdYXPZgBLuJ+dLOp/1NtZsgPtTULyrRoAG34t/MhUoA+qLp5
-	GfAIbxf3MgiOLsVfpH8N/ar4gH1bNykAw7uU79t4nSw8uV72aZLzyYqiHrdclCMtWglOhLOcVJK
-	7x5OKas3S2gh4hFK47z6EpTlsFNNivZ+V7HsTCc44g7QaUTxo7c5i6AEAY+w1DyKuMq3E3AFtrN
-	Y+ROcLCgxEOpaIZRIAIbKDWChWR8lSNjol5GLK9QQnShSfm2neMnwY
-X-Received: by 2002:a05:622a:a882:b0:560:7560:e0e7 with SMTP id d75a77b69052e-5608f48817amr25935301cf.63.1797932154931;
-        Tue, 22 Dec 2026 01:35:54 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id d75a77b69052e-5606a67006dsm1917091cf.26.2026.12.22.01.35.53
-        for <brcm80211@lists.linux.dev>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 22 Dec 2026 01:35:54 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-560811986c2so7683621cf.1
-        for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 01:35:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797932153; x=1798536953; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T+cI04Gqn7BbUjnvFOxPy0CTf1pJSFTVSruKZuYVZho=;
-        b=M6EuXxq21b3PbOHOuVMYvL68zCsIH2Kw2+vIaP5LFKEOfffWFzasS5Wty7wlgzjBGi
-         IIIyW5K1PzGjnsEfPCiJBB/lPPVha0f218jy3DVwa0GyZVBPx/CyNi9uFFOiLtK4acz7
-         LOODqs5Sr0zUJY4vgpkfm6Ju/RUxFy8T/Hn4Q=
-X-Forwarded-Encrypted: i=1; AL+hErFEr/J6vYm8elTjyttx6sUKOdZmAz9zRr/EUFllLutRJ8+oB7eNt0RpJkW7CquIA5dHBwc9OOn8Zdw=@lists.linux.dev
-X-Received: by 2002:a05:622a:356:b0:533:33ed:c39d with SMTP id d75a77b69052e-5608f3be230mr27171721cf.7.1797932153468;
-        Tue, 22 Dec 2026 01:35:53 -0800 (PST)
-X-Received: by 2002:a05:622a:356:b0:533:33ed:c39d with SMTP id d75a77b69052e-5608f3be230mr27171461cf.7.1797932153107;
-        Tue, 22 Dec 2026 01:35:53 -0800 (PST)
-Received: from [10.176.2.139] ([192.19.176.250])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm70747041cf.22.2026.12.22.01.35.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 01:35:51 -0800 (PST)
-Message-ID: <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com>
-Date: Tue, 22 Dec 2026 10:35:48 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 06C771F000D9;
+	Tue, 22 Dec 2026 10:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797933885;
+	bh=fP/KWy+LS6C72FdfdmfVnBe/uljDz9C8YigZ2QwERIY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CryOwhMoT8MKErt9k+Jl7J6I8vabarBLmVdaLK6dBsqQlsU/KVbMsu/BzMOKprY07
+	 7+YJbbBbKU/DIIxSQR2cVX5bwiqF6N/rwhXywarIPNUWfVQrWlWFRP+OodnbmfYfU2
+	 nC6BOUw74hJ8jXR95luNqeadpKubub3alcHQCy5cthyrSasjxgdY9zxX5M5wj4oGOF
+	 F9uh0RDMugmjxsC7ayacQdSxyDf23RlVb/6A4AHGdApi/wxTsyDZQfozf2bhqa7o1Z
+	 ZzVJZY8w5b/jlkbemJjbuuDVmLwaC3F81Pis0JqQAKmGf6p1zaZaKgWapBEFAQxyUA
+	 EfpHPtdwITIWg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 58C965671B;
+	Tue, 22 Dec 2026 10:04:44 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 18:04:44 +0800
+Subject: [PATCH wireless-next] wifi: brcmfmac: msgbuf: bound the ioctl
+ response copy
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -105,38 +83,83 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH wireless-next v4 0/6] wifi: brcmfmac: AWDL for AirDrop on
- Apple T2 Macs
-To: =?UTF-8?Q?Ignacio_Gallegos_S=C3=A1nchez?= <igallaecus@gmail.com>,
- Andre Eikmeyer <dev@deq.rocks>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org,
- Sasha Finkelstein <k@chaosmail.tech>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Aditya Garg <aditya.garg@linux.dev>,
- Dawid Wrobel <me@dawidwrobel.com>
-References: <20261208122902.176043-1-dev@deq.rocks>
- <20261221171725.165203-1-igallaecus@gmail.com>
-Content-Language: en-US
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-In-Reply-To: <20261221171725.165203-1-igallaecus@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-brcmfmac-msgbuf-ioctl-resp-len-v1-1-cae05246aa55@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADtLKmsC/4WNWw6CMBBFt0Lm20lsE5G4FeNHW6YwphTSKUpC2
+ LutLsD7d+48zg5CiUng1uyQ6MXCcyygTg240cSBkPvCoM+6VVprtMlNfjIOJxns6pFnlwMmkgU
+ DRbx0SrXdVfUlUJ4siTxvX8Ed3pwokAhG2jI8fmNZ7ZNcrpJ6YI1QkZjoxlr90dVtOI4Ph7rPJ
+ ccAAAA=
+X-Change-ID: 20261222-brcmfmac-msgbuf-ioctl-resp-len-58116871dddd
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, Maoyi Xie <maoyixie.tju@gmail.com>, 
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797933883; l=2063;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=h6zoQX7NMqlJI9izCgovj5fApiBjP6WrxFMb0x2wEPg=;
+ b=R0ns7atm6DVVx2A+tiv2DdlvIBNNAP9Tz34kXfWOxrJiGpEmxDwW9WXP58X43gGcV53bynhFz
+ LcXDVA6rC2UAdeOW0v4ZpjCgJRzfD21t34zgfpzftaBQ+0AbI+9VXB2
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 18:17, Ignacio Gallegos Sánchez wrote:
-> 1. "AWDL awdl_opmode failed: -52" shows up in the kernel log a lot.
->     Per 400 s run I counted 207, 120, 106, 0, 7, 9 and 39. t2-drop logs
->     the same as "AWDL sync: Invalid exchange" and tries again until it
->     is accepted. The transfers completed regardless, with a third Apple
->     device nearby as the AWDL master as well. Is the rejection expected?
->     If it is, could the message be a debug print, or rate limited?
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-Any iovar sent to the dongle which returns an error will show -52 error 
-message. If you built with CONFIG_BRCMDBG you can set debug module 
-parameter to 0x1000. It will show the BCME error value received from the 
-dongle. That may give a clue what is going on. If retrying works it 
-likely is some busy indication.
+brcmf_msgbuf_query_dcmd() takes the packet id and the length of an ioctl
+response from the device without checking the length against skb->len.
+rx_pktids also holds the 2048-byte rx data buffers. If the device
+returns the id of such a buffer with a longer response, a request of
+more than 2048 bytes reads past the buffer. Vendor commands and long
+multicast lists can be that large.
 
-Regards,
-Arend
+Return -EBADF if the copy would be longer than the buffer.
+
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under AddressSanitizer. Not tested on
+hardware.
+
+Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used Claude through Claude Code to help write and test this patch.
+The prompts asked it to check the CodeQL report, write the fix and run it
+in the harness.
+---
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
+index 79c1891db597..260c2b535de3 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
+@@ -534,8 +534,14 @@ static int brcmf_msgbuf_query_dcmd(struct brcmf_pub *drvr, int ifidx,
+ 		if (!skb)
+ 			return -EBADF;
+ 
+-		memcpy(buf, skb->data, (len < msgbuf->ioctl_resp_ret_len) ?
+-				       len : msgbuf->ioctl_resp_ret_len);
++		len = min(len, msgbuf->ioctl_resp_ret_len);
++		if (len > skb->len) {
++			bphy_err(drvr, "invalid ioctl resp len %u (max %u)\n",
++				 msgbuf->ioctl_resp_ret_len, skb->len);
++			brcmu_pkt_buf_free_skb(skb);
++			return -EBADF;
++		}
++		memcpy(buf, skb->data, len);
+ 	}
+ 	brcmu_pkt_buf_free_skb(skb);
+ 
+
+---
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+change-id: 20261222-brcmfmac-msgbuf-ioctl-resp-len-58116871dddd
+
+Best regards,
+-- 
+Maoyi Xie <maoyixie.tju@gmail.com>
+
+
