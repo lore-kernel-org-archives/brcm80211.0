@@ -1,112 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881317;
-	b=FhEHWy0kSMLWKQID1nrNIsOrDK9/8Ns9U3fvDQTiy2zILUwxLkckmzmOsuVJ54+B97g0
-	 MGjy9JwzuhVNg/d/0v4W/DT+hw8mBf8WVIFCVywcVfa8Z2w7cewof8byyWp49MnhndJST
-	 qRg8v1JteYFbx3CLi2rqWSHjnEhGls1QLxTqFL6MCnkLqV0SHxRzW/8Q6ECTP4X1EKGh/
-	 NUZpcpDxITlMmfVj/x0Xco7ri5Gvag/6151EOPzYNt2LZTziUoyRirDdmAY/Atci0C6JI
-	 JFBZ9+v4Rai/XLm8a7YRa3SIjyas6fjBrhLp3Qhq3LxvrTGFJ7lMR96fs0duWcVihHQ==
+	t=1797905583;
+	b=BYf6tQh+v0H4wBD9d7z+p9GLRAgJSVZT26eGq2HQLuFi9J3IXdPBXeKl+IDzTaIVmm2i
+	 3skZpT/av2uH0KoeDdideOcQi09/x5Yk/uAIPitVtf7mgdsQkLmgKjjNTRLppcIwGNa0R
+	 Uq3+2SViggb0VWvAsIY1mKBn886HOCTT3S8lwKONgIbgFSzu5uZtufFPcfk6oZDhHd2KZ
+	 V0YHT6BjwGZGVFAcOr3uJ94qKOBWxrHrdjer/LhZCkrqaSAu3c37MmZ+tHc5f/Moxv3D/
+	 6S7Qz9rjLIQVzWCNhx+yIwdnFArdXb8NimoAbM8z7K6cQaRsUT8cB/WuAcUG4Ys0Npw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881317;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
-	b=JKckXQUX31gLLFgAG/kna0vmAZccIQRnwC1h11ymF/YOhAwHsYeVIJ/LJqMkNGrBLLGo
-	 zP83Q/SFSjdS7hPJ/lF6TSzdRB7l1h75CCuuKxjJ59/VbwGlgKjJHeeqVh2z1Ov5Z8dL+
-	 PwzAslO8b9pexeyka1lbH/pnIUuDIKP/fPGnKKJIfgj9dUbenjava0tf51/0UN/1QJXmX
-	 AvCueKZxdcvnAMG/Lw+CmXtOoTRd3PblC2xB9boIzzZ6OJ64OZ/8R8bRPiWvCzNXPn3dV
-	 /Z/n/S+C2hOJFS/I9dY+Mmwd3cuDeE83d3mWjArkNgKBp+I8fIrfgSlFNk0hKooSs/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905583;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=k1Tw9++ipd19CleITFA8TPAJ8u0VgR0M18viVI8TMo0=;
+	b=RoVPEtqPRpNSrZyKMP0I8XQH6KthteMmCKztjUvXFkuOgIq8zLZ7o4GGcXOhKHlByW0U
+	 p/IGF7ST93L3I/OLje/NqlKby6xzrcSo6PWajafUAaVfwFzPyn5PmpdkI5CeQqvweNRmc
+	 OqBje3XUPZ8PSHGtkF/06Ht424MNfcrcE8HVrfHLYQfEY+5Zg2NJ7BH2JyFx0sL8aH5OZ
+	 vMIYSEJOUYnsLiIx7dPF9lvnZd65TqIAxogGPp+gOZUEoN/64O8a6SMTLAt4xQ2IHkrzS
+	 Oil6SWteWgGyDbC/zjdXJX2ONYvJgdb5SqN/5MmGpt7d3GO9DJSGUDkd114NUOZtwyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BIJd3blG;
-	arc=none smtp.remote-ip=209.85.215.225
-Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4A7606A330
-	for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 19:28:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4A7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EQVJROx6;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D3C3606A31A
+	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 02:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D3C3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BIJd3blG
-Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so5776a12.1
-        for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 11:28:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797881316; x=1798486116;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
-        b=1E05SPdCAPWCza7B1TvYjUlkFRyCscrr//Wr2DfCK1SVTJ9jK2ZYbIJYLNkoP1FQO5
-         gRIGKWgeKVIQ8JNN1vz3pKGazNsAZWAhsxJVKFOBuDkn1rXnLeUFEIh8EJwGoIM17/W5
-         EgsRnGFdCpCsaV6j6HlP/4EcpxAHOlMh3Zz0ru2l2CzmIoQFhUy3nAR1reH7qq821VpW
-         9g/b5xGMKqUfzrOW3KEAvjheuBrS7qajYsLtSjxheLDLaSVeQtvQo8I9WESUb1O5rcCf
-         UZ+Xa9j1I0Xi3LPznz9chC1M/RkUGHeZodlG0D9PJxpyXrn/QQ0MwMZigG/lX//G0++C
-         rI1A==
-X-Forwarded-Encrypted: i=1; AL+hErHtKx29t0UkzwySYmy6diRpJGImuRH/fngPppGd1LYanTU5noi9+6IQT76m58yCXqtZIu2QMYgoisk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEMcScWEtSeBqmlurP05BPBSx5N4fnnALqYvryYdHfkWQUqoZB5
-	vgqemH8EnmFHeFlVYNA6lUGB/9wxWwF2tPwoD1yGaTrdau8FHZLbuPNGRNU+uNzD4tJFmC/X/K3
-	DaDkea5utzyEEiCQinNwSu6f+fdVUwqnUbtkKn7VnnCO2WO7KMfwne9rZzAB+SWrBvA9R75LDiT
-	v9brDOs/k04ijLLvStomPtGg7LFBwMwMcGMxah3zZ1HEXyOqSeWxIAe9t2RwHAQmI7pA8mDDHk9
-	0wfFMfV2heb+PTToFGycA==
-X-Gm-Gg: AZFdTZeRy4xdiRBle/CgOWLhz5Rbi+mtHPZCIIAm0xXGQ6PSpe2wgcnPnsul3ku5YsY
-	NpxzGPuTorGsH8uzUyXmL9YFfLuCHsWlEaAlVJwOeQO65FvQV/8fAJtximG4PM/EFghgDcnTLZt
-	9mbKLJ8lykBJcNoMNCWAAPg4ftuMDgOb3XWmYmoitEJ6YhPrSlIzkLxN5T+jMEqXH+Qm+p/WtlB
-	ONo9HsG0ZNjR2Cx7Zsa9yaOWai3dVgT9a29uYX8xysLISXxojEQq4pMswUPj5hAkPxDGV/bBtPY
-	unjcefKItxkcsjwXaAa+p18VcdG32vOVTEh7Mm/j83XKiRAK9NaBjfSiTinUgNRF8+IaXOR/vHj
-	RG/0+ykAzu2FxGEb+VoqT/IUUSv6jM3cjONY6Ee8+kxzlLLKlsRs4H/nJB+NUWfHb6GXupOIcGe
-	w1Cdon5Zs9OJDtPCoZnLHg8YJro+amvJCXsjQDYxREMdeXEeKGjw==
-X-Received: by 2002:a17:90b:448b:b0:3bb:7487:6390 with SMTP id 98e67ed59e1d1-3bb74876434mr4279833a91.17.1797881316090;
-        Mon, 21 Dec 2026 11:28:36 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bbab8b4abcsm627181a91.6.2026.12.21.11.28.35
-        for <brcm80211@lists.linux.dev>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 11:28:36 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-953c4593936so293755185a.0
-        for <brcm80211@lists.linux.dev>; Mon, 21 Dec 2026 11:28:35 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EQVJROx6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797881315; x=1798486115; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
-        b=BIJd3blG8DAiL97FizUSZasJL3Rb0QsdLHZy0Vmn+IkYA30eJB11vsovHNh7MOm3g6
-         s5uAKiIwdn70GLyd/zxlie1MH7uN6MEz6E32zCH8O8lz6Ncveh4B6B9gG2dgNTL28NZe
-         lypd+phKpYRWcy4GySST74ParmsTTcij0wVLY=
-X-Forwarded-Encrypted: i=1; AL+hErFS30pAMOtJP9wZdV2NpE2V4AGyccue0YweVOxCUSsk5l+v4NyGsKyK22qjJJlg2b+A2h7K7qVqGdQ=@lists.linux.dev
-X-Received: by 2002:a05:620a:29cf:b0:93e:c12c:f137 with SMTP id af79cd13be357-9520c70b3famr1499681885a.82.1797881314575;
-        Mon, 21 Dec 2026 11:28:34 -0800 (PST)
-X-Received: by 2002:a05:620a:29cf:b0:93e:c12c:f137 with SMTP id af79cd13be357-9520c70b3famr1499677685a.82.1797881313952;
-        Mon, 21 Dec 2026 11:28:33 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42a410sm621463285a.16.2026.12.21.11.28.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:28:33 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Jason Huang <Jason.Huang2@infineon.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	wlan-kernel-dev-list@infineon.com,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless-next v2] wifi: brcmfmac: support external authentication v2 requests
-Date: Mon, 21 Dec 2026 20:28:29 +0100
-Message-ID: <20261221192829.3304935-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217085353.2400559-1-Jason.Huang2@infineon.com>
-References: <20261217085353.2400559-1-Jason.Huang2@infineon.com>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=k1Tw9++ipd19CleITFA8TPAJ8u0VgR0M18viVI8TMo0=;
+	b=EQVJROx61KQ6mSZhZe+FT8qto4AmbbFN3koz5Qn1X2V3ayaYGK1tiJmr2hWVT0
+	2ooL6CuEVJ9IN0NXPW1UmeQb8D3MppUDZIbuxsOH+WrVqOUJI5BlOhE2D0tSHLkz
+	4UjVcR9ZVcayr6AQs8sViPtdR0KtABCUpoY1+5Jr2kblY=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBep3ClrBReMAA--.30731S2;
+	Tue, 22 Dec 2026 10:12:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wDn7l6m3ClrrPwcAQ--.3281S2;
+	Tue, 22 Dec 2026 10:12:55 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] wifi: brcmfmac: release bus_reset_lock before cancel_work_sync()
+Date: Tue, 22 Dec 2026 10:12:54 +0800
+Message-ID: <179790557429.243262.10609177313674512810@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -116,31 +62,157 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-CM-TRANSID:Bw4BCgDXzBep3ClrBReMAA--.30731S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxtw13AF1DJw1DuF1kJr4xJFb_yoW7ZFWrpw
+	13JFy2yr4UXrWDKrZ5GrZ7AF1Fg3WSk3srW3y8W3s3WFW5Ar18Jr1vkF129r1v9rWIy34a
+	vF4xX343Zr42ka7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
+	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
+	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
+	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmURfAAAsK
 
-On Thu, 17 Dec 2026 16:53:53 +0800, Jason Huang wrote:
-> Firmware-initiated roaming can select an AP that is missing from the
-> supplicant's scan results. Without the target AP's information, the
-> supplicant may select SAE hunting-and-pecking even when the AP requires
-> hash-to-element, causing authentication to fail.
->
-> Handle version 2 external authentication requests, which can include
-> the target BSS information. Add that information to the cfg80211 BSS
-> cache before requesting external authentication so the supplicant can
-> retrieve the target AP's capabilities.
->
-> Signed-off-by: Carter Chen <carter.chen@infineon.com>
-> Signed-off-by: Owen Huang <Owen.Huang@infineon.com>
-> Signed-off-by: Jason Huang <jason.huang2@infineon.com>
-> ---
->  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |  7 ++
->  .../broadcom/brcm80211/brcmfmac/cfg80211.h    |  2 +
->  .../broadcom/brcm80211/brcmfmac/cyw/core.c    | 68 +++++++++++++++----
->  .../brcm80211/brcmfmac/cyw/fwil_types.h       | 13 ++++
->  4 files changed, 78 insertions(+), 12 deletions(-)
+brcmf_bus_cancel_reset_work() holds bus_if->bus_reset_lock across
+cancel_work_sync().  However, the reset worker brcmf_core_bus_reset()
+calls brcmf_bus_reset() -> brcmf_sdio_bus_reset() ->
+brcmf_sdiod_remove() -> brcmf_sdio_remove(), which drains
+bus->datawork (and in PCIe/USB teardown paths or debugfs reset writes
+can also reach brcmf_fw_crashed() / bus_reset_write()).  If
+brcmf_sdio_dataworker() calls brcmf_fw_crashed() ->
+brcmf_bus_schedule_reset(), it blocks on bus_if->bus_reset_lock,
+creating a three-way deadlock with cancel_work_sync().
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Move the bus_reset work_struct from struct brcmf_pub to struct
+brcmf_bus (which outlives teardown draining and avoids freeing the
+work item if SDIO reset detaches drvr), initialize it once under
+bus_if->bus_reset_lock, set bus_if->removing = true under
+bus_if->bus_reset_lock, and call cancel_work_sync(&bus_if->bus_reset)
+after releasing bus_if->bus_reset_lock.
 
-Regards,
-Arend
+Fixes: 43b25879f004 ("wifi: brcmfmac: drain bus_reset work on device removal")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
+
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ .../broadcom/brcm80211/brcmfmac/bus.h         |  1 +
+ .../broadcom/brcm80211/brcmfmac/core.c        | 28 +++++++++++++------
+ .../broadcom/brcm80211/brcmfmac/core.h        |  2 --
+ 3 files changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
+index 9371c1489948..1318b0cd73ae 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
+@@ -182,6 +182,7 @@ struct brcmf_bus {
+ 	bool wowl_supported;
+ 	bool removing;		/* device removal in progress; quiesce async work */
+ 	struct mutex bus_reset_lock;
++	struct work_struct bus_reset;
+ 
+ 	const struct brcmf_bus_ops *ops;
+ 	struct brcmf_bus_msgbuf *msgbuf;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+index 92ec269f43b2..62f40dff89e8 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+@@ -1171,24 +1171,29 @@ static int brcmf_revinfo_read(struct seq_file *s, void *data)
+ 
+ /*
+  * Serialize arming from debugfs reset and brcmf_fw_crashed() against
+- * teardown.  The remove path sets ->removing and drains the work while
+- * holding bus_reset_lock, so a racing armer is either drained or skips it.
++ * teardown.  The remove path sets ->removing under bus_reset_lock before
++ * draining the work outside the lock, so a racing armer is either
++ * drained or observes ->removing and skips scheduling.
+  */
+ static void brcmf_bus_schedule_reset(struct brcmf_bus *bus_if)
+ {
+ 	mutex_lock(&bus_if->bus_reset_lock);
+-	if (bus_if->drvr && bus_if->drvr->bus_reset.func && !bus_if->removing)
+-		schedule_work(&bus_if->drvr->bus_reset);
++	if (bus_if->drvr && bus_if->bus_reset.func && !bus_if->removing)
++		schedule_work(&bus_if->bus_reset);
+ 	mutex_unlock(&bus_if->bus_reset_lock);
+ }
+ 
+ void brcmf_bus_cancel_reset_work(struct brcmf_bus *bus_if)
+ {
++	bool has_work;
++
+ 	mutex_lock(&bus_if->bus_reset_lock);
+ 	bus_if->removing = true;
+-	if (bus_if->drvr)
+-		cancel_work_sync(&bus_if->drvr->bus_reset);
++	has_work = !!bus_if->bus_reset.func;
+ 	mutex_unlock(&bus_if->bus_reset_lock);
++
++	if (has_work)
++		cancel_work_sync(&bus_if->bus_reset);
+ }
+ 
+ void brcmf_bus_allow_reset_work(struct brcmf_bus *bus_if)
+@@ -1200,10 +1205,10 @@ void brcmf_bus_allow_reset_work(struct brcmf_bus *bus_if)
+ 
+ static void brcmf_core_bus_reset(struct work_struct *work)
+ {
+-	struct brcmf_pub *drvr = container_of(work, struct brcmf_pub,
+-					      bus_reset);
++	struct brcmf_bus *bus_if = container_of(work, struct brcmf_bus,
++						bus_reset);
+ 
+-	brcmf_bus_reset(drvr->bus_if);
++	brcmf_bus_reset(bus_if);
+ }
+ 
+ static ssize_t bus_reset_write(struct file *file, const char __user *user_buf,
+@@ -1300,7 +1305,10 @@ static int brcmf_bus_started(struct brcmf_pub *drvr, struct cfg80211_ops *ops)
+ #endif
+ #endif /* CONFIG_INET */
+ 
+-	INIT_WORK(&drvr->bus_reset, brcmf_core_bus_reset);
++	mutex_lock(&bus_if->bus_reset_lock);
++	if (!bus_if->bus_reset.func)
++		INIT_WORK(&bus_if->bus_reset, brcmf_core_bus_reset);
++	mutex_unlock(&bus_if->bus_reset_lock);
+ 
+ 	/* populate debugfs */
+ 	brcmf_debugfs_add_entry(drvr, "revinfo", brcmf_revinfo_read);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
+index 399b6810e394..20242ad3e30b 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
+@@ -139,8 +139,6 @@ struct brcmf_pub {
+ 	struct notifier_block inet6addr_notifier;
+ 	struct brcmf_mp_device *settings;
+ 
+-	struct work_struct bus_reset;
+-
+ 	u8 clmver[BRCMF_DCMD_SMLEN];
+ 	u8 sta_mac_idx;
+ 	const struct brcmf_fwvid_ops *vops;
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
