@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.10.52.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797934140;
-	b=uI2a5WTdlKORS9eQJLOO6B1FO73WKgNXdXuQAWJAKWOgqpYLgX5YqcPtm4Q7k5N4SElQ
-	 MjzX7JBHvnxWemYzhuhPKq2m8woGaC4nuT7Kev6VIba5QjPnv949tzg/dbaE9gPoc53RY
-	 zNlSgehOFrgUlLaDghgOvHT3D4yYR7Ci1pps99Vd/UD5jSFq0lRxflTZx2WoGe17Grp5+
-	 +hOlGGf2VJ5pY+cysIY+eJIjrXL5ztw7Sv2RWPTDUN/1wfmLMpCGiSUYwEcPJA94knERL
-	 ntV5zrXZRx9FiQsKDdPgoNLYdmGE327OeAleh4I8avCXGbrQsO/6l3YvDMUrNjWTJXA==
+	t=1797945987;
+	b=nfpFDy9m0v/K49cmkNkY1A4k2/QaZRj/aWAwb34srHLQiOHyBdjD/1O48Oc7Spt59jgf
+	 zN290K3kMEfzrDHIWxUfaDG2EOmEoLP+OjBDulKedHpJJUV6BamQyrBvDAF5TXSOT5RQ0
+	 TGvTFyKoDaKlGr6KNCFVn1eYy2LZvAwB6SpwhHy9V/mzOBdn5fNtO79kepKhXcNpCNyTT
+	 /FCyFPHurcVltR9gUeaMgCwVofoNkqJeHdPcgYSUGWGYKUmwMHL6FWgJ3ynlHO0a6tx8y
+	 J9LBVR61QZIKRwVQkvfHFOVYYURa5m13Gzs0fOzPPcRour8l7SE1hRJ5i+dDUyxRJUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797934140;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:X-Amp-Result:Received:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=dn50GCqVvZfVGnmflOF4NvnwCnCAtuXpa90CgGTrlI4=;
-	b=axB9ELFVWb4jehd5zt0U9klLPn0ntoCq3OsKYvQYGEPdo8IoMfenVNkpOegUtHlUCWN+
-	 hHlV5g3ezbjFTxQbDWzcGPacD3YK/HlaAI9N8vpN81eoU1+hZ+fEHlM7RGui9i7eDS+Kx
-	 KKkkDMgnmBLIZnu6PjUpR3ywg6asiUTUhJIEu0wtb00gGWNB1XWyT+OxyEawXPGrjCv7E
-	 X73wvvrEftjPQet+zF0zEezYqMASaumYU+QOJuPGq3QxAPlWel41utHqqwl+9i58mcvlQ
-	 AzS6Iwwbtrtv08B3Cw53gqXYcd8CjQKMCOhqRMPCSRxDQqC1hxADClnvdtUvUPhSlwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797945987;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cbvXMLug7uPWHLuDHo9msuelEavHDmQ/HKu8DD3/J6I=;
+	b=ID2XLHqLcjmwmgElvVTqHcdc9H2tRd/Gnqd+wgetyxzmoMIt9w8OOiNZ0w5bsEXrT/9J
+	 z7bQjHfOIa3RgFS2keeGiteLGo4LXVKdcIKTwJoAsAsEyx2iYZMxmcq+HtI2PIY3p+Im0
+	 BtAVxb/APbZsK2Gh8KOePhNuwPLs0DiVd5g2vZ+c57CNCk4BBOx1xYrEP6ks1f3ZrVVzw
+	 LaR9gmoLRm91fme+efmRPpHnOLTXhzJaRGJe1on2mK9MV1U3T5xj4h+yyN1xqF27kLYCF
+	 tSLFkfUQVsumfKWUt+rMt0+q6vnMBzJPoq9l/F1H1YKjLAoVuiV0SfIhfFt32zUxG9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infineon.com;
-	spf=pass smtp.mailfrom=infineon.com;
-	dkim=pass header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=h571GfDD;
-	arc=none smtp.remote-ip=217.10.52.18
-Received: from smtp2.infineon.com (smtp2.infineon.com [217.10.52.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uI+e5l2O;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDA3606A333
-	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 10:08:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDA3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=infineon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infineon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C60606A334
+	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 13:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C60606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=h571GfDD
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
-  t=1797934139; x=1829470139;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=BLDo7U8H3IBUrVCjSESG1hP1jL2sIkwctPIexd+kiNc=;
-  b=h571GfDDuMOxOG6iA9k0sZt0eSD/RLkCw9OQSRY1KYdL0pYpzR9sLN27
-   2ZTj350IobjCO3pO47qBwXGlJefF4jEG5y7UUEMxzBsg2GAFNC4k6YFv6
-   gc9G/N+RSjQP0Zqx8/wI/6OpBXJZxE2LDLYEXokf1QBmhZM4XSIiuWI5I
-   g=;
-X-CSE-ConnectionGUID: KCUk/GoOR4K9J7MmXsdb7Q==
-X-CSE-MsgGUID: rU5PXY43TkK6hHsLsewmkg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="197055112"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
-   d="scan'208";a="197055112"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO MUCSE814.infineon.com) ([172.23.29.40])
-  by smtp2.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:08:52 +0100
-Received: from MUCSE809.infineon.com (172.23.29.35) by MUCSE814.infineon.com
- (172.23.29.40) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 11:08:51 +0100
-Received: from ISCN5CG5251XQT.infineon.com (10.161.6.196) by
- MUCSE809.infineon.com (172.23.29.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 11:08:49 +0100
-From: Jason Huang <Jason.Huang2@infineon.com>
-To: <linux-wireless@vger.kernel.org>
-CC: Johannes Berg <johannes@sipsolutions.net>, Arend van Spriel
-	<arend.vanspriel@broadcom.com>, <brcm80211@lists.linux.dev>,
-	<brcm80211-dev-list.pdl@broadcom.com>, <wlan-kernel-dev-list@infineon.com>
-Subject: [PATCH wireless-next v2] wifi: brcmfmac: add CYW54591 SDIO support
-Date: Tue, 22 Dec 2026 18:08:38 +0800
-Message-ID: <20261222100838.1510137-1-Jason.Huang2@infineon.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uI+e5l2O
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so437281f8f.0
+        for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 05:26:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797945985; x=1798550785; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cbvXMLug7uPWHLuDHo9msuelEavHDmQ/HKu8DD3/J6I=;
+        b=uI+e5l2OGj5HWAnREJjSrynoT0YQ8khfQOGKSnGdt35AtoaUedq1lhmoU3X2hm2u5U
+         YietCqx6jaObeStK5PQhiTQDE0JOJZWEKftS14q4a2+yPltpEII+NUbqFJqGEiEm49T6
+         9gzdZgb1RpuG+x3jntvoxX8XloqjtRW/0wcuUfQ36XdXVKCoSvoL2bhXJs02VkymFMV4
+         DRlfmOvaf/ocElyN+5Y3vJQ60dbC89WKwIMyhEbbnNoP14cGmPpi7fqPP3BLtR1UhQvU
+         w3NtcqS+KmXqg40xLdQrMwnHk5/QQ0/WJgfuENY7Ii9EYevL9WmPcGLiBOnTXz1soPS5
+         UtJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797945985; x=1798550785;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cbvXMLug7uPWHLuDHo9msuelEavHDmQ/HKu8DD3/J6I=;
+        b=huCibgO9rH5/SLSt7N19ReSHgx9ZbVUmO3vw3yIFYx/HsqIugFKqGqOdiCQXmo8j10
+         vQyymJQuInfgBoqdboRefC54XZqE4tyDnXAvIAE8Q8NGXUD7UQKnw8cqMGq7Cd0GYfEN
+         E4DhmBblo8FGRITnfwMr1YqRXaexTxfOm5nqFnsNsbmgzcy40w5OWgGal4vmAqHvq9y9
+         W3Dt5vGU6324QupDdx9GiAyfBjZx2ATeReSuefd4v7Ou8sN2onPwu1Nmev+Xq2nI8UzK
+         Rocs0H1mzaXljwj7ihRo+ApFbdCdgQDHOWK935+Szv2qSvQlZIJSnmPBGRJP1cyT0sBr
+         lqZQ==
+X-Forwarded-Encrypted: i=1; AL+hErENc/vV/6tAjfmTiv/g0uJlj2BdPs8S9sKdnQuVKiVlfRtKpeobECb9JH0Q7FuFIKtjLFdwr5fjcNs=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFEoNvMF0FtN9H9KC/7npKI4FB5rzZV63nqWGdfaQL//c+jgzya
+	P/qxT5nOguhbZ8HtJSN4lKIGvx+M/fiAq9+uUSRvAB9dmjtuWYLVhc7c
+X-Gm-Gg: AZFdTZdeclacIsmIEo+baaUp2+FxxVtQdIX9j3u6u8BpSW5FBtGBKt6Hu1u5cqQWN8i
+	WzdMjFOIsbvc6PK+OeZBfU85gQ0d4KJQbQq6Z2LW3DkWyjGbkIL0t8PgRjB3PtRpmholHD7dDud
+	yDt/IlvolBhuhLAmw/JaJg7OnZplqXlDak70utMeoPRdpzPXMc20enxHUsLbHUvOHtklZsntUzX
+	3ALc/sPOvWaVPFxt8UhKO3c9N7Ju5ssPO+KJbPGWb3KOBj9TFq4LE+Wjn6V6Gg8E/IrRE55+Thb
+	9NoXrUx7R/GgyEp4v0z5z+gTI5ZMjD3lx9W+ktQ43AZCbtsrf2BNdpuHGLOmnC6umsLkInPcMv/
+	vUi/jml/fRW4OyIwACYHG5Wmcs5xiRGfdkjEobly1ZKXlkut3A61i3gQ7p/FQbf1WK9wDY9rczJ
+	oM/YjyeH+t0VsiKZwHxvyy72wpvA6sCeSgBAQlAPW+/1mtv9FyiJLvYDckxnSzY3bz0tDAhgEri
+	0xFkl5XbdkZs2A1gozvZybqDqbq+B8V4auaSUNv7c7IsNGMCoeNuf2sg+xT8ZuIU7eB1IShiBgK
+	weutr9ZM2oXfDTvq7eZ/T/8y7n9E4q27XLIiBto9wNfgbg/41ZFcVk+8IIz75KSd
+X-Received: by 2002:a05:6000:2c05:b0:4d1:2eca:5b1a with SMTP id ffacd0b85a97d-4effe7bd083mr3964082f8f.38.1797945984704;
+        Tue, 22 Dec 2026 05:26:24 -0800 (PST)
+Received: from mbp16 ([79.112.76.191])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm24700081f8f.20.2026.12.22.05.26.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 05:26:24 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: arend.vanspriel@broadcom.com,
+	dev@deq.rocks
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	k@chaosmail.tech,
+	sven@kernel.org,
+	j@jannau.net,
+	aditya.garg@linux.dev,
+	me@dawidwrobel.com
+Subject: Re: [PATCH wireless-next v4 0/6] wifi: brcmfmac: AWDL for AirDrop on Apple T2 Macs
+Date: Tue, 22 Dec 2026 14:25:56 +0100
+Message-ID: <20261222132556.118349-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com>
+References: <20261208122902.176043-1-dev@deq.rocks> <20261221171725.165203-1-igallaecus@gmail.com> <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -80,159 +106,54 @@ List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MUCSE803.infineon.com (172.23.29.29) To
- MUCSE809.infineon.com (172.23.29.35)
 
-From: Ting-Ying Li <tingying.li@infineon.com>
+On 22/12/2026 10:35, Arend van Spriel wrote:
+> Any iovar sent to the dongle which returns an error will show -52 error
+> message. If you built with CONFIG_BRCMDBG you can set debug module
+> parameter to 0x1000. It will show the BCME error value received from the
+> dongle. That may give a clue what is going on. If retrying works it
+> likely is some busy indication.
 
-The SDIO device table does not match the Cypress vendor IDs for
-CYW54590, CYW54591 and CYW54594, and the firmware table has no mapping
-for their 0x4355 chip ID.
+Hi Arend, hi Andre,
 
-Add the device IDs and bind them to the CYW firmware interface. Map
-chip ID 0x4355 to the brcmfmac54591-sdio firmware basename using the
-existing BRCM_CC_4355_CHIP_ID definition.
+Thanks, that shows it. It is not a busy indication, it is BCME_NOTFOUND:
 
-Configure CYW54590, CYW54591 and CYW54594 with a 256-byte F2 block size,
-an F2 watermark of 0x40 and MESBUSYCTRL set to 0x40 with its enable bit.
-Keep these settings separate from 435X so that each family's parameters
-can be maintained independently.
+  brcmf_fil_iovar_data_set ifidx=2, name=awdl_opmode, len=28
+  brcmf_fil_cmd_data Firmware error: BCME_NOTFOUND (-30)
+  brcmf_awdl_set: AWDL awdl_opmode failed: -52
 
-Signed-off-by: Ting-Ying Li <tingying.li@infineon.com>
-Signed-off-by: Jason Huang <jason.huang2@infineon.com>
----
-Changes in v2:
-- Drop the 89359-to-89459 identifier rename. Leave the existing
-  SDIO_DEVICE_ID_BROADCOM_CYPRESS_89359 definition, device-table entry
-  and transfer settings unchanged.
-- Use 54591 for the new firmware token and CYW5459x-specific settings.
-- Keep CYW54590/CYW54591/CYW54594 in a separate settings branch.
-- Describe the CYW5459x F2 and MES configuration in the commit message.
-- Use Ting-Ying Li's infineon.com address consistently in From and
-  Signed-off-by.
+I think the driver is missing a step. As far as I can tell, awdl_opmode
+looks up the peer to synchronize to in a table in the firmware. macOS
+adds the peer there with awdl_advertisers before awdl_opmode, and v4
+does not send that iovar. Without it a peer only gets into the table
+if the firmware adds it from a received frame, and for one device here
+it never does.
 
-Tool assistance and validation:
-GitHub Copilot CLI (GPT-6.1 Sol) assisted with patch preparation and
-review fixes. Source comparison verified that the existing SDIO ID
-definitions and device-table entries are preserved and that the legacy
-89359 device retains its original default transfer handling.
-Strict checkpatch with an 80-column limit passed.
-No compilation or hardware testing was performed in this revision.
+I added awdl_advertisers to the driver and proposed the five devices in
+range in turn, first without it and then with it:
 
-v1:
-https://lore.kernel.org/linux-wireless/20261209071033.3750004-1-Jason.Huang2@infineon.com/
+- Without it, that one device was rejected every time, more than 100
+  times over three runs.
+- With it, all 116 attempts were accepted, for all five devices.
 
-Thanks to Arend for the review.
+With t2-drop using it normally, 95 of 95 awdl_opmode calls were accepted.
+With plain v4, 139 of 198 were rejected in a run earlier today.
 
- .../broadcom/brcm80211/brcmfmac/bcmsdh.c      |  9 ++++++++
- .../broadcom/brcm80211/brcmfmac/sdio.c        | 21 +++++++++++++++++++
- include/linux/mmc/sdio_ids.h                  |  3 +++
- 3 files changed, 33 insertions(+)
+There is a second point: macOS passes awdl_opmode the peer it takes the
+time from, and only awdl_election_tree gets the master. They are not
+always the same, some devices here followed the master through another
+peer.
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-index 71c2f99cdb71..641842c0de73 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-@@ -46,6 +46,7 @@
- #define SDIO_4373_FUNC2_BLOCKSIZE	256
- #define SDIO_435X_FUNC2_BLOCKSIZE	256
- #define SDIO_4329_FUNC2_BLOCKSIZE	128
-+#define SDIO_54591_FUNC2_BLOCKSIZE	256
- /* Maximum milliseconds to wait for F2 to come up */
- #define SDIO_WAIT_F2RDY	3000
- 
-@@ -923,6 +924,11 @@ int brcmf_sdiod_probe(struct brcmf_sdio_dev *sdiodev)
- 	case SDIO_DEVICE_ID_BROADCOM_4329:
- 		f2_blksz = SDIO_4329_FUNC2_BLOCKSIZE;
- 		break;
-+	case SDIO_DEVICE_ID_CYPRESS_54590:
-+	case SDIO_DEVICE_ID_CYPRESS_54591:
-+	case SDIO_DEVICE_ID_CYPRESS_54594:
-+		f2_blksz = SDIO_54591_FUNC2_BLOCKSIZE;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -1002,6 +1008,9 @@ static const struct sdio_device_id brcmf_sdmmc_ids[] = {
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_43012, CYW),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_89359, CYW),
- 	CYW_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_43439, CYW),
-+	CYW_SDIO_DEVICE(SDIO_DEVICE_ID_CYPRESS_54590, CYW),
-+	CYW_SDIO_DEVICE(SDIO_DEVICE_ID_CYPRESS_54591, CYW),
-+	CYW_SDIO_DEVICE(SDIO_DEVICE_ID_CYPRESS_54594, CYW),
- 	{ /* end: all zeroes */ }
- };
- MODULE_DEVICE_TABLE(sdio, brcmf_sdmmc_ids);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index cea52d408817..0beac8f921a0 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -58,6 +58,10 @@
- #define CY_435X_F2_WATERMARK	0x40
- #define CY_435X_F1_MESBUSYCTRL	(CY_435X_F2_WATERMARK | \
- 				 SBSDIO_MESBUSYCTRL_ENAB)
-+#define CY_54591_F2_WATERMARK	0x40
-+#define CY_54591_MES_WATERMARK	0x40
-+#define CY_54591_MESBUSYCTRL	(CY_54591_MES_WATERMARK | \
-+				 SBSDIO_MESBUSYCTRL_ENAB)
- 
- #ifdef DEBUG
- 
-@@ -625,6 +629,7 @@ BRCMF_FW_DEF(4359, "brcmfmac4359-sdio");
- BRCMF_FW_CLM_DEF(4373, "brcmfmac4373-sdio");
- BRCMF_FW_CLM_DEF(43012, "brcmfmac43012-sdio");
- BRCMF_FW_CLM_DEF(43752, "brcmfmac43752-sdio");
-+BRCMF_FW_CLM_DEF(54591, "brcmfmac54591-sdio");
- 
- /* firmware config files */
- MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.txt");
-@@ -653,6 +658,7 @@ static const struct brcmf_firmware_mapping brcmf_sdio_fwnames[] = {
- 	BRCMF_FW_ENTRY(BRCM_CC_4345_CHIP_ID, 0xFFFFFDC0, 43455),
- 	BRCMF_FW_ENTRY(BRCM_CC_43454_CHIP_ID, 0x00000040, 43455),
- 	BRCMF_FW_ENTRY(BRCM_CC_4354_CHIP_ID, 0xFFFFFFFF, 4354),
-+	BRCMF_FW_ENTRY(BRCM_CC_4355_CHIP_ID, 0xFFFFFFFF, 54591),
- 	BRCMF_FW_ENTRY(BRCM_CC_4356_CHIP_ID, 0xFFFFFFFF, 4356),
- 	BRCMF_FW_ENTRY(BRCM_CC_4359_CHIP_ID, 0xFFFFFFFF, 4359),
- 	BRCMF_FW_ENTRY(BRCM_CC_43751_CHIP_ID, 0xFFFFFFFF, 43752),
-@@ -4350,6 +4356,21 @@ static void brcmf_sdio_firmware_callback(struct device *dev, int err,
- 			brcmf_sdiod_writeb(sdiod, SBSDIO_FUNC1_MESBUSYCTRL,
- 					   CY_435X_F1_MESBUSYCTRL, &err);
- 			break;
-+		case SDIO_DEVICE_ID_CYPRESS_54590:
-+		case SDIO_DEVICE_ID_CYPRESS_54591:
-+		case SDIO_DEVICE_ID_CYPRESS_54594:
-+			brcmf_dbg(INFO, "set F2 watermark to 0x%x*4 bytes\n",
-+				  CY_54591_F2_WATERMARK);
-+			brcmf_sdiod_writeb(sdiod, SBSDIO_WATERMARK,
-+					   CY_54591_F2_WATERMARK, &err);
-+			devctl = brcmf_sdiod_readb(sdiod, SBSDIO_DEVICE_CTL,
-+						   &err);
-+			devctl |= SBSDIO_DEVCTL_F2WM_ENAB;
-+			brcmf_sdiod_writeb(sdiod, SBSDIO_DEVICE_CTL, devctl,
-+					   &err);
-+			brcmf_sdiod_writeb(sdiod, SBSDIO_FUNC1_MESBUSYCTRL,
-+					   CY_54591_MESBUSYCTRL, &err);
-+			break;
- 		default:
- 			brcmf_sdiod_writeb(sdiod, SBSDIO_WATERMARK,
- 					   DEFAULT_F2_WATERMARK, &err);
-diff --git a/include/linux/mmc/sdio_ids.h b/include/linux/mmc/sdio_ids.h
-index dfffda3d8002..da739199455d 100644
---- a/include/linux/mmc/sdio_ids.h
-+++ b/include/linux/mmc/sdio_ids.h
-@@ -80,6 +80,9 @@
- #define SDIO_DEVICE_ID_BROADCOM_43752		0xaae8
- 
- #define SDIO_VENDOR_ID_CYPRESS			0x04b4
-+#define SDIO_DEVICE_ID_CYPRESS_54590		0xbd3a
-+#define SDIO_DEVICE_ID_CYPRESS_54591		0xbd3b
-+#define SDIO_DEVICE_ID_CYPRESS_54594		0xbd3c
- #define SDIO_DEVICE_ID_BROADCOM_CYPRESS_43439	0xbd3d
- 
- #define SDIO_VENDOR_ID_MARVELL			0x02df
+With these changes the transfer also seemed much faster, but that is only
+my impression, I have not measured it properly.
 
-base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
--- 
-2.25.1
+AirDrop still needs more testing with this: one photo arrived, but an
+earlier attempt in the same run was cut off while the master was
+changing, and I don't know why yet.
 
+I made quick changes to the driver and to t2-drop with the help of AI.
+They are only a rough proof of concept, not something to merge, but I
+can send them if you want.
+
+Regards,
+Ignacio
