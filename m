@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797955706;
-	b=VU++bTxN80DT6A9GLnGqD+E3PsfQyTfKJDnOrZ/Vst5UcsmVbs1v1OeAlOJiVlGKF6Ez
-	 efY8Q60g4MFMikgmeXx0Bxbhkzubis2QQCwRY0/btI3Pf0JIsp0uj/wI7Aawj4lu2yZrq
-	 lfv3MzxVP93YL8sfOD7Njt25/HjZd8NRHBXIvnB3c+JLRlyCDkP6BJZYJe4vt7ufocrBh
-	 Vy0wzXidKgtwJzOorgUiP5tgBJ4/didErh3/EOVzM1zFa8vjrgPOhXB3k84Hb8hcjMKin
-	 rfv3dTPJrO4poA+5m2F1wmvVPvAIeUPzP7Iy8tXBbA0CaO3sC+IOjL3SrrsSukWxnSw==
+	b=PwEmtlwHIWIEgWmWnFq3E0PYGB+aZeWtUawppojhZPBu7XzHLsyXy2GI4eQCci2PIDug
+	 ApN6dBGKJs6/S/642WHa+gbIkcu5VzguQIl3ik9n+jGgoA2P8XojDekTqGs9K3UiTZ7lv
+	 xRCcn8RYyzWCASSECQhJwWOYcSjRrWcDO8KSAoBzqjr8gYuzeio5Sri30uRhaaN7HUBm/
+	 oENk3Vn1Ib2ul8Lk3lcGaxhHMW5IZcHL7en9X31Hpm3VgeT08T7ybU/9sgXcipJcaavJw
+	 V7S9eYUpo8jGFTU2Urc9NSaCMjo3sAXdNaacsbrfPvZk69wBgUy8ASaeLSKaYoJFQFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797955706;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IaGOH76HbC076QPNV5O+ohkshQZAH7wsCMHgm4ymxng=;
-	b=EB4+qNDfsgTtgN+nypmitjZx9XwGNHdZ6RwO3hn7ShgxBFQff69P16slCfEI8adb9OaM
-	 08KJOLMMfHxvadMuW8Yw9DM33n+1RNYsw4UzcSXOLKCgvtqWwM+DKVXCNWDC9T5mOeCha
-	 gWNW529tnah84XD7ZGIlqIvGfj2qTgJvhfnqGrW1KgALCEUa8fiVrL0COWPJPvZyqjKPn
-	 XuK8kYAVP8TXFwiMEKabW3jEALsSrsTMAjEAdP6ZpO3TRAulnqKbaZMs3TGAGTwCFiQe6
-	 kOUbyJFkeA84ThSrAViUT/vJMxs7LMnTi6SHxuARHOLJDjSIflesPn5Z9aCplm6Xqtw==
+	bh=Qu0U7JqXxT4AwEN2mNQfxhK6WTZ5HsX2zL5ytSUSAqM=;
+	b=FjMBdrmqS7zyap00PrxtJoIUCug2TeNk6ZwMYxL3KAVQNky4CXEAdt2dn5CoAnmPr4vt
+	 T6Exkc4qW271DpuRyxRNwZhzGyb1gtGDkqwqubHV8jVTYDb+DZSs7ikF1eEZ0D54eZrLw
+	 VXxHo+IGx9CiKLq8L2xtUXwcVqtRZE4Rl+lo0vd8BANx0OAHMT6sezE0ft/qHoISi1knn
+	 RpzTgxTC0PQGKCjKPSz2qP3C42fr8x5q/NSiGgNWWiLHI1rEAgRnt2SDtASpyOCKaY8Kq
+	 /Gsbkhs3ArhqtYN294+qsKP8BO86Weyv2ZhRRl3Hg2FY6WYh/lc9GGUxE+DpJcMWFDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hq+VdTOv;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m61Q8kL8;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD088606A695
-	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 16:08:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD088606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D31A606A6AA
+	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 16:08:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D31A606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hq+VdTOv
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so1177307a12.0
-        for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 08:08:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m61Q8kL8
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6cf0c1da5adso1067114a12.3
+        for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 08:08:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955704; x=1798560504; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797955705; x=1798560505; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IaGOH76HbC076QPNV5O+ohkshQZAH7wsCMHgm4ymxng=;
-        b=hq+VdTOvnIAdIdHasaONwPYFMAan+yTy1mg635/N491aYfTmSoP5IduW4kM8MIxBUr
-         mO5ayZRrBHqnRLTpBq6vqqoMP9yjmKwb5zS5oZT6fKJO+jO0fAGk0xsmCJFXiVtKUHUk
-         evtSOg5NK6muqiIDkNlpcpGR8Sw36uF9k4VgydXpFSWVrL6BZRqAl1ajf4Rr6njzzfhi
-         hAhZZiNt2Bhl3NVvDelyQSU/5kiGnP78O1nmEPftNmk1jOaEgACCM3MquVGSSSEctC8S
-         yAmYm/YOC2zQELbLVUMwhv7lDFNpgPwSyBjdyivxe4yvITMtQR2wixJdQmyXZbcn2kud
-         dOVA==
+        bh=Qu0U7JqXxT4AwEN2mNQfxhK6WTZ5HsX2zL5ytSUSAqM=;
+        b=m61Q8kL8U2t2UfoWRMsTaabEnO6jgTIOeLYtGewZrMpQmmPjGVjRk+PKDESM5edGXg
+         SuTLmglaLeOdCFShlXHp6ztqDKkviu7M1877eyEqG+UOaYAOySn/sOd2uWrAjls1qqHj
+         1W2U1FYobLF2uFA9f2YNjsvOGmTOX8P19RpJBW83EQ/ebU7e9FYLiXw/db3SgUT+lC6O
+         zec5hjiLLYGjliqodp21/y9ls3YU8EZ6mhv7IpsARYwUGph9tSFbN3kq4+RkGQx9jIDo
+         8b0fNTQS3tOa1QGBvlj3sQuzp3YcCBOkDseKDR0bNzuIQVTVUgZlhRs5e8mC2TuHmaXK
+         k+FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955704; x=1798560504;
+        d=1e100.net; s=20260707; t=1797955705; x=1798560505;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IaGOH76HbC076QPNV5O+ohkshQZAH7wsCMHgm4ymxng=;
-        b=Bt8UqBG2QcvCKDcSgrRrzThWu69qJR+PHIoEk1XVLrMOabwvAwRP+TV71qXYpwi4Uk
-         pz2socg5VcM2MbUkQlJQ0L+3gN2VdJzAO7DHESkLwbqUrV+SQmwiz5U+3jObr2QUz1Bx
-         3eJF1TgqPhdbPDd0wG9LAZ9zHzYkNfOu65pO8QwN0hFJmX3DL/nqtzOGtgVBJGdBCOBE
-         KlE4sxeLjBkTdGWOn9mLep1WkT1q+uZ/H2lvSl2SpJ42CoFkgjTXdqKMHP+bGoMvEEs2
-         A451PMk1UMpk6G5tpdS1AfVxDYNERIXlsLSnfVPEep33Vywn1pOEbmK17JEYtPqSoSyI
-         VoGg==
-X-Forwarded-Encrypted: i=1; AL+hErGHN/XmRavTY9j+U+Gf6sVdRWsQvHWyt1RH19vZcZlq3RAJ7phmjtyPil/EKxwIyLrdNJJGOF6umN0=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEJWCAy0OBGIKEuMwNeVuYjD8E4pKmIGXfI1p6+PfLZeTu7Uv4g
-	A3UY9zdUPEsuOPXcCiyxQqMWWhw44ZRvP503alyQh9ZhR2CP3uN3Uehp
-X-Gm-Gg: AZFdTZeQTu6jG7t2CKIznGiegYzA4kh5k64e92Mi7NrUTAQhR2G+U6+9dBB90mzl+zF
-	34cnrwpm8JjyJxyTVZLE4e/XeeaoCqa5lqnk8jBwiYvM3GNgjMXTG49jH1BfySKdHYz6OifZCwF
-	9UWRiePhP2smvEYuGsn6exEzHb/Qhp6mywdn9J6YAAyyYxs/7+SyEm+JUdC7cMS6zVLOhreKLB6
-	6HaTaTbKoR6xVihlwwYzfE6qx5rFnXSfoYIs/Vb0JhadkUfglxMOUlDdABI40eW1Axa88zOKQhi
-	T8PdiB3XFFjI5s/7T8qg76oJroWudJMat0ZTNIVkDq6+/lrdlzCSkzmMr4vrPfKSLgdHF6DMqts
-	Ekha5Wn+2JIIawYcZpgMa4ZJ28kd3dLHgnuvyN3nFGrtmJpfjqn2JZMIOwzOjPnhM0wrfYWAVxi
-	9tN9SWOhJewe/oF7mkS0CC+BHFoTeaujfb0W0NEB1qkRtCHEzZkt+Wiy8L8BF3xk58ZcsfvxGqV
-	YJGva1G5rtP94gLZZVoWtvJ+nQAlqDq8qzbz0EKK+z/ObfWOU4rrK9StB0RIdcvaE5I9Vy+mqfh
-	2bCm5du9WiO87t6g2bgexF3DUnyrNoqzFsmmBXbVuCrny1Fw2cFshWoVYKPzfXyVIfgiC6XIcne
-	+
-X-Received: by 2002:a05:6402:3991:b0:6bb:6ef:49e with SMTP id 4fb4d7f45d1cf-6d2ffda3506mr1470807a12.39.1797955703859;
-        Tue, 22 Dec 2026 08:08:23 -0800 (PST)
+        bh=Qu0U7JqXxT4AwEN2mNQfxhK6WTZ5HsX2zL5ytSUSAqM=;
+        b=HhXRMJH2RHx7v+ThXxNpBvtjdrf4BGKa/iq/3+2ex+5gPl6ReTO91zEcxlK63z/m0F
+         mRHr8b6IFZAY2GQuMTJNpfKKGKUMs5eFd54UF1HizBFZoZy8DrGdrRAKVJg1+FWenrc5
+         /yDjGTyKhH230sy49FwguH/O/bmdgp3DTKBJzCDvvf0qvYtgwMzhO8lNJh3g7vUq2Mjh
+         ctf/gH6AMH5OQutFCSZxzByvnku1ERJCWPGolf3Ztzr+DRPvjQK8yKGdY/qmXgx85Tze
+         +uo//dFgQR6j/AlWwcCu7Uk34YPQPwf1D3ugwbht7CN9GMshU2UlY1rDFmc0Fo8xHMtu
+         TcpA==
+X-Forwarded-Encrypted: i=1; AL+hErEjXUMJ37Bq7ZyjTMBy7delpju4IFpan2WeiHs6Iced1IXNo3CVWPsSj/1aJgZjbS07riCkyvJ9Ld0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHdgZTHpP4WZm6V7rP7EnUHSXuH4fycetRhtRD4jmWALkspFm27
+	/OhGLOZN8riU8u232X8P//Ga7wi+gsSrXO0cC5atU35dnzCVFb9svBtc
+X-Gm-Gg: AZFdTZeMtxOe6P7bv2x7zcvhvPbq/5iK4Og8BHNxlDgzBJ+mVeFJWScrchDn/RsuoIs
+	ER/ic9dCNCiVQvCi98bp/crHxUrlLDT7cxj190VNMDT3sulBkkuvpeXVVH8uoL5SK3TUt+OSVXw
+	nK3yB/JYoUKA+hni+h1EFwuW2YEUW/4cAOhUnAmBFzUyEZkxQN9MnOLIdi/2yel6D3xAhMtLXDM
+	XKtKEWobJXXAT7OhFCKMO3cCJzq4PM8/emJJZkZ5zngk2UrY1j/H4tD22dMjvbyhLWb9z1wY1tw
+	G8843YZYrbUzIp1dzRPyQRtTnNpBOgO09tf5EK+Mw5PB0C2YoN+6M3zkZEIjRsvS2SF3STkmhti
+	JqccSmn7T1o7tApEft8atvshFaAXobCkcMFwKnBkSUz240QTroXcaikg9NJv5u/hUosxqjWLjJ3
+	9soqJhnv1MBa9aJQ2gqXhrnqzQEwFS/kYVkavzrWsMvChAm5mmOgLp+32Ctf0ASzWIJXVqBydH6
+	Hx7d3BE+W4H57bQNmqgvKCtDo7FwsBQLOaBafKgYTwoa/hjtLUB8fsp+rNgYWEPnd0wCjYgA1ER
+	P+Q7Lh45WwHvj0ADMpzprLxBvkstNWeIgH9VyvHRErgtqkR5Uc/f+oTjL+QLztX1BcVjHMascm7
+	Yo4gc1JOELjGAEe7yW68rEQ==
+X-Received: by 2002:a05:6402:5007:b0:6c1:e2ba:70e0 with SMTP id 4fb4d7f45d1cf-6d2ffda176amr1485171a12.32.1797955704472;
+        Tue, 22 Dec 2026 08:08:24 -0800 (PST)
 Received: from kordpc.lan ([80.248.138.39])
         by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm793765a12.18.2026.12.22.08.08.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:08:23 -0800 (PST)
+        Tue, 22 Dec 2026 08:08:24 -0800 (PST)
 From: Kordian Chmielewski <kudzo51@gmail.com>
 To: linux-wireless@vger.kernel.org
 Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH wireless-next 03/13] wifi: brcmfmac: pcie: recognize PCIe-IPC firmware
-Date: Tue, 22 Dec 2026 17:08:06 +0100
-Message-ID: <20261222160816.946121-4-kudzo51@gmail.com>
+Subject: [RFC PATCH wireless-next 04/13] wifi: brcmfmac: pcie: set up the common rings of PCIe-IPC firmware
+Date: Tue, 22 Dec 2026 17:08:07 +0100
+Message-ID: <20261222160816.946121-5-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222160816.946121-1-kudzo51@gmail.com>
 References: <20261222160816.946121-1-kudzo51@gmail.com>
@@ -102,357 +102,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BCM43684 firmware has a newer version of the interface in shared
-memory. Broadcom calls it PCIe-IPC and marks it with bit 7 of the version.
-It starts like version 5, but some of the fields the driver writes for
-versions 5 to 7 belong to the firmware here, and the two sides agree on
-capabilities.
+The common data rings of PCIe-IPC firmware have compact work items of 8
+bytes. The two control rings have the same messages as before. The firmware
+wants to know the type of the items in addition to their size, and the id
+of each ring.
 
-Handle it in a separate function, and accept only what the driver is going
-to support: revision 0x85, with the capabilities that the following patches
-need and with compact items in all data rings. That is what firmware
-17.10.188.75 has. Revisions up to 0x83 ask for host memory in another way.
-Revision 0x84 does not, but I have no firmware to test it with.
+The ring counts are in the same three fields as in versions 6 and 7, but
+they mean all rings to the firmware, all rings from the firmware, and
+flowrings, in this order.
 
-The driver does not use any of this yet. The device id comes last, so no
-device gets here before the other parts are in place.
-
-The layouts are from bcmpcie.h of Broadcom's DHD driver (ISC license).
+The driver has accepted implicit DMA, with which the firmware takes the
+ring indices from host memory. So fail if there is no memory for them,
+instead of going back to indices in device memory.
 
 Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
- .../broadcom/brcm80211/brcmfmac/msgbuf.c      |   1 -
- .../broadcom/brcm80211/brcmfmac/msgbuf.h      |   2 +
- .../broadcom/brcm80211/brcmfmac/pcie.c        | 110 ++++++++++++++
- .../broadcom/brcm80211/brcmfmac/pcie_ipc.h    | 138 ++++++++++++++++++
- 4 files changed, 250 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h
+ .../broadcom/brcm80211/brcmfmac/msgbuf.h      |  9 ++++
+ .../broadcom/brcm80211/brcmfmac/pcie.c        | 47 ++++++++++++++++++-
+ 2 files changed, 54 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-index cc4268965e26..86e67aaa6432 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-@@ -55,7 +55,6 @@
- 
- #define BRCMF_IOCTL_REQ_PKTID			0xFFFE
- 
--#define BRCMF_MSGBUF_MAX_PKT_SIZE		2048
- #define BRCMF_MSGBUF_MAX_CTL_PKT_SIZE           8192
- #define BRCMF_MSGBUF_RXBUFPOST_THRESHOLD	32
- #define BRCMF_MSGBUF_MAX_IOCTLRESPBUF_POST	8
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.h
-index 1d0233c61983..a42edc9f3e96 100644
+index a42edc9f3e96..48a67e62c1ab 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.h
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.h
-@@ -23,6 +23,8 @@
+@@ -23,6 +23,15 @@
  #define BRCMF_D2H_MSGRING_RX_COMPLETE_ITEMSIZE		40
  #define BRCMF_H2D_TXFLOWRING_ITEMSIZE			48
  
-+#define BRCMF_MSGBUF_MAX_PKT_SIZE			2048
++/* the data rings of PCIe-IPC firmware have compact work items */
++#define BRCMF_H2D_MSGRING_RXPOST_SUBMIT_ITEMSIZE_IPC	8
++#define BRCMF_D2H_MSGRING_TX_COMPLETE_ITEMSIZE_IPC	8
++#define BRCMF_D2H_MSGRING_RX_COMPLETE_ITEMSIZE_IPC	8
 +
++/* format of the work items in a ring of PCIe-IPC firmware */
++#define BRCMF_MSGRING_ITEMTYPE_LEGACY			0
++#define BRCMF_MSGRING_ITEMTYPE_CWI32			1
++
+ #define BRCMF_MSGBUF_MAX_PKT_SIZE			2048
+ 
  struct msgbuf_buf_addr {
- 	__le32		low_addr;
- 	__le32		high_addr;
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index 00ecb9c9925c..26a2fea75229 100644
+index 26a2fea75229..adef74025f75 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -42,6 +42,9 @@
- #include "chip.h"
- #include "core.h"
- #include "common.h"
-+#include "proto.h"
-+#include "flowring.h"
-+#include "pcie_ipc.h"
+@@ -257,6 +257,8 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
+ #define BRCMF_RING_H2D_RING_MEM_OFFSET		4
+ #define BRCMF_RING_H2D_RING_STATE_OFFSET	8
  
++#define BRCMF_RING_MEM_ID_OFFSET		0
++#define BRCMF_RING_MEM_ITEM_TYPE_OFFSET		3
+ #define BRCMF_RING_MEM_BASE_ADDR_OFFSET		8
+ #define BRCMF_RING_MAX_ITEM_OFFSET		4
+ #define BRCMF_RING_LEN_ITEMS_OFFSET		6
+@@ -454,6 +456,22 @@ static const u32 brcmf_ring_itemsize[BRCMF_NROF_COMMON_MSGRINGS] = {
+ 	BRCMF_D2H_MSGRING_RX_COMPLETE_ITEMSIZE
+ };
  
- enum brcmf_pcie_state {
-@@ -261,6 +264,8 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
- #define BRCMF_RING_STATE_SZ			8
- 
- #define BRCMF_DEF_MAX_RXBUFPOST			255
-+/* PCIe-IPC: leave packet ids for the event and ioctl response buffers */
-+#define BRCMF_PCIE_IPC_MAX_RXBUFPOST		1024
- 
- #define BRCMF_CONSOLE_BUFADDR_OFFSET		8
- #define BRCMF_CONSOLE_BUFSIZE_OFFSET		12
-@@ -364,6 +369,7 @@ struct brcmf_pciedev_info {
- 	bool irq_ready;
- 	bool have_msi;
- 	bool wowl_enabled;
-+	bool ipc;
- 	u8 dma_idx_sz;
- 	void *idxbuf;
- 	u32 idxbuf_sz;
-@@ -674,6 +680,17 @@ brcmf_pcie_copy_dev_tomem(struct brcmf_pciedev_info *devinfo, u32 mem_offset,
++static const u32 brcmf_ring_itemsize_ipc[BRCMF_NROF_COMMON_MSGRINGS] = {
++	BRCMF_H2D_MSGRING_CONTROL_SUBMIT_ITEMSIZE,
++	BRCMF_H2D_MSGRING_RXPOST_SUBMIT_ITEMSIZE_IPC,
++	BRCMF_D2H_MSGRING_CONTROL_COMPLETE_ITEMSIZE,
++	BRCMF_D2H_MSGRING_TX_COMPLETE_ITEMSIZE_IPC,
++	BRCMF_D2H_MSGRING_RX_COMPLETE_ITEMSIZE_IPC
++};
++
++static const u8 brcmf_ring_itemtype_ipc[BRCMF_NROF_COMMON_MSGRINGS] = {
++	BRCMF_MSGRING_ITEMTYPE_LEGACY,
++	BRCMF_MSGRING_ITEMTYPE_CWI32,
++	BRCMF_MSGRING_ITEMTYPE_LEGACY,
++	BRCMF_MSGRING_ITEMTYPE_CWI32,
++	BRCMF_MSGRING_ITEMTYPE_CWI32
++};
++
+ struct brcmf_pcie_reginfo {
+ 	u32 intmask;
+ 	u32 mailboxint;
+@@ -563,6 +581,16 @@ brcmf_pcie_read_tcm8(struct brcmf_pciedev_info *devinfo, u32 mem_offset)
  }
  
  
-+static bool brcmf_pcie_ram_has(struct brcmf_pciedev_info *devinfo, u32 addr,
-+			       u32 size)
++static void
++brcmf_pcie_write_tcm8(struct brcmf_pciedev_info *devinfo, u32 mem_offset,
++		      u8 value)
 +{
-+	u32 rambase = devinfo->ci->rambase;
-+	u32 ramsize = devinfo->ci->ramsize;
++	void __iomem *address = devinfo->tcm + mem_offset;
 +
-+	return addr >= rambase && size <= ramsize &&
-+	       addr - rambase <= ramsize - size;
++	iowrite8(value, address);
 +}
 +
 +
- #define READCC32(devinfo, reg) brcmf_pcie_read_reg32(devinfo, \
- 		CHIPCREGOFFS(reg))
- #define WRITECC32(devinfo, reg, value) brcmf_pcie_write_reg32(devinfo, \
-@@ -1803,6 +1820,94 @@ brcmf_pcie_adjust_ramsize(struct brcmf_pciedev_info *devinfo, u8 *data,
- }
+ static u16
+ brcmf_pcie_read_tcm16(struct brcmf_pciedev_info *devinfo, u32 mem_offset)
+ {
+@@ -1339,7 +1367,9 @@ brcmf_pcie_alloc_dma_and_ring(struct brcmf_pciedev_info *devinfo, u32 ring_id,
+ 	u32 addr;
+ 	const u32 *ring_itemsize_array;
  
+-	if (devinfo->shared.version < BRCMF_PCIE_SHARED_VERSION_7)
++	if (devinfo->ipc)
++		ring_itemsize_array = brcmf_ring_itemsize_ipc;
++	else if (devinfo->shared.version < BRCMF_PCIE_SHARED_VERSION_7)
+ 		ring_itemsize_array = brcmf_ring_itemsize_pre_v7;
+ 	else
+ 		ring_itemsize_array = brcmf_ring_itemsize;
+@@ -1355,6 +1385,13 @@ brcmf_pcie_alloc_dma_and_ring(struct brcmf_pciedev_info *devinfo, u32 ring_id,
+ 	brcmf_pcie_write_tcm16(devinfo, addr, brcmf_ring_max_item[ring_id]);
+ 	addr = tcm_ring_phys_addr + BRCMF_RING_LEN_ITEMS_OFFSET;
+ 	brcmf_pcie_write_tcm16(devinfo, addr, ring_itemsize_array[ring_id]);
++	if (devinfo->ipc) {
++		addr = tcm_ring_phys_addr + BRCMF_RING_MEM_ID_OFFSET;
++		brcmf_pcie_write_tcm16(devinfo, addr, ring_id);
++		addr = tcm_ring_phys_addr + BRCMF_RING_MEM_ITEM_TYPE_OFFSET;
++		brcmf_pcie_write_tcm8(devinfo, addr,
++				      brcmf_ring_itemtype_ipc[ring_id]);
++	}
  
-+static int brcmf_pcie_ipc_init(struct brcmf_pciedev_info *devinfo,
-+			       u32 ipc_addr)
-+{
-+	struct brcmf_bus *bus = dev_get_drvdata(&devinfo->pdev->dev);
-+	struct brcmf_pcie_shared_info *shared = &devinfo->shared;
-+	struct brcmf_pcie_ipc_rings rings;
-+	struct brcmf_pcie_ipc ipc;
-+	u16 n_h2d, n_d2h, n_flow;
-+	u32 rings_addr;
-+	u32 dcap1;
-+
-+	if (shared->version != BRCMF_PCIE_IPC_REV_85) {
-+		brcmf_err(bus, "Unsupported PCIe-IPC revision 0x%x\n",
-+			  shared->version);
-+		return -EINVAL;
-+	}
-+
-+	memcpy_fromio(&ipc, devinfo->tcm + ipc_addr, sizeof(ipc));
-+	dcap1 = le32_to_cpu(ipc.dcap1);
-+	rings_addr = le32_to_cpu(ipc.rings_daddr);
-+	if ((shared->flags & BRCMF_PCIE_IPC_FLAGS) != BRCMF_PCIE_IPC_FLAGS ||
-+	    (dcap1 & BRCMF_PCIE_IPC_CAPS) != BRCMF_PCIE_IPC_CAPS ||
-+	    ipc.dma_rxoffset ||
-+	    !brcmf_pcie_ram_has(devinfo, rings_addr, sizeof(rings))) {
-+		brcmf_err(bus, "Unsupported PCIe-IPC firmware (flags 0x%x, capabilities 0x%x, rx offset %u, rings 0x%x)\n",
-+			  shared->flags, dcap1, le32_to_cpu(ipc.dma_rxoffset),
-+			  rings_addr);
-+		return -EINVAL;
-+	}
-+
-+	memcpy_fromio(&rings, devinfo->tcm + rings_addr, sizeof(rings));
-+	n_h2d = le16_to_cpu(rings.max_h2d_rings);
-+	n_d2h = le16_to_cpu(rings.max_d2h_rings);
-+	n_flow = min(le16_to_cpu(rings.max_flowrings),
-+		     BRCMF_FLOWRING_HASHSIZE - 1);
-+	if (rings.txpost_format != BRCMF_PCIE_IPC_FORMAT_COMPACT ||
-+	    rings.rxpost_format != BRCMF_PCIE_IPC_FORMAT_COMPACT ||
-+	    rings.txcpl_format != BRCMF_PCIE_IPC_FORMAT_COMPACT ||
-+	    rings.rxcpl_format != BRCMF_PCIE_IPC_FORMAT_COMPACT || !n_flow ||
-+	    n_h2d < BRCMF_NROF_H2D_COMMON_MSGRINGS + n_flow ||
-+	    n_d2h < BRCMF_NROF_D2H_COMMON_MSGRINGS) {
-+		brcmf_err(bus, "Unsupported PCIe-IPC rings (h2d %u, d2h %u, flowrings %u, formats %u %u %u %u)\n",
-+			  n_h2d, n_d2h, n_flow, rings.txpost_format,
-+			  rings.rxpost_format, rings.txcpl_format,
-+			  rings.rxcpl_format);
-+		return -EINVAL;
-+	}
-+
-+	devinfo->ipc = true;
-+	devinfo->dma_idx_sz = sizeof(u16);
-+	shared->max_submissionrings = n_h2d;
-+	shared->max_completionrings = n_d2h;
-+	shared->max_flowrings = n_flow;
-+	shared->max_rxbufpost = min(le16_to_cpu(ipc.max_rx_pkts),
-+				    BRCMF_PCIE_IPC_MAX_RXBUFPOST);
-+	if (!shared->max_rxbufpost)
-+		shared->max_rxbufpost = BRCMF_DEF_MAX_RXBUFPOST;
-+	shared->rx_dataoffset = 0;
-+	shared->mb_via_ctl = false;
-+	shared->htod_mb_data_addr = le32_to_cpu(ipc.h2d_mb_daddr);
-+	shared->dtoh_mb_data_addr = le32_to_cpu(ipc.d2h_mb_daddr);
-+	shared->ring_info_addr = rings_addr;
-+
-+	brcmf_pcie_write_tcm32(devinfo, ipc_addr +
-+			       offsetof(struct brcmf_pcie_ipc, hcap1),
-+			       BRCMF_PCIE_IPC_REV_85 |
-+			       BRCMF_PCIE_IPC_CAP_HW_COHERENCY |
-+			       BRCMF_PCIE_IPC_CAPS);
-+	brcmf_pcie_write_tcm32(devinfo, ipc_addr +
-+			       offsetof(struct brcmf_pcie_ipc, hcap2), 0);
-+	/* the driver keeps the default DMA mask of 32 bits */
-+	brcmf_pcie_write_tcm32(devinfo, ipc_addr +
-+			       offsetof(struct brcmf_pcie_ipc, host_physaddrhi),
-+			       0);
-+	brcmf_pcie_write_tcm16(devinfo, rings_addr +
-+			       offsetof(struct brcmf_pcie_ipc_rings,
-+					rxpost_data_buf_len),
-+			       BRCMF_MSGBUF_MAX_PKT_SIZE);
-+
-+	brcmf_dbg(PCIE, "PCIe-IPC: capabilities 0x%x, rings h2d %u d2h %u, flowrings %u\n",
-+		  dcap1, n_h2d, n_d2h, n_flow);
-+
-+	brcmf_pcie_bus_console_init(devinfo);
-+	brcmf_pcie_bus_console_read(devinfo, false);
-+
-+	return 0;
-+}
-+
- static int
- brcmf_pcie_init_share_ram_info(struct brcmf_pciedev_info *devinfo,
- 			       u32 sharedram_addr)
-@@ -1818,6 +1923,11 @@ brcmf_pcie_init_share_ram_info(struct brcmf_pciedev_info *devinfo,
- 	shared->flags = brcmf_pcie_read_tcm32(devinfo, sharedram_addr);
- 	shared->version = (u8)(shared->flags & BRCMF_PCIE_SHARED_VERSION_MASK);
- 	brcmf_dbg(PCIE, "PCIe protocol version %d\n", shared->version);
-+
-+	devinfo->ipc = false;
-+	if (shared->version & BRCMF_PCIE_IPC_REV_BCA)
-+		return brcmf_pcie_ipc_init(devinfo, sharedram_addr);
-+
- 	if ((shared->version > BRCMF_PCIE_MAX_SHARED_VERSION) ||
- 	    (shared->version < BRCMF_PCIE_MIN_SHARED_VERSION)) {
- 		brcmf_err(bus, "Unsupported PCIE version %d\n",
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h
-new file mode 100644
-index 000000000000..607dc9e4fc7d
---- /dev/null
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie_ipc.h
-@@ -0,0 +1,138 @@
-+/* SPDX-License-Identifier: ISC */
-+/*
-+ * Copyright (C) 2022 Broadcom
-+ *
-+ * PCIe-IPC, the shared memory interface of the BCM43684 firmware. The layouts
-+ * and values follow bcmpcie.h, pcie_core.h and dhd_pcie.h of Broadcom's DHD
-+ * driver.
-+ */
-+#ifndef BRCMFMAC_PCIE_IPC_H
-+#define BRCMFMAC_PCIE_IPC_H
-+
-+#include <linux/bits.h>
-+#include <linux/types.h>
-+
-+#include "msgbuf.h"
-+
-+/* bits 7:0 of the flags, the revision of the interface */
-+#define BRCMF_PCIE_IPC_REV_BCA			0x80
-+#define BRCMF_PCIE_IPC_REV_85			0x85
-+
-+/* flags of the firmware */
-+#define BRCMF_PCIE_IPC_FLAG_DMA_INDEX		BIT(16)
-+#define BRCMF_PCIE_IPC_FLAG_2B_INDEX		BIT(20)
-+#define BRCMF_PCIE_IPC_FLAG_DHDHDR		BIT(21)
-+#define BRCMF_PCIE_IPC_FLAG_HOSTRDY		BIT(28)
-+
-+#define BRCMF_PCIE_IPC_FLAGS \
-+	(BRCMF_PCIE_IPC_FLAG_DMA_INDEX | BRCMF_PCIE_IPC_FLAG_2B_INDEX | \
-+	 BRCMF_PCIE_IPC_FLAG_DHDHDR | BRCMF_PCIE_IPC_FLAG_HOSTRDY)
-+
-+/* capabilities, offered in dcap1 and accepted in hcap1 */
-+#define BRCMF_PCIE_IPC_CAP_HW_COHERENCY		BIT(9)	/* host, always set */
-+#define BRCMF_PCIE_IPC_CAP_ACWI			BIT(17)
-+#define BRCMF_PCIE_IPC_CAP_IDMA			BIT(18)
-+#define BRCMF_PCIE_IPC_CAP_HOST_MEM_EXTN	BIT(19)
-+#define BRCMF_PCIE_IPC_CAP_FLOWRING_TID		BIT(23)
-+#define BRCMF_PCIE_IPC_CAP_HWA_RXPOST		BIT(24)
-+#define BRCMF_PCIE_IPC_CAP_HWA_TXCPL		BIT(25)
-+#define BRCMF_PCIE_IPC_CAP_HWA_RXCPL		BIT(26)
-+#define BRCMF_PCIE_IPC_CAP_HWA_TXPOST		BIT(27)
-+
-+#define BRCMF_PCIE_IPC_CAPS \
-+	(BRCMF_PCIE_IPC_CAP_ACWI | BRCMF_PCIE_IPC_CAP_IDMA | \
-+	 BRCMF_PCIE_IPC_CAP_HOST_MEM_EXTN | BRCMF_PCIE_IPC_CAP_FLOWRING_TID | \
-+	 BRCMF_PCIE_IPC_CAP_HWA_RXPOST | BRCMF_PCIE_IPC_CAP_HWA_TXCPL | \
-+	 BRCMF_PCIE_IPC_CAP_HWA_RXCPL | BRCMF_PCIE_IPC_CAP_HWA_TXPOST)
-+
-+/*
-+ * struct brcmf_pcie_ipc - what the firmware and the host tell each other.
-+ *
-+ * Addresses are device addresses, unless named haddr. The host fills in
-+ * @host_mem_len, @host_mem_haddr, @hcap1, @hcap2 and @host_physaddrhi, the
-+ * firmware the rest.
-+ *
-+ * @flags: revision and flags of the firmware.
-+ * @console_daddr: firmware console.
-+ * @max_rx_pkts: number of receive buffers the firmware can use.
-+ * @dma_rxoffset: offset of the data in received buffers.
-+ * @h2d_mb_daddr: mailbox data to the firmware.
-+ * @d2h_mb_daddr: mailbox data from the firmware.
-+ * @rings_daddr: struct brcmf_pcie_ipc_rings.
-+ * @host_mem_len: total size of the memory given to the firmware.
-+ * @host_mem_haddr: table with one host address for each memory user.
-+ * @host_mem_users: number of memory users in @host_mem_daddr.
-+ * @host_mem_size: size of @host_mem_daddr.
-+ * @host_mem_daddr: struct brcmf_pcie_ipc_hme, the memory the firmware needs.
-+ * @dcap1: capabilities of the firmware.
-+ * @hcap1: revision and capabilities of the host.
-+ * @host_physaddrhi: upper half of all host addresses in compact work items.
-+ */
-+struct brcmf_pcie_ipc {
-+	__le32			flags;
-+	__le32			trap_daddr;
-+	__le32			assert_exp_daddr;
-+	__le32			assert_file_daddr;
-+	__le32			assert_line;
-+	__le32			console_daddr;
-+	__le32			msgtrace_daddr;
-+	__le32			fwid;
-+	__le16			max_tx_pkts;
-+	__le16			max_rx_pkts;
-+	__le32			dma_rxoffset;
-+	__le32			h2d_mb_daddr;
-+	__le32			d2h_mb_daddr;
-+	__le32			rings_daddr;
-+	__le32			host_mem_len;
-+	struct msgbuf_buf_addr	host_mem_haddr;
-+	__le16			host_mem_users;
-+	__le16			host_mem_size;
-+	__le32			host_mem_daddr;
-+	__le32			rsvd0;
-+	__le32			buzzz_daddr;
-+	__le32			dcap1;
-+	__le32			dcap2;
-+	__le32			hcap1;
-+	__le32			hcap2;
-+	__le32			host_physaddrhi;
-+	__le32			rsvd1[7];
-+};
-+
-+/*
-+ * struct brcmf_pcie_ipc_rings - the message rings.
-+ *
-+ * Starts like struct brcmf_pcie_dhi_ringinfo, up to the ring counts.
-+ *
-+ * @max_h2d_rings: rings to the firmware, common ones and flowrings.
-+ * @max_d2h_rings: rings from the firmware.
-+ * @max_flowrings: flowrings alone.
-+ * @rxpost_data_buf_len: size of every receive buffer, set by the host.
-+ */
-+struct brcmf_pcie_ipc_rings {
-+	__le32			ring_mem_daddr;
-+	__le32			h2d_w_idx_daddr;
-+	__le32			h2d_r_idx_daddr;
-+	__le32			d2h_w_idx_daddr;
-+	__le32			d2h_r_idx_daddr;
-+	struct msgbuf_buf_addr	h2d_w_idx_haddr;
-+	struct msgbuf_buf_addr	h2d_r_idx_haddr;
-+	struct msgbuf_buf_addr	d2h_w_idx_haddr;
-+	struct msgbuf_buf_addr	d2h_r_idx_haddr;
-+	__le16			max_h2d_rings;
-+	__le16			max_d2h_rings;
-+	__le16			max_flowrings;
-+	__le16			max_interfaces;
-+	u8			txpost_format;
-+	u8			rxpost_format;
-+	u8			txcpl_format;
-+	u8			rxcpl_format;
-+	__le16			rxpost_data_buf_len;
-+	__le16			rxcpl_dataoffset;
-+	struct msgbuf_buf_addr	ifrm_w_idx_haddr;
-+	__le32			rsvd[13];
-+};
-+
-+/* format of the items in a data ring, as the firmware reports it */
-+#define BRCMF_PCIE_IPC_FORMAT_COMPACT		1
-+
-+#endif /* BRCMFMAC_PCIE_IPC_H */
+ 	ring = kzalloc_obj(*ring);
+ 	if (!ring) {
+@@ -1437,7 +1474,11 @@ static int brcmf_pcie_init_ringbuffers(struct brcmf_pciedev_info *devinfo)
+ 
+ 	memcpy_fromio(&ringinfo, devinfo->tcm + devinfo->shared.ring_info_addr,
+ 		      sizeof(ringinfo));
+-	if (devinfo->shared.version >= 6) {
++	if (devinfo->ipc) {
++		max_submissionrings = devinfo->shared.max_submissionrings;
++		max_flowrings = devinfo->shared.max_flowrings;
++		max_completionrings = devinfo->shared.max_completionrings;
++	} else if (devinfo->shared.version >= 6) {
+ 		max_submissionrings = le16_to_cpu(ringinfo.max_submissionrings);
+ 		max_flowrings = le16_to_cpu(ringinfo.max_flowrings);
+ 		max_completionrings = le16_to_cpu(ringinfo.max_completionrings);
+@@ -1458,6 +1499,8 @@ static int brcmf_pcie_init_ringbuffers(struct brcmf_pciedev_info *devinfo)
+ 		devinfo->idxbuf = dma_alloc_coherent(&devinfo->pdev->dev, bufsz,
+ 						     &devinfo->idxbuf_dmahandle,
+ 						     GFP_KERNEL);
++		if (!devinfo->idxbuf && devinfo->ipc)
++			return -ENOMEM;
+ 		if (!devinfo->idxbuf)
+ 			devinfo->dma_idx_sz = 0;
+ 	}
 -- 
 2.56.1
 
