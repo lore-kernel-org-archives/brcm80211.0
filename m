@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945987;
-	b=nfpFDy9m0v/K49cmkNkY1A4k2/QaZRj/aWAwb34srHLQiOHyBdjD/1O48Oc7Spt59jgf
-	 zN290K3kMEfzrDHIWxUfaDG2EOmEoLP+OjBDulKedHpJJUV6BamQyrBvDAF5TXSOT5RQ0
-	 TGvTFyKoDaKlGr6KNCFVn1eYy2LZvAwB6SpwhHy9V/mzOBdn5fNtO79kepKhXcNpCNyTT
-	 /FCyFPHurcVltR9gUeaMgCwVofoNkqJeHdPcgYSUGWGYKUmwMHL6FWgJ3ynlHO0a6tx8y
-	 J9LBVR61QZIKRwVQkvfHFOVYYURa5m13Gzs0fOzPPcRour8l7SE1hRJ5i+dDUyxRJUg==
+	t=1797948183;
+	b=locNEWRBizGg+8ZV6MPMpwHowM0GnOEgRlbCgzrLXAC0N5i9erwmQF1PDpll1Xc/R9cV
+	 Thrb/Lic9YQ3GHxf8ZWJFRCkEiD7Rn0Iy7+yI09q1mMHOyZ7DHOvCvvF5pjiW5dBfoBi/
+	 DfbUkNQP90sIS3EXOmdQqwiO+zUWUkGOzIr0KhGdfYwtiIah0OUGIPqMzWboY2YH/f/n0
+	 6W7s42DJ+OVMmoYawgN4KjzK6axfW3W1mpqvHooIh5k0LTIPxZc0OnPwF3WKyCfEB7FoO
+	 D50xzhD06h6VLAy9c9qfJjOm+n23zslWRSqHcPAj7sobMjXcTkYpaAH7dPaO0hgW0fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945987;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cbvXMLug7uPWHLuDHo9msuelEavHDmQ/HKu8DD3/J6I=;
-	b=ID2XLHqLcjmwmgElvVTqHcdc9H2tRd/Gnqd+wgetyxzmoMIt9w8OOiNZ0w5bsEXrT/9J
-	 z7bQjHfOIa3RgFS2keeGiteLGo4LXVKdcIKTwJoAsAsEyx2iYZMxmcq+HtI2PIY3p+Im0
-	 BtAVxb/APbZsK2Gh8KOePhNuwPLs0DiVd5g2vZ+c57CNCk4BBOx1xYrEP6ks1f3ZrVVzw
-	 LaR9gmoLRm91fme+efmRPpHnOLTXhzJaRGJe1on2mK9MV1U3T5xj4h+yyN1xqF27kLYCF
-	 tSLFkfUQVsumfKWUt+rMt0+q6vnMBzJPoq9l/F1H1YKjLAoVuiV0SfIhfFt32zUxG9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948183;
+	h=DMARC-Filter:Received:Date:X-Lima-ML-UUID:DKIM-Signature:From:To:CC:
+	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4Ul/2CISFHKUpD2t49AxOAQkXiC3cx7O7FRlEHRz/vM=;
+	b=1FbCIHF4A4n2+QwfGApDmtrNRqj4m/W4APGGEFV6qs+56MT951xBZuzcXIgt9DsfdXDh
+	 ixzjG/m0FGiaLDFoU62VDyGnG00oe/usofbyymnv9Qk1rmxtkOdeSNfVI9f9qwuSWTOe5
+	 NgBiR95e9AqaI6hRRaovk6aTWq4ANLTwMiDNPVPYG4GxnNnRrrYUz0e8OJekrgKbO1THn
+	 +GCoFYNGQImvmfOSPbmGM7EjFK2ljCRQW+6Gkmri2V74d5EYUbG9ari5UyZB0G/REYFK9
+	 FkCwFZzqZMuWOwRKNpFnv1tZ+PM281LM1CnCops02Ck01kzFk4m7P4E13G9UJPqVu7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uI+e5l2O;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=deq.rocks;
+	spf=none smtp.mailfrom=deq.rocks;
+	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=IPezd6Ys;
+	arc=none smtp.remote-ip=91.216.248.207
+Received: from mx5.mail-out.lima-city.de (mx5.mail-out.lima-city.de [91.216.248.207])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C60606A334
-	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 13:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C60606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D25606A31A
+	for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 14:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D25606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uI+e5l2O
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so437281f8f.0
-        for <brcm80211@lists.linux.dev>; Tue, 22 Dec 2026 05:26:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797945985; x=1798550785; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cbvXMLug7uPWHLuDHo9msuelEavHDmQ/HKu8DD3/J6I=;
-        b=uI+e5l2OGj5HWAnREJjSrynoT0YQ8khfQOGKSnGdt35AtoaUedq1lhmoU3X2hm2u5U
-         YietCqx6jaObeStK5PQhiTQDE0JOJZWEKftS14q4a2+yPltpEII+NUbqFJqGEiEm49T6
-         9gzdZgb1RpuG+x3jntvoxX8XloqjtRW/0wcuUfQ36XdXVKCoSvoL2bhXJs02VkymFMV4
-         DRlfmOvaf/ocElyN+5Y3vJQ60dbC89WKwIMyhEbbnNoP14cGmPpi7fqPP3BLtR1UhQvU
-         w3NtcqS+KmXqg40xLdQrMwnHk5/QQ0/WJgfuENY7Ii9EYevL9WmPcGLiBOnTXz1soPS5
-         UtJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797945985; x=1798550785;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cbvXMLug7uPWHLuDHo9msuelEavHDmQ/HKu8DD3/J6I=;
-        b=huCibgO9rH5/SLSt7N19ReSHgx9ZbVUmO3vw3yIFYx/HsqIugFKqGqOdiCQXmo8j10
-         vQyymJQuInfgBoqdboRefC54XZqE4tyDnXAvIAE8Q8NGXUD7UQKnw8cqMGq7Cd0GYfEN
-         E4DhmBblo8FGRITnfwMr1YqRXaexTxfOm5nqFnsNsbmgzcy40w5OWgGal4vmAqHvq9y9
-         W3Dt5vGU6324QupDdx9GiAyfBjZx2ATeReSuefd4v7Ou8sN2onPwu1Nmev+Xq2nI8UzK
-         Rocs0H1mzaXljwj7ihRo+ApFbdCdgQDHOWK935+Szv2qSvQlZIJSnmPBGRJP1cyT0sBr
-         lqZQ==
-X-Forwarded-Encrypted: i=1; AL+hErENc/vV/6tAjfmTiv/g0uJlj2BdPs8S9sKdnQuVKiVlfRtKpeobECb9JH0Q7FuFIKtjLFdwr5fjcNs=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFEoNvMF0FtN9H9KC/7npKI4FB5rzZV63nqWGdfaQL//c+jgzya
-	P/qxT5nOguhbZ8HtJSN4lKIGvx+M/fiAq9+uUSRvAB9dmjtuWYLVhc7c
-X-Gm-Gg: AZFdTZdeclacIsmIEo+baaUp2+FxxVtQdIX9j3u6u8BpSW5FBtGBKt6Hu1u5cqQWN8i
-	WzdMjFOIsbvc6PK+OeZBfU85gQ0d4KJQbQq6Z2LW3DkWyjGbkIL0t8PgRjB3PtRpmholHD7dDud
-	yDt/IlvolBhuhLAmw/JaJg7OnZplqXlDak70utMeoPRdpzPXMc20enxHUsLbHUvOHtklZsntUzX
-	3ALc/sPOvWaVPFxt8UhKO3c9N7Ju5ssPO+KJbPGWb3KOBj9TFq4LE+Wjn6V6Gg8E/IrRE55+Thb
-	9NoXrUx7R/GgyEp4v0z5z+gTI5ZMjD3lx9W+ktQ43AZCbtsrf2BNdpuHGLOmnC6umsLkInPcMv/
-	vUi/jml/fRW4OyIwACYHG5Wmcs5xiRGfdkjEobly1ZKXlkut3A61i3gQ7p/FQbf1WK9wDY9rczJ
-	oM/YjyeH+t0VsiKZwHxvyy72wpvA6sCeSgBAQlAPW+/1mtv9FyiJLvYDckxnSzY3bz0tDAhgEri
-	0xFkl5XbdkZs2A1gozvZybqDqbq+B8V4auaSUNv7c7IsNGMCoeNuf2sg+xT8ZuIU7eB1IShiBgK
-	weutr9ZM2oXfDTvq7eZ/T/8y7n9E4q27XLIiBto9wNfgbg/41ZFcVk+8IIz75KSd
-X-Received: by 2002:a05:6000:2c05:b0:4d1:2eca:5b1a with SMTP id ffacd0b85a97d-4effe7bd083mr3964082f8f.38.1797945984704;
-        Tue, 22 Dec 2026 05:26:24 -0800 (PST)
-Received: from mbp16 ([79.112.76.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm24700081f8f.20.2026.12.22.05.26.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:26:24 -0800 (PST)
-From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
-To: arend.vanspriel@broadcom.com,
-	dev@deq.rocks
-Cc: linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org,
-	k@chaosmail.tech,
-	sven@kernel.org,
-	j@jannau.net,
-	aditya.garg@linux.dev,
-	me@dawidwrobel.com
-Subject: Re: [PATCH wireless-next v4 0/6] wifi: brcmfmac: AWDL for AirDrop on Apple T2 Macs
-Date: Tue, 22 Dec 2026 14:25:56 +0100
-Message-ID: <20261222132556.118349-1-igallaecus@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com>
-References: <20261208122902.176043-1-dev@deq.rocks> <20261221171725.165203-1-igallaecus@gmail.com> <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com>
+	dkim=pass (2048-bit key, unprotected) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=IPezd6Ys
+Received: from frontend2.mail.lima-city.de (kewrcbbu.trafficplex.cloud [176.103.221.194])
+	by outbound.mail.lima-city.de (Postfix) with ESMTPS id 41B4385F95;
+	Tue, 22 Dec 2026 15:02:54 +0100 (CET)
+Date: Tue, 22 Dec 2026 15:02:51 +0100
+X-Lima-ML-UUID: 542b9f78-0246-4489-b5ff-ec394defa203
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
+	s=securedbylima-20251205; t=1797948173;
+	bh=RYQS6yuE/aWzZlH12bQ3vjs0CMDOS5b//b+roN1J8EA=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=IPezd6YsJgGmIIWEasvv7HlzuAc/MoR2V2Z71CKYOIQ8XrRKg8V3etSIUlxUXl5sx
+	 HaB60xLPY4hJ4B510XksYwf+ZUu5RCmZjCRmgxakR1NiO7bWHyS1DeSLNYvw42CAeN
+	 PuDRQCcaZoUnY7Agomd8UoAnKDV74txyLu0nB4xhYpkPJCiFGDqaZDbimyU9572puv
+	 GUY/mPxDgcia1L5sQWtU0A+DmqeKZdOKGbZ17BHFHxcK1sf3zQZN/aA3rg1pnRlvwY
+	 1IgUerd0pEHOjwrQAPqxCEnOlOKXNdyerl/quAxihC8jmx2vtBHDyLt4aKxHDjY2TJ
+	 258Ip7TBZNU8A==
+From: DeQ <dev@deq.rocks>
+To: =?ISO-8859-1?Q?Ignacio_Gallegos_S=E1nchez?= <igallaecus@gmail.com>,
+ arend.vanspriel@broadcom.com
+CC: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org,
+ k@chaosmail.tech, sven@kernel.org, j@jannau.net, aditya.garg@linux.dev,
+ me@dawidwrobel.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_wireless-next_v4_0/6=5D_wifi=3A_br?=
+ =?US-ASCII?Q?cmfmac=3A_AWDL_for_AirDrop_on_Apple_T2_Macs?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261222132556.118349-1-igallaecus@gmail.com>
+References: <20261208122902.176043-1-dev@deq.rocks> <20261221171725.165203-1-igallaecus@gmail.com> <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com> <20261222132556.118349-1-igallaecus@gmail.com>
+Message-ID: <BA311C63-11D0-4209-B8E9-CC47742D6E82@deq.rocks>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -105,55 +70,35 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 22/12/2026 10:35, Arend van Spriel wrote:
-> Any iovar sent to the dongle which returns an error will show -52 error
-> message. If you built with CONFIG_BRCMDBG you can set debug module
-> parameter to 0x1000. It will show the BCME error value received from the
-> dongle. That may give a clue what is going on. If retrying works it
-> likely is some busy indication.
+> I think the driver is missing a step
 
-Hi Arend, hi Andre,
+I understand you are trying to be helpful,
+but I need to point out that a several hundred people are using awdl as is=
+=2E On
+the same macbook as yours=2E
+And such issues never were reported=2E=20
+In fact, while negotiating, macos throws a
+lot of errors=2E I traced that between a T2
+macbook pro 15,1 on macOS Sequioa and
+a macbook Air M4 on Golden Gate=2E
+That doesn't mean the driver is perfect and issues don't exist=2E But if s=
+o, it's
+nothing we can't patch later on=2E At the
+moment we are trying to get this
+upstream in the first place=2E I am happy
+that Arend made this possible=2E It's quite a
+big chunk of complicated code=2E
+So I would be grateful if you could hold back until this settles as long y=
+ou don't
+see any severe bugs that break your WiFi/
+BT functionality=2E Also please remember
+we don't disassemble Apple's kexts for
+copyright reasons=2E=20
+I will refuse upstreaming bits and pieces=20
+of which I can't prove clean origin=2E
 
-Thanks, that shows it. It is not a busy indication, it is BCME_NOTFOUND:
-
-  brcmf_fil_iovar_data_set ifidx=2, name=awdl_opmode, len=28
-  brcmf_fil_cmd_data Firmware error: BCME_NOTFOUND (-30)
-  brcmf_awdl_set: AWDL awdl_opmode failed: -52
-
-I think the driver is missing a step. As far as I can tell, awdl_opmode
-looks up the peer to synchronize to in a table in the firmware. macOS
-adds the peer there with awdl_advertisers before awdl_opmode, and v4
-does not send that iovar. Without it a peer only gets into the table
-if the firmware adds it from a received frame, and for one device here
-it never does.
-
-I added awdl_advertisers to the driver and proposed the five devices in
-range in turn, first without it and then with it:
-
-- Without it, that one device was rejected every time, more than 100
-  times over three runs.
-- With it, all 116 attempts were accepted, for all five devices.
-
-With t2-drop using it normally, 95 of 95 awdl_opmode calls were accepted.
-With plain v4, 139 of 198 were rejected in a run earlier today.
-
-There is a second point: macOS passes awdl_opmode the peer it takes the
-time from, and only awdl_election_tree gets the master. They are not
-always the same, some devices here followed the master through another
-peer.
-
-With these changes the transfer also seemed much faster, but that is only
-my impression, I have not measured it properly.
-
-AirDrop still needs more testing with this: one photo arrived, but an
-earlier attempt in the same run was cut off while the master was
-changing, and I don't know why yet.
-
-I made quick changes to the driver and to t2-drop with the help of AI.
-They are only a rough proof of concept, not something to merge, but I
-can send them if you want.
-
-Regards,
-Ignacio
+Best, Andr=C3=A9 
