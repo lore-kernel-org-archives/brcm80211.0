@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798092515;
-	b=GoGef2GnH5ba7uRz/BDJyOPCnDeTHC2QwEnNfVJJ07o2mTC5AkF7OdFYidV6PajKSZcc
-	 VUXZ28gp7H5T0i0NQ2FhAipkUWNYOplkxgt1N/ClYRA3FxRTes2c7QJegX4d9fWw8+jvZ
-	 9y9G1MYExLDQiIsC+coyBT1OwCUUvrnM6yDQwdRcA5iidzyQtRU7OX7KG+0W1KIxDpGPn
-	 DaLtZ/oaIMqRTn7Eac01yAZonOKRi9aTb6t09qMOguhBK1ZjvytIlci30aakfyBtuxbdT
-	 AsnbHSUxCmfGG2qs+k8+u1Oo0aXoXJow+0+gEouhvwGaHY5dJeRicbTRfDMs13yWKsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092515;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798099401;
+	b=CiNHuMMjQ5OKnyVPzCEI78zPGGuxZh+jJYPjR2ik6eA+cmcF/jwlg5rR2Rqc9Iu2hFly
+	 MfVt9pLbPjl4dhEVVaAVCk8/UuCLSbotc9GsivJmemL2s5MOwBALvmQbXUw5HojqpeNya
+	 tDMSGPU7atvibTGTtYAa7nxnLjP6xfXlc/N1R9IJRW4GLOlfIPu5E8vphF7vuFXMGx80+
+	 l6tj+QUoO58MLKewaR2BLiJraSOOqVtzPUoNQ5TRikDlrJcBA9bXflMJLnQTKbcLkv3aP
+	 jV3H6D+M4TcOVBRgxEdyeOJ0YLn74mmQ+WHSsDAze75WyChBK9VcuD9xIsXxWvG6OhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-	b=yRL5bBsufu90V+RsvURj4y1nohpZQOFwv+O9rNvwRZRppDYRk9zJoZvBGuKZFYBJxPxB
-	 COdlvBvNzdwjDTChlM1xArKKIBy4Q5+6C0wxLH1n07SNCVt4kv7SPbaBw7NJNUvlRgVkq
-	 VkvzcZbcBZ9xsQ70Z+SryGfbvrsYcOiv8DGUNex+9+qeG2ij0ZZmQyRCTDANjapj50Kkq
-	 GtQBNpsPZQU1T9tMOx/Z/vFR338Ed0eYlYgYtMXrCmpX+/4USUqCAIL6TnjYYqxUgb9x3
-	 3z3tkCUINbvDS6iWF37JLp8CxP5HnJYCloMsTSirPHDRHnq4xXYrP1f0u3bnNkuo7Ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iZoN+Xz/SYDrmcy8QfRfWWkFATT2T2HhDcGPlZGvMLA=;
+	b=n/5N3B3Cmsk+P/EcntshCs3hezBJD52nPiuUJGIcgyYMh+FjiA3WjO18ZrpBF0G5NFO0
+	 /4rL2Lw/Sxa9oeKnLfVNTKByeSwtnT9EKYsrRLRhy51niXx5GkCoCPt2NUZdysNIVUtbF
+	 KY/VeTDL6ENo8JB7oGl5A2bSXcgm/5Eq43OLSvc3VET25HXRi9VpwaGutyVwStHCgDBcx
+	 8JAPSg6N+dxwgHxhmx8iXG/85JGk/3w/0UZfMp3Cchjzjkp1S8WhlcxqxbasXQYQZbHI7
+	 D+l5YfU8Qeqr1N1az1ZXpE2QUlrrW9woV9eFpfSj224ahce6bQlQPLf6Sezd6yOmjAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X76/eSdX";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S54FnfVM;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CA9606A334
-	for <brcm80211@lists.linux.dev>; Thu, 24 Dec 2026 06:08:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CA9606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA61606A31F
+	for <brcm80211@lists.linux.dev>; Thu, 24 Dec 2026 08:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA61606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X76/eSdX
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-7321702c4f9so1456854eaf.1
-        for <brcm80211@lists.linux.dev>; Wed, 23 Dec 2026 22:08:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798092514; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LGTImynDUogodLapfjSxI6PcyH5PEP+bIwEegunBHj/cSh94EZsQy0/4lgutkp67OF
-         LSyKJc38gjVuTQrDVUBfmS/MD/63NV51fkhLA/vOx8ziDrEVrN9rgkFJTA66VeHr6eaq
-         qgviDxP8NSOnlTly53oh+2yETDqRUbCUQxS/X/5yPb4UpE+g2SvGG8PVTztNsN32tQLx
-         Z4QKtfvc5P6IbexY0R32rP04491ElDBexaqtQAUpqsC6v45DZv17t7izNvx7iKEVTHUP
-         CVrPvf4+8fk4Ci9xIoi4XnAPtb2rzZuMF5iItODMW+V7TTv5Ec5c7rtpipun+BxqWQue
-         47hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-        fh=i880Zd25OPmxe5Wff/uF/tQdFuheD+YcdfIPWDd0v+8=;
-        b=r/NAhmvMGc07WIFb4VUtlDxaInlapo/kYds9Dn0xV5x7knRECzkrLo/+Wtaj1iA2zq
-         0ZbLWNtclB+oCyIci83Sx2sFe8r43eZQmT16R90oow1fq/BUUS7xYRmkH22nbDjADrzp
-         cg9SpkJh0pp0nShM+BDI3FNiWOqrmool7DqmfJS9BBzaDLcNnO6gkfgEeHxLtj7w5SLW
-         6bN2upA2589EZDk4tN/U/yZ5J5F9XJnHrrT+pb03vE8V03LzygcEANNn4+Cxxuz5eNXF
-         cZsEc2jY9xCfiLQ9cX9V4a+nsAFtMvoRxMnvVsiutm7OZ3pkjKA8PYg/qXBnmQ4aGVZe
-         JeBg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S54FnfVM
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d03109f4cso77074eec.0
+        for <brcm80211@lists.linux.dev>; Thu, 24 Dec 2026 00:03:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798092514; x=1798697314; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-        b=X76/eSdXafDQfPrR+1qXY5xwJczx0Rz9cAr2UQvZ730ZhS4VwtFK8zpnik0KJszV+s
-         VgE1GgmBTwojnL5DRD3NNsUC0Kmy8h5Wu+vEjLPlLX9qj6BACInh+BuaCs2x0EHgffAN
-         6EJt4vCvJWjBBZHryH2MmMKKyRjEDNQOjXFefh+Kdwg5lDO4LLM+EF8GoWVDcaHsT+rt
-         FPkQJy6kY98FT91ke9OJNQULiUNCNoOJLWnTH1ePx3TA+NiZtqsP8WS2vniuFi1BwTws
-         SxHS/+Z+o1N5qOor0cAEraQDIip9LFi/EqltiVBEyWyQLGTMxXO/w5n7vBqsgBLQfpc7
-         yLSg==
+        d=gmail.com; s=20260707; t=1798099400; x=1798704200; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iZoN+Xz/SYDrmcy8QfRfWWkFATT2T2HhDcGPlZGvMLA=;
+        b=S54FnfVMSxaX+6twCD6PJvzQhsH9EA/0qOhw+2b5Lph6fliuw9Jvh3LJx6X7g4C6c4
+         hyoFPjA/e7Wsqcp9pVt/kYJLutl5SHgANiyoK005nivPJ4rtI3PV3uVbTu6y7YYR5BCm
+         IdgdAM9qVfbrRykr/0OPISB16nDACoDject5rJfYQxba19Mx6p6zlR4qu56h4cDF8du3
+         8Hb0iXS4rnAPRfUWKU2rIkZiA8SaO85jSGojgqgv72uG3IUb5Oj8m8ifI9+wxsIqp9r7
+         kFOVDQs6PY0CNr5jLZ18yn9XNdNr1kc4b12lY0oybmX/WEWsthkM8Z7u2YVFUwESx8Vr
+         kWUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092514; x=1798697314;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
-        b=xYUCirkcUy6RTy/KCCaXioWlJ6P/7hYBN0iUpDibAHkfRVfne3fxqCsItoZo9djS5B
-         nxl32lwXaPvJl7Kld569aonuA+OTR7YpR0NfBLjyfsculMDSjjc1JWHcmbBdtaL6XSlG
-         AdsyLAV7xMTmqSbEnljhI0YEDl2Uzq2jiw117ZUvEGNEOZHf4FL+GaqQfHEand7cHPXE
-         wkd5/ZSxvV+VRYVFIJnssq5Z2gu82XTNxYFxZHplDIhh9IUkxOYt0Us1XOzQB6uWDOA9
-         dig5yLErLUj8S4b1waW8cUdJcC52pEVJyhGpWHoUkRRwHXNdz62hpmB7FI+ckr4aj7uv
-         g9jg==
-X-Forwarded-Encrypted: i=1; AL+hErGxGS7U6cqLEBXMvXXddEHUJsM3A4rqqwWElyEC/Ux1wxHh2Woo5mLIAKQH8AENameYvCSjkO9QVDY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFwPS2o3+bW4ZV5asIo4QvIX93HVwmjOVC2HTDv7kXDRx++3i/O
-	Obd8OONwqu4FXdHGwK7kfkH5v4Slgz+TqZa+bc7HHQ9QVYLBPD1TOvRpsUchruL/cJ539xn91AG
-	JABRhwM9+GYdYuJ6CStQQjnSUisfLcDE=
-X-Gm-Gg: AZFdTZfzkC7ic+0tmRbry/g+2Sw34SpE70bNCwHcHPxr10uLzFJlHxSSIAnjielr8vb
-	2K/veGHRTzgqWqhK/Xm5yPfG+qm0Evisby8AoaceJ8hgQWt03wCF4CIGs7m5lWICmfPxErh4+Nq
-	1obszbYkhLFH2xrHsyu/iUISKt5TCnAwPLMmtIQtHJ1yLPEZbmAX0FqZ4KVQ1SU0mHJ+meNVKs0
-	ouDUa5M7QBiRAHWMFJT8wF2U1Q7bvrjLOVZVJr4H7/DkiChlU0i1e5YIz5pdUOqtJg4LyKMCrQY
-	rhJRs1/X04wili+RW/wb1n7UXabIbJxzlQJXzA/flhjySfzu7Q2tlULNj9riswREGWA0qzIFNoS
-	7tlF4706kCkCFCoq59XPfFcl1pY7GbJDVZBdznNuPigMRI/FDiv4VycCUfkZc8JHDzG/HTqr3yL
-	iy0CVaA+FbnGyFxrwJPH6bQyNocX88QzXFafsCkMnih7Q/ZngwimbZ
-X-Received: by 2002:a05:6820:f026:b0:71a:ee96:b2e6 with SMTP id
- 006d021491bc7-7395af6b37emr5819433eaf.0.1798092514405; Wed, 23 Dec 2026
- 22:08:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798099400; x=1798704200;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iZoN+Xz/SYDrmcy8QfRfWWkFATT2T2HhDcGPlZGvMLA=;
+        b=rusXvTQWIdXEKOaFoDshkjfg73flNiIafmQP8I/V9+5V1At5HsHImi2nnTDSRg5hgF
+         YQR97anePmTqcHB0Kcvy4PLzLVwm1/xBxQzx47QOW3hXMLmo3e1+9l+uehxz9UDySTPE
+         L5+4m46nxQxrr+Zt25QfCRp6zNafWENLP/hU/Oz4iUcJ7e6OUaNUaNVtYFC7tdGHbg5U
+         V2JDFv+nV2izcB6dlctM12ygNf5klDqD5sqjktiUxAqDodwEAfekmWbu9HNEDOwkPkmZ
+         LDBRlVUPIETYlEq0m5EFPVggakLXydTcpBznmWN2TbkNkue6ae2Zseqm0aVwmMIQMD3m
+         FfBA==
+X-Forwarded-Encrypted: i=1; AL+hErHoBWT/YR1HX8iLJVeSRdU4cnrOpTDsibKV0ECYa+Lio4ix2+SUEBU6AeLjgipwQ4KnR4f3r7qgnag=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGESOW9S2F85mqhHObrpXSR3z9ngUxGB6s9SYHRxb+Pp+yvs7f0
+	uUd18WKGUSnLmWxlyqmJGAy/IS+WRUZV514Lkx0qixx1QfLgI6UrWpbA
+X-Gm-Gg: AZFdTZdpAEtErgXewolrk254OUJQooFgCvhvjofAZ4TTTVb6y5bx+wwNMxqT+9JzNLz
+	TUaLeKC5cBFlBPhUe0810RRQejSRDnsyzO1ksrXct5xtHp3AoLL04GykaHAdZN8ULwrgOFZC03J
+	n3ddzlznIwq98e0S1osRSpBBP0fGfkTma/Ozb/yqsHbQEcAMgfsrX0KzhjsRPAKTEuGgKefHH4O
+	5dcFGVbA6KA2nFvLMt9AnDNjaJ/RK25S7P26X/EE/aqVKxK7sqfPYIB4pwVyWwOkOpZhsuBNI/a
+	SghFcCYRb4rMABcl0hCKkXzbYhY+JcXmj0EOKIWbWPFSipXCjJHo28liRV1RbgKigekb3dbcSKb
+	7gNuAe9j8xQRrLBch4tQ8933OsUDwqli/nJT8aKprAmijzlSj8Y+TRf1oz8yYP5yYomrkr3sXD6
+	jyV5wz0U3+JkO6Bmp9I48XBInSY7lr5dFewkgGMpRo6haqh+eej4jxe9yE8gt+IK3+jjc804yOh
+	CgdtCg6eGBjZBKwz552BWsxdOaOmDpPONiZWBunyU5W3WYX9MgxsPx8of+WO3/BLCIA0K2zBUJL
+	W+uWaEPyI1Y/4ivfspIrMf9gW+ULHVMMNQcmz3dl4KXWfkUP+gvQooXCqysITyYgTF2Bc8Z4lmp
+	axGwR
+X-Received: by 2002:a05:7301:5f07:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-38b2783ca19mr10788049eec.30.1798099400114;
+        Thu, 24 Dec 2026 00:03:20 -0800 (PST)
+Received: from homik.search.charter.net ([2603:8002:ad40:56f0:7bfa:d282:2c45:13c2])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm19205679eec.0.2026.12.24.00.03.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:03:19 -0800 (PST)
+From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+To: arend.vanspriel@broadcom.com
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-hardening@vger.kernel.org,
+	morbo@google.com,
+	kees@kernel.org,
+	justinstitt@google.com,
+	pkshih@realtek.com,
+	alx@kernel.org,
+	nikitash.mariiaw@gmail.com
+Subject: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
+Date: Thu, 24 Dec 2026 00:03:14 -0800
+Message-ID: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -104,90 +103,98 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora>
- <20261214072724.2754410-1-wafgo01@gmail.com> <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
- <20261214104148.2958113-1-wafgo01@gmail.com>
-In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Thu, 24 Dec 2026 14:07:58 +0800
-X-Gm-Features: Aa3M54qt0-_7QZx3lJsuVKQ8t69c64D5uHBhzQp4H1iX7zE-gnH0eyyrRIrUUMU
-Message-ID: <CABOQOSWQR3zWzkQp6xrx4=jVuVA4zY8rf=KnC37P=B6xxRC=oQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
- 802.11ax MAC
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: Alessio Ferri <alessio.ferri@mythread.it>, anand.gore@broadcom.com, 
-	arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com, 
-	brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev, 
-	conor+dt@kernel.org, devicetree@vger.kernel.org, 
-	florian.fainelli@broadcom.com, johannes@sipsolutions.net, krzk+dt@kernel.org, 
-	kursad.oney@broadcom.com, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, robh@kernel.org, ulfh@kernel.org, 
-	william.zhang@broadcom.com, zajec5@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 at 18:41, Wadim Mueller <wafgo01@gmail.com> wrote:
->
-> Hi Alessio,
->
-> (Cc Jie, see the b67 question at the end.)
->
-> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
-> > From insmod wl to wl up with bss out, some rounds of perical, and wl
-> > down.
->
-> Ok.
->
-> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
-> >
-> > Probably need some adapting for kernel 4.1, because I did it for kernel
-> > 4.4, but I can help you.
->
-> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
-> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
-> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
-> through /dev/mem, but the module can read it from the kernel itself
-> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
-> A32 emulator should fit. The d11 cores are not behind PCI, both slices
-> sit on an embedded backplane, so I will use win_phys= with the two
-> slice windows. I will report back when the self-test passes.
->
-> > Not enough, I need to recreate a virtual chip that wl can drive.
->
-> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
-> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
-> ucode). Would you model the SoC like your bcm4708 machine, or put the
-> cores behind a fake PCI device? And does the PSM interpreter already
-> handle the rev 130 ucode?
->
-> > Which kind of secrets your nvram contains? I plant all values on the
-> > fake router board for wl to read them.
->
-> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
-> passphrases. I will replace these with dummy values and send you the
-> rest as it is, off-list.
->
-> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
-> > initial AX support, using some of the tools I described.
->
-> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is for
-> the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
-> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
-> similar" you wrote about? On which board did you test it, and how does
-> it work today?
-Yes this is the driver I mentioned. It works quite well, you can use
-the b67-next from the b43-next repo. Throughput is quite good too.
-It is the same chip, but I tested it on a RT-AX55, which looks like a
-stripped down version of RT-AX56U without USB and smaller flash/RAM.
+From: Bill Wendling <morbo@google.com>
 
-> Upstream will not take two drivers for the same core, and I do not
-> want to compete with you. I would prefer to work on one driver
-> together. I can test b67 on my RT-AX56U and compare with brcmax, if
-> you tell me where the b67-bcma tree is. Then we can see what to keep
-> from each.
-The b67-bcma stuff should already be merged into the bcma-next in
-b43-next, so you can either take it from there, or use your own set of
-patches, which should work too.
+brcmf_fw_alloc_request() constructs firmware file paths by chaining
+strscpy() and multiple strlcat() calls for the module parameter path,
+separator, base name, and extension.
 
-> Thanks,
-> Wadim
+In preparation for removing the deprecated strlcat() API[1], format the
+complete firmware path in a single snprintf() call.
+
+An empty mp_path contributes no prefix to the resulting firmware path,
+while mp_path_len and end ensure that a separator is only inserted for a
+non-empty path that does not already end with '/'. This preserves the
+existing behavior without the need for a separate conditional.
+
+Link: https://github.com/KSPP/linux/issues/370 [1]
+Signed-off-by: Bill Wendling <morbo@google.com>
+Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+---
+Changes in v3:
+- Explain the removed conditional in the commit message.
+- Expand the generated-content disclosure and add testing performed.
+- No code changes.
+
+Changes in v2:
+- Consolidate the two snprintf() calls into one, using mp_path_len
+  to preserve the empty firmware path behavior (thanks to Kees
+  and Arend).
+- Drop the inherited CodeMender Cc and Assisted-by trailers.
+
+v2: https://lore.kernel.org/all/20261212071910.311041-1-nikitash.mariiaw@gmail.com/
+v1: https://lore.kernel.org/all/20261014005553.71803-1-nikitash.mariiaw@gmail.com/
+
+I am shepherding this patch from Bill Wendling's original strlcat()
+removal series.
+
+Original patch:
+https://lore.kernel.org/all/20260915081910.4142719-12-morbo@google.com/
+
+The initial implementation was developed using Google's CodeMender
+agent as part of the strlcat() removal effort. The agent used tools for
+source code exploration, modification, shell command execution, and
+single-file compilation. The implementation was subsequently
+reviewed and revised manually based on maintainer feedback.
+
+Testing:
+- Full x86_64 kernel builds with GCC 13.3.0 and Clang 18.1.3,
+  with CONFIG_BRCMFMAC=y and CONFIG_BRCMFMAC=m, completed
+  without warnings.
+- A standalone comparison of the old and new filename construction
+  logic covered varying path lengths, empty paths, trailing
+  separators, basenames, and extensions. All resulting filenames
+  matched.
+
+No hardware testing was performed.
+
+ .../broadcom/brcm80211/brcmfmac/firmware.c    | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+index a2ee7b43aa21..bf2330abe79d 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+@@ -850,22 +850,9 @@ brcmf_fw_alloc_request(u32 chip, u32 chiprev,
+ 	fwreq->n_items = n_fwnames;
+ 
+ 	for (j = 0; j < n_fwnames; j++) {
+-		fwreq->items[j].path = fwnames[j].path;
+-		fwnames[j].path[0] = '\0';
+-		/* check if firmware path is provided by module parameter */
+-		if (brcmf_mp_global.firmware_path[0] != '\0') {
+-			strscpy(fwnames[j].path, mp_path,
+-				BRCMF_FW_NAME_LEN);
+-
+-			if (end != '/') {
+-				strlcat(fwnames[j].path, "/",
+-					BRCMF_FW_NAME_LEN);
+-			}
+-		}
+-		strlcat(fwnames[j].path, mapping_table[i].fw_base,
+-			BRCMF_FW_NAME_LEN);
+-		strlcat(fwnames[j].path, fwnames[j].extension,
+-			BRCMF_FW_NAME_LEN);
++		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
++			 (mp_path_len && end != '/') ? "/" : "",
++			 mapping_table[i].fw_base, fwnames[j].extension);
+ 		fwreq->items[j].path = fwnames[j].path;
+ 	}
+ 
+
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+-- 
+2.43.0
+
