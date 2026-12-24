@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116469;
-	b=o0dqqGoeVca6jrwIl5Q3hlIKozUOR0u4hTh0s1E6erSEUStulelTQ4RYxtYYZUNtoyVT
-	 XuJiSYNknj6ghZY87XgsCb5qh89rlZVdnS7+aWXFErdjpPc1obOS9DArZJNRpsKPzsry5
-	 jxi486Y2siFB7RHW48GwFBH0vu1AX44fyzVXhviHv2xOs9bNS4c1+V/ONu9n5rEUeCReQ
-	 FVyL/SxBPuRNJwxUTwJxUF+a41EBPQHqOdS3qNnlMXWCuRuwpVEv+99CBg4U/SdwOn22V
-	 74dweHdzH0mgQqC2s4ZF/9aUD1U2qL8ijbMRyZcP4XfP/Z211mZLyM+f6ygwZtyhLdA==
+	t=1798139656;
+	b=EKtRvlNakl3mdupZIg82SUp020URGnz1qBf7V/btYSAHZulw+phCbqfucgZqJiTEsDIb
+	 uYqULbpOUeUAEw7/KQaaBE+JolecRL0xUzK5UJZYd0I35wO7HG91roGpBUkJW6jUfTKO0
+	 eZHVHIwndgR5DzfdQFpIU+IE7ulE5AUiG59i2wo6hVP5McXB6lv+w733gFUi6e16jvBpm
+	 FTX19UUtJlP3WU7pNwlJzN/8qcmTo/4WpAZOMs0NLzd5YuLJ9JjJeQ+06cmP9MUCQw5yw
+	 oPP6epJeLnp0ZREDDvJC3B5qONsqC6eVSeMa20alYvkKh7Cms8CZ2XavKfjGGePDeOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116469;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BRXmUBBMfAuEMywEBCrKNgB3A7CWk45mqnxpOw7S8zA=;
-	b=LFAXQN73UuvQVgv9iDWN+7Y5OnTqgW1DRhiNBpIs+k/ST7FzDM0dzZBNrpauzkUVUcXj
-	 R+EKqvWg8mnf0JvKpQEfFfnlr/xuvy6jL7yTIZlOCfBmoKNsqP3GRDZ/WjAKmKUR7bAan
-	 MpgZG48zGJqFObZ2JFn/bgilJTqTn9uqsFYqDUWLOlA6QK74L1enhoRUytGjsA+5Hd9Yw
-	 MkMMDQwCiSvL/+9r0PKYfmAYYWPDGs09TsZutZ08zmiZgsNB1UzBVf7Oodx169jXmzg8o
-	 0Uw3gyGz6U/ieJDlCNSNKROc96MQLerAGplpP1farCM9w+41ZLJUO7UHl/+4bkd9tEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UfH4uMTb6h79k+VrrNz4HbUKFaLKEgNQQHK4OE6bJkk=;
+	b=gyLROrQ96N4NAnfgI6n5qOZcGTscf4Q2zfIHbrdDAUSEU8zRzxM7lgodHnG33WrgszVK
+	 94rsV9nERFTNZTbNOHVZyprV/wLW84NdVuquez45Ym4L6W+pfRPvTa1AvLtECz7U73B6d
+	 4q0+HDzkixOk6aDdHgR/cS1Ipka0SWvb0aPTEb6j0RYbNuGz+hXRizKCtPIQqZG6w8VhS
+	 g2v+NuKcUY3QbhKzRFbupFiqHLwvvyeKBSWimQO1TQaxszIuO6gq+taNRVu2/IfY7ZQxE
+	 db9orRgga9gyAG8wZxg/DmSG2ReSbTgdFhjcreWf+2xcchoHt0CdTNMdRra3nxA8j/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMh9qmqJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0wSHBQ/C";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07560606A31A;
-	Thu, 24 Dec 2026 12:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F8B606A327
+	for <brcm80211@lists.linux.dev>; Thu, 24 Dec 2026 19:14:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F8B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMh9qmqJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620861F000D9;
-	Thu, 24 Dec 2026 12:47:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116468;
-	bh=BRXmUBBMfAuEMywEBCrKNgB3A7CWk45mqnxpOw7S8zA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FMh9qmqJJooZqlcqzqsy0S/azvAQa+Bo3/5v1hoM9f+PSTJOEHg7cQEeXx9fr2RQa
-	 8p9kwxqniEbeGZaK6JIo2i6pB8WFF0CQDnJYM9Io5jF7B2Z6+OezyUKiwm9xpkpXmK
-	 OmpWnJYYaEwxlZxeBQc4l3l/7YQ/GutymOBi8TWhE5G0a/z4zfWmt4z81YfUUKuxTu
-	 fgzBlUYJaXSGMDH49cvnKT+vYMsnr65PahOQxulZivIM0c13o/Ryu75eGW1BpTvSZE
-	 r3d0vojUKU1wyYIxNwsRBgpyCXQr50N7hvfKNOcxstbYmtuhq7qFlttyV//3nyE4Ld
-	 YV+sUIG7twAPA==
-Date: Thu, 24 Dec 2026 13:47:43 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com, alx@kernel.org
-Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <ay0T78UUXkb-ddjF@devuan>
-References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wSHBQ/C
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso22685405e9.3
+        for <brcm80211@lists.linux.dev>; Thu, 24 Dec 2026 11:14:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798139654; x=1798744454; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UfH4uMTb6h79k+VrrNz4HbUKFaLKEgNQQHK4OE6bJkk=;
+        b=0wSHBQ/CQ84JOi0A1XDtBx0mv/ISGyJ9KvaeYuVKvlv/aO9q0DJ+yGWrw0QdCb/WNa
+         XNs8uvR9vA0QlXatikhFkwA+sJbKBPzoGMIV3qVI/nmSivYneQPLclnzjSLT9QgMugc/
+         qLjmYY1hKGlY92Nw8eEJTC2nejgrGm2K7ix+2NnJlAD6ij+XZtWKEeIIaa7Emcm+l+K0
+         Xm2rZSHYc6M3/p9TgV6a1ISsnoLK5+bxPazuBu/NLzHKiOsp75kFEwVkEou8OoZcWP/0
+         dyYBTlrLIwsUE5gNKo3gMqXVyJWZuWUKsu5EOnhj8f7SQeHhi4leNDPSTRR1e5PuzKgz
+         ttMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798139654; x=1798744454;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UfH4uMTb6h79k+VrrNz4HbUKFaLKEgNQQHK4OE6bJkk=;
+        b=raxsEl5V8MdTHKsecYQ6NtbA0BKIpjd4JUStYF3yEi89i36YdKock5VNaI83iiGVe2
+         G5k00akKJgiwMmvgxkHHXkKAuarNKJoOcHzgqQvDJFLO8X/i3tSG/ytynWU4ZAIU8Tiv
+         kSVeO8hAdAMfOlG3D+U6vq+DSeOm2xbNjHWSNKRitn++ELkszJp9TX6BqLAP5BhEuc9z
+         V7jWqxgPc5Fy3O+uRWsILtbDAvh0PNEbTUOVGyQk26p7LfKNY7G6Sfka+6ODyPT6z5Vl
+         W+eeqtN94TL9WF9FlJfAU5Xk1iC20yjdYJVsndMeRCGdjoRqxXzPnh/AoD196sfjqGvU
+         +lKw==
+X-Forwarded-Encrypted: i=1; AL+hErFr1AARl4KzxEYZhVSsN5YXBtpwSD2Aj1fHqD0ZZDFEaixYQ7/gH4JI7ClH5o5l2J8wVk7LCCd2Y84=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHsXv4YHkhgfUqACodtDNOAXpWnqonhpJaZFM2ZLkgLe5dXZgOt
+	g3tBQSsT27iasWfZy5TJCzxUxUuh05HnEo92LpVp0zQ/lO3T/WhfEak=
+X-Gm-Gg: AZFdTZeE8+i1YcsHydJitGGF1x4gNPDR6PK2VxV7UKGZz+tJcM6KdEGcwspeKSUtI7y
+	mWEYC6T6/VbDxcEvgAdtwTbIxYPJb3bdo9Al5msIdXJgWnHFcXLxkQPzeuAzm7dmJgdW4CZ30O9
+	gyiRD+ucTwXAr3bjrCoOpR6N/jbiE0U9alUD4ccDE+bHbHUdA9bRoC20PlY28PKRBf02PMlw2LV
+	P0eJPDHaRd4GfOL/OPybRZO3orPZUh24PLJJCbGhdrwEvu7RUsGEgMhgJ2L7SVAS/O677PLeLvO
+	QhZSPujZydGzyqn87ATHyCinDoNwNzM0unjr2hw9mB1omqcko9SM2D3VrmSkrJm5xZ++vipeTHm
+	xF99ixiFRhuGaz2bqN3ip7lguvTfywLhED7L2ZXY8+AMEa/HEPSpk5yDQp0xb9gtImj0EzpkO5R
+	wUH1lZ6iwjxkqJD7CCmXsfdibLj5g1bDRilJn4g/4ZohrNHB7hCJcfkh0X6paR+0s6leu3h7N/I
+	2FfhqOI8roMKMVSjbd4v/GzO1EQrT6SPaHUVX9/DuG7M7t8jakHhQgw5dvFnf8Bm1BODYmRxJEU
+	DtlDqr/E68TJ3oOl+NeIKc3xBune2hGdsPKVxLiUyuP/330fWrmSc0zl9RFm43tKnIU9fsy+FAr
+	ROC5LB9W+zYtSkAp0FKZEjHWVQ6DhWeyjCmw1tvkhCmAAd46McSOPw3jvo3ULuNUpriI9obdzjG
+	/lBRJFgE2eCgpSYRv23LFV4GGppa9ba8Eh
+X-Received: by 2002:a05:600c:a47:b0:4bb:e7e2:ad1b with SMTP id 5b1f17b1804b1-4bdcf8b79d0mr181250155e9.6.1798139654029;
+        Thu, 24 Dec 2026 11:14:14 -0800 (PST)
+Received: from sulf.tail786eaf.ts.net ([2a02:2455:84a1:4000:121c:56e5:bcac:230a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm237877955e9.0.2026.12.24.11.14.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 11:14:13 -0800 (PST)
+From: Daniel Betz <dnlbtz@gmail.com>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Andre Eikmeyer <dev@deq.rocks>,
+	linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH wireless] wifi: brcmfmac: pcie: Select the PCIe core before the mask read at resume
+Date: Thu, 24 Dec 2026 20:14:11 +0100
+Message-ID: <20261224191411.2522142-1-dnlbtz@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -59,92 +102,68 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="l6va62rwr6rdoeq3"
-Content-Disposition: inline
-In-Reply-To: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+Content-Transfer-Encoding: 8bit
 
+brcmf_pcie_pm_leave_D3() reads the interrupt mask of the PCIe core to
+decide whether the firmware still runs, and takes the hot resume path
+if the mask is not 0. The read goes through the BAR0 window, which the
+function does not set; the hot resume path selects the PCIe core only
+after the read. After a hibernation on a MacBookPro14,3 (BCM43602) the
+window points at 0x18001000, the D11 core, when .restore runs; a read
+through it returns all ones, and the driver sends the D0 inform
+mailbox message to a chip that has lost its firmware. The restore did
+not complete. In the one run that left a log, the NMI watchdog
+reported a hard lockup of a CPU waiting for the PCI config lock; the
+machine booted afresh and the image was lost.
 
---l6va62rwr6rdoeq3
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com, alx@kernel.org
-Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <ay0T78UUXkb-ddjF@devuan>
-References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+Select the PCIe core before the read. The mask then reads 0, and the
+existing remove and probe loads the firmware again. Treating all ones
+as not running is not enough: with .restore always taking the remove
+and probe path, without the selection, the image was lost in 3 of 3
+hibernations as well. For PCIe cores of revision 64 and later the
+read uses a fixed offset in BAR0 and does not depend on the window.
 
-Hi Mariia,
+Tested on a MacBookPro14,3 with brcmfmac from master (a79543c10b20)
+built against 7.4.0: the image restored in 2 of 2 hibernations, and
+Wi-Fi reconnected 4 and 5 s later; without the change the image was
+lost (1 of 1). The same line on 7.3.9 and 7.4.0: 2 of 2 and 3 of 3
+restored, against 2 of 2 lost without it on that machine and 3 of 3
+on a second MacBookPro14,3 (7.4.0). 10 of 10 S3 and 10 of 10 s2idle
+cycles on 7.4.0, with a PCI quirk that cuts the chip's power in D3
+(sent to linux-pci), reloaded the firmware as before. A hot resume,
+with the firmware still running over the sleep, was not tested.
 
-> Date: 2026-12-24 00:03:14-0800
-> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
->
-> From: Bill Wendling <morbo@google.com>
->=20
-[...]
-> -			if (end !=3D '/') {
-> -				strlcat(fwnames[j].path, "/",
-> -					BRCMF_FW_NAME_LEN);
-> -			}
-> -		}
-> -		strlcat(fwnames[j].path, mapping_table[i].fw_base,
-> -			BRCMF_FW_NAME_LEN);
-> -		strlcat(fwnames[j].path, fwnames[j].extension,
-> -			BRCMF_FW_NAME_LEN);
-> +		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
-> +			 (mp_path_len && end !=3D '/') ? "/" : "",
+Fixes: 4eb3af7c1df3 ("brcmfmac: Add wowl support for PCIE devices.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
+---
+Andre Eikmeyer's series "wifi: brcmfmac: pcie: S3 suspend and resume
+on the T2 Mac chips" (2026-11-07) changes the same function. Its patch
+3 takes the remove and probe path when pm_resume_via_firmware(), which
+acpi_hibernation_leave() also sets before .restore, so a restore would
+go there with the window unset: the case above that lost the image.
+With both applied, the selection has to come before that check.
 
-I find positive logic slightly easier to follow on average than negative,
-and I think in this case it'd improve the code.  How about this?
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-			(mp_path_len && end =3D=3D '/') ? "" : "/",
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
+index 00ecb9c..85e1466 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
+@@ -3098,7 +3098,11 @@ static int brcmf_pcie_pm_leave_D3(struct device *dev)
+ 	devinfo = bus->bus_priv.pcie->devinfo;
+ 	brcmf_dbg(PCIE, "Enter, dev=%p, bus=%p\n", dev, bus);
+ 
+-	/* Check if device is still up and running, if so we are ready */
++	/* Check if device is still up and running, if so we are ready.
++	 * The BAR0 window is not known here: after a hibernation it can
++	 * point at another core, where the mask reads all ones.
++	 */
++	brcmf_pcie_select_core(devinfo, BCMA_CORE_PCIE2);
+ 	if (brcmf_pcie_read_pcie32(devinfo, devinfo->reginfo->intmask) != 0) {
+ 		brcmf_dbg(PCIE, "Try to wakeup device....\n");
+ 		if (brcmf_pcie_send_mb_data(devinfo, BRCMF_H2D_HOST_D0_INFORM))
+-- 
+2.43.0
 
-Sorry for not having seen this in v2!
-
-
-Have a lovely day!
-Alex
-
-> +			 mapping_table[i].fw_base, fwnames[j].extension);
->  		fwreq->items[j].path =3D fwnames[j].path;
->  	}
-> =20
->=20
-> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-> --=20
-> 2.43.0
->=20
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---l6va62rwr6rdoeq3
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmstFG8ACgkQ64mZXMKQ
-wqnOBQ/+M3+b/VadzhJMOegCVfsXnMmSawdsBv2jUwi72+TrCGKzsUKes65iOPOT
-i9aQ2LGfwSssia0t+c3Rrh3y1WWLVRICIlN0AI3LdzNUbhPqZUwR+ACet+eJNN7B
-ZXO20MJ+xCpyBcwT8SJ958/zlJIZyDbxFAJrXF9jpKfcgzT8ct6j68sQbkkZKSTS
-khjjaWaTTW8hfoir7yuVl7xT9ULfodnCoQgbjk2XP95vni1vGz7hppMxxuNKuu5N
-9lm3kTKwhCTfmo66qZjs0wBztBe3rBVL+n1lJ7peyiyYUI4p37waJPjEr7jgYI7u
-RG5Dd9tDis7nArZTYi9KAOyiZJjPmmWhpN8XO/crz/Uz6yYQ0uqPnNzjh4XcV4ZN
-FHwwszuX2GqKJWVCXyTVs5jrSYiE/HYJGlpcHYU7tT8rHE9sey8Nk7Tf99Q0qa4i
-Fraid1dWEd3wQVapXuWLjG/9a67Ta7UID+L5gOWvR2BzBkFSHy0z/SmYRdU5GERS
-Sd04Evwd2PjztIg9dTl9tHOwSveIDq/2R113pDUSgBwS53KtcV45qbRWilIFbcL9
-k3QKxwErwkj8DnqvrShYrXGGzlnZTrPtwV02ry2Rkx8RSjrJ98DVcJv+hWpH+CuK
-iDtsz/6Fd+8fnM6yniYiCVABtVGsvOt88dBx2eCJoE8k1I9Q198=
-=HASG
------END PGP SIGNATURE-----
-
---l6va62rwr6rdoeq3--
