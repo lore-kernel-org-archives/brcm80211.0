@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175703;
-	b=aFOl8Pq7d/0X6TsBjDDbbvXbP3SO6XX95TJCH2rQY2VFV0LFmB2oKetT6ZlqpSvI75Y2
-	 jV+IgQIPlegMR/aoPkafa3iiIe0NHyAjq9Wyj3wW/c9JdCKf5kEG4F9tp9NSzMM50SBDs
-	 pGXihZRaGAHixK8zl/MA15JJVUwfhwwxEc8hW2JIybhwbJuioADzI7m/+fXJa2K4kq65j
-	 ldmzl/NXU4Joljl4ubm5MKqH60kiaaWx9BQHoI/hpKoP5+dJtkP21qnLKESKJqofo4yJr
-	 fH7Z+sJ4dPJZVH9MxGnPqMiTXrZPTYnhauwYaKjdUKjjp77M/M8QJd7710oBE8ISYlw==
+	t=1798175710;
+	b=Tz0FCwDOI6DTQzPLrcQMB/6FcuUvzWFAadGwJ9vNdZI4liA97zRfKHsvnHdUvO57c6BC
+	 XtW+9iOAwBzDbm3AkJ5Q1NKMxorrUOT/eFJnnGzJOKsvTTy4yoRdA/7D/oPbRt0uO5b3K
+	 4LQohjaFBVsEkK0doDiIWa3MNVlLNJ38YBFCXNiY0PaNUZ+tOwtiEiL89X7XFsd7Hh82f
+	 7SB5s8sP6iXJ6beuU4JAWnH+L+ZYopbDjjvpcpXhpS51lej1yPBIenIkSrV9PPStxlb0a
+	 zg+GtFXrMkfZTkb9MiEgIMuvggsJxFpvY0luy9Y+0xAKUO+3qSvfbUJoimXCZ3jdWjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175710;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=OaBOzx4wdmS3ujSG6JHBodBObCEngwRaPlF8rwoLGv0=;
-	b=GwawFWz9dMrAYtGaffaDez3x2b6LihH04m9LGf68HRwnJN8L2wKJ9he/hEIRoyk5+220
-	 5/X1VbQp0p70Q0pXKuS0t1c5C99YBFOu+czJJTifLO1s6jDKBgUWN3k5zOXNKMSL3x7Ia
-	 moKzaHdp5yfxD1MlwVCtzozly+fkEKMMTbycTxJzGiepbl/zRGxlwVPXxkZ8/L/SUAASU
-	 xA1KC08z8nMPFB7353PaQxwqyFhmsOmVVMTjrvrEj58W7VSn23RgdDqYOUqhU+FqpvT5x
-	 PiDg3A+uWaZyzhExuqcj2GDr843DVzl65C64r+Zw0NJWImpJgkFoH9gA/QeIxgUu+wQ==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wMAM8jiYsHcgygmAahntXaKdy68s/YdIhWjfdYqDza8=;
+	b=qgJjDOXiRsXJKg71suPx8U3R9QfcCBuPIPts8yVD6Khvm28hpEDqEvKHASAWmgvDshyc
+	 dhRqF6O0kGXoE/wHZYvRHddEvMSTNRuOET5g99C7OyP3O0S8zAp49tSw3NLecq1O9EinY
+	 1h03qWwZjPuhD5HCfRmB4p6ZzFCc7G0p7F1AEYwNib9LzJW6i8e9EMLW5Co3CSnUelV4Y
+	 xMd9t5KqM+i2XoFLWe/R34IOX65+0HOQ96tOv/rEyW8UxMb/j91/dAQOH6FQM/6L+jt/X
+	 7xKETr2QPMQzsWoyhZuFHm4GegF+nhZGA/vZPPkECY6vx0/iPab4EauU0PGKFwTFvDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lVd3YPEB;
-	arc=none smtp.remote-ip=95.215.58.239
-Received: from out-239.mta1.migadu.com (out-239.mta1.migadu.com [95.215.58.239])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wNAZgtae;
+	arc=none smtp.remote-ip=91.218.175.171
+Received: from out-171.mta0.migadu.com (out-171.mta0.migadu.com [91.218.175.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C38606A31F
-	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 05:15:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C38606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC0E606A31A
+	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 05:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC0E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lVd3YPEB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wNAZgtae
 X-Envelope-To: brcm80211@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=fCClKx0g7nAM4L6kuoasju52s+Iw3e+MJoCjtQjShBE=;
+DKIM-Signature: a=rsa-sha256; bh=GTEsEGQ+x1hPUoafaPWr8DXNP8N1JcKbGyqgYAg1kVY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798175699; v=1; x=1798780499;
- b=lVd3YPEBsK269OJqZGiCfADxVpvIU/gMHAm5BXz69z/E00wEnx/aglhwUj3ikJAs6nvYaONb
- mUd+ZSaru1YKmKAIyi8RDlQFAjJwPpeH7wsJQUEK9ak6gR22Mv5IQVcBZuAwRlQatTIEUtYNHaq
- cAVSUDYkR6PbsB8n3/XfjNfY=
+ t=1798175707; v=1; x=1798780507;
+ b=wNAZgtaexQB/PjEfF0dDUtxT+4fkVT7LNFsZYi0gHV+ukqZ9I/YZOqTQ6jQFQMpV733VVFjX
+ HDiCQ1l3OGwu7H3+D3MbiT9pyVlNFRIvJqKqamv/mEa6sEPVexmrRrVSq+QcJRHiJ7kIcgMEQC8
+ 02F/IIgWj9ilfHZ15uzJFgu4=
 X-Envelope-To: brcm80211@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id f3481fdc12b62dc4;
-	Fri, 25 Dec 2026 05:14:59 +0000
-X-Mizu-Trace-ID: f3481fdc12b62dc4
+Received: by smtp.migadu.com with ESMTPS id e526a26c51f8dc03;
+	Fri, 25 Dec 2026 05:15:07 +0000
+X-Mizu-Trace-ID: e526a26c51f8dc03
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: arend.vanspriel@broadcom.com
@@ -61,10 +62,12 @@ Cc: linux-wireless@vger.kernel.org,
 	Darren Li <hsin-hung.li@cypress.com>,
 	Girish Rudrappa <girishbukkasagara.rudrappa@infineon.com>,
 	Daniel Berlin <dberlin@dberlin.org>
-Subject: [PATCH wireless-next 0/6] wifi: brcmfmac: fix the recovery after a reset and resume
-Date: Fri, 25 Dec 2026 06:14:22 +0100
-Message-ID: <20261225051449.432140-1-luka.gejak@linux.dev>
+Subject: [PATCH wireless-next 1/6] wifi: brcmfmac: clear the pointers of the wiphy when it is cleaned up
+Date: Fri, 25 Dec 2026 06:14:23 +0100
+Message-ID: <20261225051449.432140-2-luka.gejak@linux.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225051449.432140-1-luka.gejak@linux.dev>
+References: <20261225051449.432140-1-luka.gejak@linux.dev>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -76,28 +79,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These patches fix crashes and hangs in brcmfmac when the firmware is
-reset, when the setup of a PCIe device fails, and when a PCIe device
-does not come back after resume. Patches 1 to 3 are for the reset and
-the setup, and patches 4 to 6 are for the resume.
+From: Trijal Saha <trijalsaha2012@gmail.com>
 
-The bugs were found while adding support for the BCM4390, which follows
-in a separate series, and the patches were tested with that chip in a
-Pixel 9 Pro XL.
+A reset of the firmware detaches the driver and attaches it again with
+the same wiphy. The bands are freed in between, but the wiphy still
+points to them. brcmf_setup_wiphy() skips a band whose pointer is set,
+so it does not allocate new ones, and the kernel crashes when the
+regulatory code writes to the channels.
 
-Trijal Saha (6):
-  wifi: brcmfmac: clear the pointers of the wiphy when it is cleaned up
-  wifi: brcmfmac: do not wait for the reset work from itself
-  wifi: brcmfmac: pcie: do not reset the device after a failed setup
-  wifi: brcmfmac: pcie: send the resume message in the up state
-  wifi: brcmfmac: pcie: fix the pointers after a failed resume
-  wifi: brcmfmac: pcie: handle a device that is gone after resume
+Clear the band pointers and the interface combination and WoWLAN
+pointers, which are freed in the same place.
 
- .../broadcom/brcm80211/brcmfmac/cfg80211.c       |  5 +++++
- .../wireless/broadcom/brcm80211/brcmfmac/core.c  | 12 ++++++++++--
- .../wireless/broadcom/brcm80211/brcmfmac/pcie.c  | 16 ++++++++++++++--
- 3 files changed, 29 insertions(+), 4 deletions(-)
+Fixes: 54d861b6cf25 ("wifi: brcmfmac: Handle larger firmware band lists")
+Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
+Co-developed-by: Marcus Ramberg <marcus@means.no>
+Signed-off-by: Marcus Ramberg <marcus@means.no>
+Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+---
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 28a94d94b6ca..a049b25ade5d 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -8497,17 +8497,22 @@ static void brcmf_free_wiphy(struct wiphy *wiphy)
+ 			kfree(wiphy->iface_combinations[i].limits);
+ 	}
+ 	kfree(wiphy->iface_combinations);
++	wiphy->iface_combinations = NULL;
++	wiphy->n_iface_combinations = 0;
+ 	if (wiphy->bands[NL80211_BAND_2GHZ]) {
+ 		kfree(wiphy->bands[NL80211_BAND_2GHZ]->channels);
+ 		kfree(wiphy->bands[NL80211_BAND_2GHZ]);
++		wiphy->bands[NL80211_BAND_2GHZ] = NULL;
+ 	}
+ 	if (wiphy->bands[NL80211_BAND_5GHZ]) {
+ 		kfree(wiphy->bands[NL80211_BAND_5GHZ]->channels);
+ 		kfree(wiphy->bands[NL80211_BAND_5GHZ]);
++		wiphy->bands[NL80211_BAND_5GHZ] = NULL;
+ 	}
+ #if IS_ENABLED(CONFIG_PM)
+ 	if (wiphy->wowlan != &brcmf_wowlan_support)
+ 		kfree(wiphy->wowlan);
++	wiphy->wowlan = NULL;
+ #endif
+ }
+ 
 -- 
 2.56.1
 
