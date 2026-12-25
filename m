@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175728;
-	b=hNJ8H/mQUq29X+8OB63hXbOzp5tk89CKOMO2drVFCdqELyUgFRFQTRWyCd4dBmow6UJF
-	 OJnLFaaKEWw+I7MIQapRdBjy8sQuXAye+SRF0MMVlm8XIN8LBFvgVq7eryaGKrHHNpUo0
-	 GGM63VnHYLevd2pgd1U0zROCyP78g2i8sb1nod19cokIs9ROFqRU2aPVxpgzTEADTSLj3
-	 dFN2wMU5bbSvpJWbGyQFIElNSfsVYmPw7nl/vMfIqqVGYBpDufYCKeXCAJUQ34QaDV/iE
-	 QtO6lv+/hqnwcmVQe72kw1THo8kVjtFMlHk4ZILp98biMm0q/f1fXP/1zdS3UQyTt4w==
+	t=1798175740;
+	b=f49raTXlpOXreEECfiqz4fxLm+E6DApUYQDvWUB3vy9LMZ5eX0TPqzsaIviRMBu+J2b5
+	 liSGoJI6hAvH1jbk6/DSwnpvGzJ5/nAXerbw/a6/8UQDOEfdyElIRh02j0DpqIKQmaGMc
+	 3FSHKxMdlOUqMpufCBpqpb7smscCuDRdn73rrfFfswRs0PWgeR9Xpsp83Vyuf3jFOMiyU
+	 Y9vPfcKPYpU3ouTP6ZdugfhgAKjocOT1te/CeB6KKV7XHHOdqRqOo+HZbDvhdZa7+A0q5
+	 i6bHStUW290KfVmEwNY9cN2rVpCj9QTrcOB+E169FZdqGTDx55RdGEDh7sastiC3Lrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175740;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=V7y4uhTwbXWPb7a2Cp0Sh9PsyUpWPfeGjHsPJo9Z9HU=;
-	b=E51HFRpbYHvw716D9wlPsDQemxCpd4GyiUQLjlWnUbTlEer0RoJtxTEPDhDDB7zynr5z
-	 O1OfzFRdRifeiLdsBrGGcr2bdlu95nfxu6tTn40lHx46EqjJ1wN8TBurSfPVdk6c4jA16
-	 uPQnKB+5+t/nr+tZXsYoYs6Vl4h6XO9X4Q0VF/ERz+L2IPDXVzzOVrEcExvej8x6wVDMp
-	 eRd7TYZOiP5p/C9Czo8dCOqvt3RCUNDzf1gqlxyWX0v1wG37q0ZmhQQCpWIWe1PBNqymG
-	 gVzlXCLfzUu7dlZzVM/iKprcAoUIrftUEuZ4PkpiKYJqG0ZrETetYRUyxgimS//r3uw==
+	bh=Eohnl5xv5sFLHIPXk9C8LQ75y+tD7ZVHnY4t+X1kAEs=;
+	b=3X8kZxcpoQnYjMT5mLevHiVqJUfJL2z48Rbw6VMB/isyaGTkr7ipnUSlwVaFLXCOyFy+
+	 KYCSwD8dtujMlBolWXBMynGHWdEYGhknIAKt71h7Mr3O3A49TmwSEgqny05BcAUiHl8Fm
+	 Jt3yrrRCmS5M1kg9D7+A/MaSWMSn3LQ9uQLX4bjmaUAumppnczZ5wTf1Rqg74aplHENiP
+	 G53DslRUw10/NkDGNJcpodD+92l4elIGi05x/Jth0Hc/fmO+b2M2R+neQ1r96paAF7xjp
+	 zZndRkHM5ksZCe/a2GOZ96kTrgn3wWdhFQnl1MMgsBxYJyXJJY3zw/62SwYBW3LLPlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZXmhqtYG;
-	arc=none smtp.remote-ip=91.218.175.177
-Received: from out-177.mta0.migadu.com (out-177.mta0.migadu.com [91.218.175.177])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qa7Xhduh;
+	arc=none smtp.remote-ip=95.215.58.245
+Received: from out-245.mta1.migadu.com (out-245.mta1.migadu.com [95.215.58.245])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD13B606A31F
-	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 05:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD13B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBDB606A31F
+	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 05:15:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBDB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZXmhqtYG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qa7Xhduh
 X-Envelope-To: brcm80211@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Uy6a4BSH1jkR7CYBz3smiEpsU9hAjxPFqNM9jL3wNGw=;
+DKIM-Signature: a=rsa-sha256; bh=PcGq9bqodY4Gql+6ZZzWHhswXbZfRt+2/hsnollHorg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798175725; v=1; x=1798780525;
- b=ZXmhqtYGAQqAbGDqXDlKOjdkIur7HzrRmycckdj8Lmm+4H55rU22ZFj33KE69CUZoWAcrpZZ
- 4u/zJEXX3FiaQFGHeOBVjc4bf5lm2+s5HkqHFfSHn1J6fp07Dskd80EOlpJynImdT1l7KLlb/EI
- Sh2ZdOXRcl7e73/1Hw3ue5bA=
+ t=1798175738; v=1; x=1798780538;
+ b=qa7Xhduhn3wz2CKLx93JN/D+1lqtq9Nx8Hu02Tc1ut0rjPli0oKPB/rloeveP6UAPPcT3CBz
+ kEHZL8zkZwcvCVCN/5OxNiqmAqnNvMYhrJAtsFHh2s2FPBwKm/CgFd43giRH8v8mqUXmRDjfA0k
+ y1Xh+luPQx6ruohd1T9PQsQA=
 X-Envelope-To: brcm80211@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id d9c0050af6c5487c;
-	Fri, 25 Dec 2026 05:15:24 +0000
-X-Mizu-Trace-ID: d9c0050af6c5487c
+Received: by smtp.migadu.com with ESMTPS id b67d2b72c862a951;
+	Fri, 25 Dec 2026 05:15:35 +0000
+X-Mizu-Trace-ID: b67d2b72c862a951
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: arend.vanspriel@broadcom.com
@@ -55,16 +55,16 @@ Cc: linux-wireless@vger.kernel.org,
 	trijalsaha2012@gmail.com,
 	marcus@means.no,
 	luka.gejak@linux.dev,
-	Hector Martin <marcan@marcan.st>,
 	Michael Reeves <michael.reeves077@gmail.com>,
+	Hector Martin <marcan@marcan.st>,
 	Jason Huang <jason.huang2@infineon.com>,
 	Carella Chen <carella.chen@infineon.com>,
 	Darren Li <hsin-hung.li@cypress.com>,
 	Girish Rudrappa <girishbukkasagara.rudrappa@infineon.com>,
 	Daniel Berlin <dberlin@dberlin.org>
-Subject: [PATCH wireless-next 3/6] wifi: brcmfmac: pcie: do not reset the device after a failed setup
-Date: Fri, 25 Dec 2026 06:14:25 +0100
-Message-ID: <20261225051449.432140-4-luka.gejak@linux.dev>
+Subject: [PATCH wireless-next 4/6] wifi: brcmfmac: pcie: send the resume message in the up state
+Date: Fri, 25 Dec 2026 06:14:26 +0100
+Message-ID: <20261225051449.432140-5-luka.gejak@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261225051449.432140-1-luka.gejak@linux.dev>
 References: <20261225051449.432140-1-luka.gejak@linux.dev>
@@ -81,38 +81,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Trijal Saha <trijalsaha2012@gmail.com>
 
-When the setup fails after a reset, the driver dumps the memory of the
-device and then unbinds from it. brcmf_fw_crashed(), which creates the
-dump, also schedules another reset. This one requests the firmware and
-returns, so waiting for the work does not help. The firmware arrives
-after the driver has been unbound, and the kernel crashes in the
-download.
+Newer firmware takes the mailbox messages over the control ring, which
+only accepts messages while the state of the device is up. On resume,
+the driver sends its message before it sets this state. The message
+fails, and the driver removes and probes a device that works.
 
-Block new resets before the dump, as the removal of the device does.
+Set the state before sending the message, and set it to down again if
+this fails.
 
-Fixes: 5671c8b56c32 ("brcmfmac: dump dongle memory when attaching failed")
+Fixes: a83a99d063a0 ("wifi: brcmfmac: Negotiate PCIe mailbox transport with firmware")
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 Co-developed-by: Marcus Ramberg <marcus@means.no>
 Signed-off-by: Marcus Ramberg <marcus@means.no>
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index 00ecb9c9925c..06f52711623e 100644
+index 06f52711623e..132543a231b0 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -2623,6 +2623,8 @@ static void brcmf_pcie_setup(struct device *dev, int ret,
- fail:
- 	brcmf_err(bus, "Dongle setup failed\n");
- 	brcmf_pcie_bus_console_read(devinfo, true);
-+	/* stop resets before the dump; the driver is released below */
-+	brcmf_bus_cancel_reset_work(bus);
- 	brcmf_fw_crashed(dev);
- 	device_release_driver(dev);
- }
+@@ -3103,10 +3103,10 @@ static int brcmf_pcie_pm_leave_D3(struct device *dev)
+ 	/* Check if device is still up and running, if so we are ready */
+ 	if (brcmf_pcie_read_pcie32(devinfo, devinfo->reginfo->intmask) != 0) {
+ 		brcmf_dbg(PCIE, "Try to wakeup device....\n");
++		devinfo->state = BRCMFMAC_PCIE_STATE_UP;
+ 		if (brcmf_pcie_send_mb_data(devinfo, BRCMF_H2D_HOST_D0_INFORM))
+ 			goto cleanup;
+ 		brcmf_dbg(PCIE, "Hot resume, continue....\n");
+-		devinfo->state = BRCMFMAC_PCIE_STATE_UP;
+ 		brcmf_pcie_select_core(devinfo, BCMA_CORE_PCIE2);
+ 		brcmf_bus_change_state(bus, BRCMF_BUS_UP);
+ 		brcmf_pcie_intr_enable(devinfo);
+@@ -3116,6 +3116,7 @@ static int brcmf_pcie_pm_leave_D3(struct device *dev)
+ 	}
+ 
+ cleanup:
++	devinfo->state = BRCMFMAC_PCIE_STATE_DOWN;
+ 	brcmf_chip_detach(devinfo->ci);
+ 	devinfo->ci = NULL;
+ 	pdev = devinfo->pdev;
 -- 
 2.56.1
 
