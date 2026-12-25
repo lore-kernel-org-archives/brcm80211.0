@@ -1,73 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.249
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175756;
-	b=jWeEBkvP40KZ4RiHZI2yOoFA6mBR+PVivjYyCJQikPU5z9GvB5Hlf4FY5m5qIvhXERt4
-	 OrMUuogovSpjiQBSQCjXb2Vr0TPV5lXZtjc4lNuy18fzDdOTlsjidEPKk/DxAmJMwtRmz
-	 tQFHZrw5hSw95BSt7OZFEaOrIpEEeM48Uw5FxgGAiqbJ44mPsww9k1kQZCcGGAL5LknZb
-	 1WHVotKfdRtYWJv/tjx5wk5YxhWuWP9eCEB4GHtzlNaBez+FKI3BudwvJjFGedrEsst8I
-	 4VeVf8J6GkdQ5kijOUfbuWDx7kf5Wd4h3VaRPo1AdxgERmjtleKm1qJiv9fNoBxvyAw==
+	t=1798216290;
+	b=hFRtsALUs9g8D/VyPZ6qwvPQy5r21oTv98yfmDy7AHjLsK1cm7vwnv5T4DUznbM3mmiw
+	 hoGrpHZelVZnqHZ4AdhWmq7LggzFGhDTbp1XtmZV5O1YaSF42AiaY2Jt7Dxtp6JD1i6wQ
+	 sAbKaNN+69YJwWKl2fh67K7NKpdYN463PH4Vapp3GCszjiU5Ktg3XQzIr5DBjxkwwRcvb
+	 ZQ3iPK80YsXQYJGi/goSUf7jvZ3wgTo0BEzVxK32Q5wNxd+7tmvUPIRhcKgTwJaxtvuJX
+	 r0dVheLbH+t8wbhkRCagdtSl6fOOVkJqcsgX07lU38U3naWFgDZbPT8cZCfSRWtPJYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216290;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MzYVsThgK/k2BciKljDUeUoSXkRKgMSqx3MJvqts3H8=;
-	b=veLOV3ZmiA+nSTz2e/NlwzwjsOmcIiJsSJXMdz62WDLjTJnE3b2OelwNf/KIxGj9SFmS
-	 0iV4nM6JDWQZxqZGW4agetV9po3V3JpLofkkNc+OUMChaR1/SXdGXUAuwe7SSN+tYLKV4
-	 /5q1iIQsVVCyEYA10OEuiP2+uzblxta9quTM5vrHV4fB5R4g1d1PQItfL1w5E1ujD8iGc
-	 Z/l/sjYliwKEZG9gXX1SjlwTIiiC16/upyxUUKtL1iY1nEJT9iCuCpN4N8yMp1HkEOhRz
-	 wSD6E6QtIZQzG6ETtidFYfdC2c2m8VuaMEXrrOMo6FgcNtQ6YFhvmqR5PLGfUWp0GWA==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Oma2q486mXt6mee9NUt+uRAUgjvJ/XzohuEQ7IZFYHY=;
+	b=nEm0OTIRjPYJcJhboNBy4jWZp/I7jLksZHh/Gk8Jx0gcYOGhValyuRH2fM7vhhckhVPO
+	 5MIvqgFnScmfOgiF5HQDCO2x4F+sup5vka0bjKrd1/n35J7wCFV/lFUEArIRjGe9R7Lfs
+	 RYXffJak4Uuvs8CCQctUlyTy/LEOq1DgZjlE1Tn6PZzS2Idv6zSbQy7ZQiHFkeIHQXR8p
+	 oPcWZKK4D0ah9xNZETH4KKuezzARUDzsKHcLjltlM8pM/xkU6tsf5E0CphbfIRHdF1EvF
+	 4pejYGt+iK73Vee5rNtl98UMUp9bgJMyawKAp0yrUcjZ/HBqD+2AClE74j0dSYYpiyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ocXLhspm;
-	arc=none smtp.remote-ip=91.218.175.183
-Received: from out-183.mta0.migadu.com (out-183.mta0.migadu.com [91.218.175.183])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yq2p1y1L;
+	arc=none smtp.remote-ip=95.215.58.249
+Received: from out-249.mta1.migadu.com (out-249.mta1.migadu.com [95.215.58.249])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5D8606A31F
-	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 05:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5D8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E96606A31A
+	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 16:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2E96606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ocXLhspm
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yq2p1y1L
 X-Envelope-To: brcm80211@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=TRMPJZAvycVLEQ1J6cBfWWJl8uGdIrj9+CW7xWaBBKI=;
+DKIM-Signature: a=rsa-sha256; bh=YhtxVRok+IuQLdmzacls/zGjYREoWaj0GdaR/QpoAPU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798175753; v=1; x=1798780553;
- b=ocXLhspmiN4481iDJ4e0P8aywsw3EaBP23AdxAgvDsVK1Olw/Jsm+yPBPcCYzpzf7JFVMjUC
- zgDzQNICz72bejd95IcWS+fxp26OqryaJQDPzGzExqFAkgJHkMbhT4ZGdnsxUDCV3oy9Nh6Dv50
- mvEhTEPRMekndE39GgkdT1Qo=
+ t=1798216287; v=1; x=1798821087;
+ b=Yq2p1y1Lqd68DYCFuyYMWaIxiTMyZCwIhqJ588alEXWza6Xa/chpFPcrrsBGJKxCep2rWBGh
+ rLCkoMV2ZNts6zhJL++ddik1dd3To/icDytkwe9IbnHsaO2+3CwFrnum4ytAD6Qs2Tvd/MlcYAI
+ 4/zLSQNaOXoZt0W3quV7FZ0w=
 X-Envelope-To: brcm80211@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2684848118ba1686;
-	Fri, 25 Dec 2026 05:15:53 +0000
-X-Mizu-Trace-ID: 2684848118ba1686
+Received: by smtp.migadu.com with ESMTPS id 22911d2edc18cc27;
+	Fri, 25 Dec 2026 16:31:26 +0000
+X-Mizu-Trace-ID: 22911d2edc18cc27
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
-To: arend.vanspriel@broadcom.com
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
 Cc: linux-wireless@vger.kernel.org,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com,
-	trijalsaha2012@gmail.com,
-	marcus@means.no,
-	luka.gejak@linux.dev,
-	Michael Reeves <michael.reeves077@gmail.com>,
-	Hector Martin <marcan@marcan.st>,
-	Jason Huang <jason.huang2@infineon.com>,
-	Carella Chen <carella.chen@infineon.com>,
-	Darren Li <hsin-hung.li@cypress.com>,
-	Girish Rudrappa <girishbukkasagara.rudrappa@infineon.com>,
-	Daniel Berlin <dberlin@dberlin.org>
-Subject: [PATCH wireless-next 6/6] wifi: brcmfmac: pcie: handle a device that is gone after resume
-Date: Fri, 25 Dec 2026 06:14:28 +0100
-Message-ID: <20261225051449.432140-7-luka.gejak@linux.dev>
+	Trijal Saha <trijalsaha2012@gmail.com>,
+	Marcus Ramberg <marcus@means.no>,
+	Luka Gejak <luka.gejak@linux.dev>
+Subject: [PATCH wireless-next 00/15] wifi: brcmfmac: add support for the BCM4390
+Date: Fri, 25 Dec 2026 17:30:48 +0100
+Message-ID: <20261225163108.685822-1-luka.gejak@linux.dev>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261225051449.432140-1-luka.gejak@linux.dev>
-References: <20261225051449.432140-1-luka.gejak@linux.dev>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -79,46 +69,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Trijal Saha <trijalsaha2012@gmail.com>
+This series adds support for the BCM4390, an PCIe 802.11be chip used in
+the Pixel 9 phones. It covers station mode, as AP mode and other features
+need more patches, which will follow in separate series.
 
-On resume, the driver takes any interrupt mask other than zero as a sign
-that the firmware is still running. A device that cannot be reached
-reads as all ones, so the driver goes on and all commands time out.
+The series was tested on a Pixel 9 Pro XL with downloads at 1.1 Gbit/s,
+unbinding and binding the driver, and system suspend. No other chips
+were available for testing.
 
-Treat all ones as an unreachable device, and probe it again.
+It depends on "wifi: brcmfmac: fix the recovery after a reset and
+resume", so that series should be merged before this one:
+https://lore.kernel.org/linux-wireless/20261225051449.432140-1-luka.gejak@linux.dev/
 
-Fixes: 9e37f045d5e7 ("brcmfmac: Adding PCIe bus layer support.")
-Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
-Co-developed-by: Marcus Ramberg <marcus@means.no>
-Signed-off-by: Marcus Ramberg <marcus@means.no>
-Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
-Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
----
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+No rush on either series, enjoy your holidays.
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index 1fa510daf873..1b4918f38932 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -3095,6 +3095,7 @@ static int brcmf_pcie_pm_leave_D3(struct device *dev)
- 	struct brcmf_pciedev_info *devinfo;
- 	struct brcmf_bus *bus;
- 	struct pci_dev *pdev;
-+	u32 intmask;
- 	int err;
- 
- 	brcmf_dbg(PCIE, "Enter\n");
-@@ -3106,7 +3107,8 @@ static int brcmf_pcie_pm_leave_D3(struct device *dev)
- 	brcmf_dbg(PCIE, "Enter, dev=%p, bus=%p\n", dev, bus);
- 
- 	/* Check if device is still up and running, if so we are ready */
--	if (brcmf_pcie_read_pcie32(devinfo, devinfo->reginfo->intmask) != 0) {
-+	intmask = brcmf_pcie_read_pcie32(devinfo, devinfo->reginfo->intmask);
-+	if (intmask && !PCI_POSSIBLE_ERROR(intmask)) {
- 		brcmf_dbg(PCIE, "Try to wakeup device....\n");
- 		devinfo->state = BRCMFMAC_PCIE_STATE_UP;
- 		if (brcmf_pcie_send_mb_data(devinfo, BRCMF_H2D_HOST_D0_INFORM))
+Best regards,
+Luka Gejak
+
+Hector Martin (1):
+  wifi: brcmfmac: describe the BSS info up to version 114
+
+Trijal Saha (14):
+  wifi: brcmfmac: support chips with the NCI backplane
+  wifi: brcmfmac: pcie: move the BAR1 window to reach all device memory
+  wifi: brcmfmac: pcie: support version 9 of the shared structure
+  wifi: brcmfmac: pcie: wait for the complete shared structure
+  wifi: brcmfmac: pcie: reset the function of the BCM4390
+  wifi: brcmfmac: pcie: keep the BCM4390 powered for transmissions
+  wifi: brcmfmac: pcie: enable link states only while the BCM4390
+    firmware runs
+  wifi: brcmfmac: msgbuf: clear control messages before filling them in
+  wifi: brcmfmac: msgbuf: use separate packet ids for received data
+  wifi: brcmfmac: support version 3 of the join parameters
+  wifi: brcmfmac: accept a handshake that waits for the group key
+  wifi: brcmfmac: do not reconfigure self-configuring firmware
+  wifi: brcmfmac: add support for the BCM4390
+  MAINTAINERS: Add BCM4390 maintainers
+
+ MAINTAINERS                                   |   9 +
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 131 ++++-
+ .../broadcom/brcm80211/brcmfmac/chip.c        | 265 ++++++++-
+ .../broadcom/brcm80211/brcmfmac/common.c      |  34 +-
+ .../broadcom/brcm80211/brcmfmac/core.h        |   6 +
+ .../broadcom/brcm80211/brcmfmac/feature.c     |   3 +-
+ .../broadcom/brcm80211/brcmfmac/fwil.c        |   5 +-
+ .../broadcom/brcm80211/brcmfmac/fwil.h        |   3 +
+ .../broadcom/brcm80211/brcmfmac/fwil_types.h  |  63 +-
+ .../broadcom/brcm80211/brcmfmac/msgbuf.c      |  50 +-
+ .../broadcom/brcm80211/brcmfmac/pcie.c        | 537 ++++++++++++++----
+ .../broadcom/brcm80211/include/brcm_hw_ids.h  |   2 +
+ 12 files changed, 945 insertions(+), 163 deletions(-)
+
 -- 
 2.56.1
 
