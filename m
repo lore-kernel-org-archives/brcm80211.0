@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218672;
-	b=0yhK98Xq2g+xZnf0qa7ZqZw1KdXWQx3H+5zAQxWUPH4DpVdKDC8UIHAFM1m2g0VnxdJa
-	 QSi3bRXxTzVgSNBM3+NZp3RYL1Z6UmZLmWZnI5U+rok8GcsvosyUwpZC3E80Tcwenu9Dq
-	 JFmpQDoTF5Y+Pj2o3yxOcYhM5zC52iSjzoNog2tVpfR3Sdp702r/JL08z92/xxdZmtwS4
-	 v9cEBdv3ryvKaDnsKYu6G0G6Jy8h1K77v44KthfE7dkkSuaTx+ti8YPMvOJgqrGhxIfOK
-	 tQvR1TKYFoD0Uu6qxdfLEOo4BvN4EfM9ecg7Gn7O6Dv80WegUXYdf7VkAY0ZpzdiMBA==
+	t=1798221959;
+	b=HMk/ieoAtPGweS3rdyYZf3puldBfMbNLPeZ+OzxYKILxeiIFYAM9yIZfcD+3jZn4QvyI
+	 P1VsZvV1EzEVkowR7Zmnn8t1WcH/Vzio81e5OIjihDYyxbC8LZfqXKDDKfKf6STaVd3+u
+	 vfOmOMDno50rzstSMoWY1gw5LpVFgSu7B1YjR14BOftIOngotgA1EjwhqMJ+wvEsSeLH5
+	 VCpi6VqVfnUUC/nFn64C1TMEKsRsKNewcScHpLfglht0YZLWE+7CIjYWTYKa7a5kelfjg
+	 bmEbSaS8l6uzh/ISEpyPuGgjtrfsEZy/xZ9P+J+gnmb5Y1OM2dsQqlInOAwx8mMSIrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218672;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221959;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:Cc:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=V4VdstrMDeJbUIEUnghGcDg33qmRuzpUf1Hg6uwXunY=;
-	b=gclYBt4T8sIg2XUGyBsTxOUJCYhTY8t9JlDcQA/GK3vzs9tBSYgdmriHG6cp3NFjBTrp
-	 9S2v30AuDLCp60wB7n0ijFcAwQN5ooIEXUq3sm0iDLRnWdrQnf8L8H7eFyEePTF2f2Uhs
-	 /Si79K8SqWL5XyDkIkG2+4zbh9DsTEzvHfynZFdWNs5JZT0MZbu5oQLzSq2b878EgU+la
-	 8dhM0vZWNk6Ee70tJfvj9y5b9Sh+4uUnj8O13lnKtFYJu25lK/ehEofi4ayoWKAs5W2/F
-	 lUBl5E0XICXa6zPhYxl1l4sLYLE+6YpmMhKw3cUhMkKnvKh1yzUdoCpg+eJHRqRnVJQ==
+	bh=SJylmmKgpHubQEK0s3hwr/uJJeYWL6SYXWRKJRzgeqQ=;
+	b=SLgEgqwkEk7Udh/0D/W0P70FpWTQwD5zTwKyPDl58Dc6t3cciUF8mg3kvzvOepq3XZ2N
+	 2JEpzTqQF2eO5Pd1sAiv7mWCRjdgJPDx00D0H8Ykoc/IOF7F73hSbS7U5/cMAtPY1PuvB
+	 +BdTVTeruXdaLp5wsEUMSXbbiaIAugcfVg/Y3aERpvi1AlUXiOAl98CNwcJpZe6BIhVVl
+	 Ov7xCMAHotbYHVMg+iCLpW4u+mN+4tLwkYBacCxy5VWb2Q5XsZmSIeSkYzSMqvi9ZBisb
+	 /g1+mOss9RSsRWFpoXMsF5I5csCyoxLpjfaTmzbgTd4KvYjEHZ2fqwyQWRJ3e7668JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=aoogm457;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbHyQpB7;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40859606A31F
-	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 17:11:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40859606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A358606A31F
+	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 18:05:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A358606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=aoogm457
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798218669; x=1798477869;
-	bh=V4VdstrMDeJbUIEUnghGcDg33qmRuzpUf1Hg6uwXunY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=aoogm457+vpK9prgBy4upp+YZZd/tUD5Xv5J/aF3tzbikJNMkOdbyGYvAifzxmzxL
-	 ++5sCInordY4tVTiA77SLJtHV5sCAXjk2hM3sbv1wJ27e+x0ZsvcJzhyFGmeKV2AHm
-	 +cU8vu3Yz5jkgZuYzDhWIwi34WdcKqHcvubdMlwv4nFzhVFyt2GcnRCMb1Nf5TCcOU
-	 YXXe79wosalQVQtzcKIZHLzZBivULIjdc5SUBNsYXIi0iwdFgjGyNXnV19CN89dZbw
-	 sA2se1orB/Fz2qmDGk/ertveABSLHt4JuJycrQkkYnuNAWn0b1vkjT3S7RSsU7+0qc
-	 8Amhrvf7gn8Gw==
-Date: Fri, 25 Dec 2026 17:11:04 +0000
-To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-From: Robin Cohen-Selmon <robin.cohenselmon@protonmail.com>
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>, "brcm80211@lists.linux.dev" <brcm80211@lists.linux.dev>, "brcm80211-dev-list.pdl@broadcom.com" <brcm80211-dev-list.pdl@broadcom.com>, John Cox <jc@kynesim.co.uk>
-Subject: [PATCH] wifi: brcmfmac: reset dongle on repeated dcmd timeouts
-Message-ID: <ST234Tpy2x9kDj8ldUEZSjW03IYbHCh6UcPB4egmoJA95qw2XojKHbH0GiK2gfDVL9M7Fn3fiHg5gc171MEddIU-X_KN_yVRnkU_HLJZWY4=@protonmail.com>
-Feedback-ID: 36477489:user:proton
-X-Pm-Message-ID: b3e5ad383f4aadf708db7b1883aa16ee7b8cdde2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbHyQpB7
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa42d64daso5974202eec.0
+        for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 10:05:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798221958; x=1798826758; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from:cc
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SJylmmKgpHubQEK0s3hwr/uJJeYWL6SYXWRKJRzgeqQ=;
+        b=dbHyQpB7oSwIQbZ2uQlb+8ibBAuXIWU+FqjMl8S7wm8AYBf52vk22kI1IAqayWd8ai
+         xhjx+gSyPXmWrmLswhDmUDg61zL7mJi7C7RJV7o6Rae2+SQJWOfw4R15ZunVF6gnr0zL
+         kmu6BoezJcVqN16DcPO65xV+kM6dI+ioFUES7Vfn6XUwROYyPU1WIHHvhshcnfnOeZSG
+         wlchIHRD9GwZJAly8x5yegDe6mNB2vjmSrT/vzR+duWkNW0d+nq4lf7bi1RemLk0N1ft
+         Oj4mn5RMY2dOQF5wQ7J6AGaSN5EO6wTeLZAVTiZS3ELsP1lC8UhX3aptfdHV5q7ZEojc
+         oJqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798221958; x=1798826758;
+        h=content-transfer-encoding:content-type:in-reply-to:from:cc
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SJylmmKgpHubQEK0s3hwr/uJJeYWL6SYXWRKJRzgeqQ=;
+        b=lfwbVanORocxUXpei5BurgjlND2zi1KRYLJA1wMQNDbmFY3E8JEmW+OaDPAzmw5IJ6
+         wXTYVrNo0/Khi+9gtFopc2Vp39to+Il2ooaYRODgZrL3ewFb6dSRMv92Mz5HSytJiZTq
+         l1xsZ28+ey4xp3i3XMenvtU8fTio1cBi8Q9wEqu72pREGnXmOlYtCazAfpsAP23mcD4L
+         2cU63urH8mDpFjZD5N3D8sOrOOdkhSNzbOBn9oYdlfuHBdNLJw6YB2u18glVd7nLM/AK
+         /4UrpFZY1o7pJ9/GGHrFqsmZqXmbd+w3eLv8Dl2nNiZ2pboBY8IsEY5dOg4NwdVHl2gx
+         BdRw==
+X-Forwarded-Encrypted: i=1; AL+hErEqUZADBEZ1xxTD//KXz0vwQZMKsQlp5NML3pqHfHXKHiF8ovAQU47nSF2EUineOIARCmpA4QlJFUk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uETdKQfbNJtTyIt79cn7v8DEmQf0iVp0b9CwLWZrzNThOSJ0mrm
+	HmeuaCv+a2cHrCi7trr5DwFXaHradKJm9RQ5hs6nI17RUOLI5EqieFP7
+X-Gm-Gg: AZFdTZdXqqT07fTR583Yr1YGoWRs4QpiLyxNHYBQavztui4BfqHPwSlbHcruJghyj6U
+	1VzGrwfhZPoFGqKHrNrcHx2j9U4RIMt/JQgeM7zju8XXZVeTvrdW7lGAHmHG9fFgWqKgKpottTs
+	HC+g+QTUM++y3EvRxSsLbP7TzN62NQREnyU511JJGUoNlbs3y8w25/frOWRCQZ9FhPw4+LzilUI
+	Zi2R/z8kS0OGePOH8Tdrtnosv5B/Wg79uKCb9vHCW+d/sSl9Y/HOOPoh6rzGyeVi8Aw69ttwbdz
+	1XmH7rLJHf2mO0J82dxu5eRJQ3kvh2qkW4opnSk29kp/Mz7mngHQqldbmaJQcHzGxaZOqWjmV3Z
+	DrOQ26gcBv/FBuAI6s2wpAqIxveymBXnqRUVMQ95c30jgzbx6l4g9rUujUxaom1OuwhkUs8UGIG
+	0ypjIguubfuUmzDSD6M1aukhGoMzxvzDaDFUiqskF+5JrqEF2NcLTX9nsS+lo7SRrCI/JAYaYr3
+	S+KY8qTMDq4089K3uQrGQRsi9dpFcdah4bYDRWMT2v5HNMYAdJvO0uVnCNgq4bj980j8pHvUi04
+	WuL5sTHgLihPU9gPN/WRZ8PB9v6KTEkbwAsBbHH03DnjSMSSIxkWvlYq7wxMQfrDBTf9s2sWlmK
+	iqRGN9yroqsxng6G04b8tUjg6nMOq81cXc5rozX677paBbMxZUcqGadEAICRNno9WJjGcGY9hAH
+	IEM5/IkuIrNXMoIX0rjD8jSH4hUvflxiye0kXT5/EKDxeDehcR2f80VF5uTPgi9oNGByi+gg==
+X-Received: by 2002:a05:7300:504:b0:38a:b962:e61b with SMTP id 5a478bee46e88-38b1487af2bmr18621296eec.3.1798221957555;
+        Fri, 25 Dec 2026 10:05:57 -0800 (PST)
+Received: from ?IPV6:2409:40c1:1020:42c:322d:3b66:765f:8445? ([2409:40c1:1020:42c:322d:3b66:765f:8445])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm59981802eec.4.2026.12.25.10.05.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 25 Dec 2026 10:05:56 -0800 (PST)
+Message-ID: <a733c8d5-408e-4502-966c-1046bfaf3f49@gmail.com>
+Date: Fri, 25 Dec 2026 23:35:52 +0530
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -61,79 +93,83 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH wireless-next] wifi: brcmfmac: add BCM43756 SDIO support
+To: linux-wireless@vger.kernel.org
+References: <20261220171539.53547-1-surajsonawane0215@gmail.com>
+ <sashiko-outbox-280565@kernel.org>
+Content-Language: en-US
+Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Ulf Hansson <ulfh@kernel.org>, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-mmc@vger.kernel.org,
+ Suraj Sonawane <surajsonawane0215@gmail.com>, sashiko-reviews@lists.linux.dev
+From: Suraj Sonawane <surajsonawane0215@gmail.com>
+In-Reply-To: <sashiko-outbox-280565@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The SDIO mailbox crash detection only fires when the firmware sets
-HMB_DATA_FWHALT. A firmware that hangs without setting that bit (e.g.
-deadlocked command processor) makes every dcmd time out with -ETIMEDOUT
-while the driver keeps waiting forever: no reset is ever scheduled and
-the interface stays dead until a reboot.
 
-Count consecutive dcmd response timeouts in brcmf_sdio_bus_rxctl() and
-escalate to brcmf_fw_crashed() after DCMD_TIMEOUT_RESET_LIMIT (3)
-consecutive timeouts, reusing the existing bus reset recovery path.
-The counter is cleared on any successful control response.
 
-Build- and load-tested on Raspberry Pi 5 (CYW43455, SDIO, kernel
-6.18.65+rpt-rpi-2712): the AP comes up at 80 MHz with the patched
-module. The escalation path itself still needs to be exercised against
-a real firmware hang.
+On 20/12/26 23:00, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] wifi: brcmfmac: missing 256B F2 blocksize for BCM43756 in
+>    brcmf_sdiod_probe()
+> --
+> 
+> commit 203334500e273acedac3ec75afaf16aa11e78c18
+> Author: Suraj Sonawane <surajsonawane0215@gmail.com>
+> 
+> wifi: brcmfmac: add BCM43756 SDIO support
+> 
+> This commit adds SDIO support for the Broadcom BCM43756 wireless chip by
+> registering its chip and SDIO device IDs, firmware mapping, and chip
+> quirks alongside the BCM43751/BCM43752 family.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+>> index 72dd43b6fe44d..fdbdcbc838535 100644
+>> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+>> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+> 
+> [ ... ]
+> 
+>> @@ -4292,6 +4295,7 @@ static void brcmf_sdio_firmware_callback(struct device *dev, int err,
+>>   		switch (sdiod->func1->device) {
+>>   		case SDIO_DEVICE_ID_BROADCOM_43751:
+>>   		case SDIO_DEVICE_ID_BROADCOM_43752:
+>> +		case SDIO_DEVICE_ID_BROADCOM_43756:
+>>   		case SDIO_DEVICE_ID_BROADCOM_CYPRESS_4373:
+>>   			brcmf_dbg(INFO, "set F2 watermark to 0x%x*4 bytes\n",
+>>   				  CY_4373_F2_WATERMARK);
+> 
+> [Severity: Medium]
+> Should SDIO_DEVICE_ID_BROADCOM_43756 also be added to the 256-byte
+> SDIO_4373_FUNC2_BLOCKSIZE case in brcmf_sdiod_probe()?
+> 
+> This hunk sets the 256-byte CY_4373_F2_WATERMARK for BCM43756, matching
+> BCM43752 and CYW4373.  However, brcmf_sdiod_probe() leaves f2_blksz at
+> SDIO_FUNC2_BLOCKSIZE (512 bytes), which brcmf_sdio_probe() propagates into
+> bus->blocksize and bus->roundup.
+> 
+> On the sibling BCM43752, this same 512-byte blocksize versus 256-byte
+> watermark mismatch caused CMD53 scatter-gather block write failures (-84)
+> and halted SDIO backplane access under sustained SDR104 TX load, fixed in
+> 29ab31f3f271 ("wifi: brcmfmac: set F2 blocksize to 256 for BCM43752").
+> 
+Hi Arend,
 
-Signed-off-by: Robin Cohen-Selmon <robin.cohenselmon@protonmail.com>
----
- .../broadcom/brcm80211/brcmfmac/sdio.c        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Sashiko pointed out that BCM43752 uses a 256 byte F2 block size in
+brcmf_sdiod_probe(), and my patch doesn't set it for BCM43756.
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/driv=
-ers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index 80bcbb4..7bab7e9 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -39,6 +39,14 @@
- #include "fwil.h"
-=20
- #define DCMD_RESP_TIMEOUT=09msecs_to_jiffies(2500)
-+
-+/* Consecutive dcmd response timeouts before declaring the dongle dead and
-+ * triggering a bus reset. A hung firmware may never set HMB_DATA_FWHALT,
-+ * in which case the mailbox-based crash detection never fires and the
-+ * driver would keep timing out forever without recovering.
-+ */
-+#define DCMD_TIMEOUT_RESET_LIMIT=093
-+
- #define CTL_DONE_TIMEOUT=09msecs_to_jiffies(2500)
- #define ULP_HUDI_PROC_DONE_TIME=09msecs_to_jiffies(2500)
-=20
-@@ -484,6 +492,7 @@ struct brcmf_sdio {
-    u8 *rxctl_orig;=09=09/* pointer for freeing rxctl */
-    uint rxlen;=09=09/* Length of valid data in buffer */
-    spinlock_t rxctl_lock;=09/* protection lock for ctrl frame resources */
-+=09atomic_t dcmd_timeouts;=09/* Consecutive dcmd response timeouts */
-=20
-    u8 sdpcm_ver;=09/* Bus protocol reported by dongle */
-=20
-@@ -3468,9 +3477,21 @@ brcmf_sdio_bus_rxctl(struct device *dev, unsigned ch=
-ar *msg, uint msglen)
-    if (rxlen) {
-        brcmf_dbg(CTL, "resumed on rxctl frame, got %d expected %d\n",
-              rxlen, msglen);
-+=09=09atomic_set(&bus->dcmd_timeouts, 0);
-    } else if (timeleft =3D=3D 0) {
-        brcmf_err("resumed on timeout\n");
-        brcmf_sdio_checkdied(bus);
-+=09=09/* A hung firmware may not set HMB_DATA_FWHALT, so the mailbox
-+=09=09 * crash detection never fires. Escalate repeated dcmd timeouts
-+=09=09 * to the firmware crash recovery path to reset the dongle.
-+=09=09 */
-+=09=09if (atomic_inc_return(&bus->dcmd_timeouts) >=3D
-+=09=09    DCMD_TIMEOUT_RESET_LIMIT) {
-+=09=09=09brcmf_err("dongle unresponsive after %d dcmd timeouts, resetting\=
-n",
-+=09=09=09=09  DCMD_TIMEOUT_RESET_LIMIT);
-+=09=09=09atomic_set(&bus->dcmd_timeouts, 0);
-+=09=09=09brcmf_fw_crashed(&sdiodev->func1->dev);
-+=09=09}
-    } else if (pending) {
-        brcmf_dbg(CTL, "cancelled\n");
-        return -ERESTARTSYS;
+Since 43756 is a sibling of 43752 and already uses the same F2
+watermark, I'd like to add it there too for consistency. I tested it
+on my board (AP6276S over SDIO) and Wi-Fi works fine with it, no SDIO
+errors.
+
+If that's okay with you, I'll add it and send v2.
+
+Best Regards,
+Suraj Sonawane
+
