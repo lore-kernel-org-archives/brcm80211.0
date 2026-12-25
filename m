@@ -1,96 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798142005;
-	b=R+jrRYF55UMpRGcMxY9yoK3zPYnu2+dIXyikpj5FWZjG+MdRilmOsUpt3cOM/0k6PsUo
-	 1nUh8mld/xxZ12X9Y9hGkLEciJoenCuxvu9LSmdqnlLf3HIkfCnVsySUFrk5NS9NOIXHb
-	 38HGe/rpM2bND86KzlU9gO2qn3zpcS0V3yIVoRGyAYmJ8UspHxbnZPmukav713ht5sBdr
-	 m4kDY7qDbeVwfypIgIZLIwJXgub5WASC03nk8MkhPrrL6l9cI8GEsJWVVvs8OZsIPgAGs
-	 u27V1xxbE6iYOeoR1qOOUNFczia5yCduxqt+5Ux74kLaay1bA0OvEf2ir3Qf01LmFPw==
+	t=1798175703;
+	b=aFOl8Pq7d/0X6TsBjDDbbvXbP3SO6XX95TJCH2rQY2VFV0LFmB2oKetT6ZlqpSvI75Y2
+	 jV+IgQIPlegMR/aoPkafa3iiIe0NHyAjq9Wyj3wW/c9JdCKf5kEG4F9tp9NSzMM50SBDs
+	 pGXihZRaGAHixK8zl/MA15JJVUwfhwwxEc8hW2JIybhwbJuioADzI7m/+fXJa2K4kq65j
+	 ldmzl/NXU4Joljl4ubm5MKqH60kiaaWx9BQHoI/hpKoP5+dJtkP21qnLKESKJqofo4yJr
+	 fH7Z+sJ4dPJZVH9MxGnPqMiTXrZPTYnhauwYaKjdUKjjp77M/M8QJd7710oBE8ISYlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798142005;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NCf8Z03up0+Ipffcia1PDMNvDKOfdnNDi28+UGi6zZE=;
-	b=Er8i9OelzqisEGDLuO18aJ+DXCX9tL2LObv/vjz0Ailjx9RVbtjmfgtZUifXDV9585Ep
-	 nFopGHv5chY6Q+tPSDVz6xnq3K0uuxYmgpg6DXZpu6N66myDomAFTv7Lkndv94V+8EAgz
-	 De+jAK5WbUqPq2cqOymjsar9b5EapNzGFD1pPFabAsIG3wBU4KqccmwejUgeqR98AlA/y
-	 GWclSYE4YwgJ2POpA0aA6i+lbXmfFHJ2bvs95o4fB1w2Imf1HmgOmnVHm8xmt0RVqM7oh
-	 /T8VnOPsU6VJ5D/HT6gGfpFPC8g8BjlTdqz4NSJ+H/Fdt/A/9YiM2ok4xlWUYhIQMwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175703;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OaBOzx4wdmS3ujSG6JHBodBObCEngwRaPlF8rwoLGv0=;
+	b=GwawFWz9dMrAYtGaffaDez3x2b6LihH04m9LGf68HRwnJN8L2wKJ9he/hEIRoyk5+220
+	 5/X1VbQp0p70Q0pXKuS0t1c5C99YBFOu+czJJTifLO1s6jDKBgUWN3k5zOXNKMSL3x7Ia
+	 moKzaHdp5yfxD1MlwVCtzozly+fkEKMMTbycTxJzGiepbl/zRGxlwVPXxkZ8/L/SUAASU
+	 xA1KC08z8nMPFB7353PaQxwqyFhmsOmVVMTjrvrEj58W7VSn23RgdDqYOUqhU+FqpvT5x
+	 PiDg3A+uWaZyzhExuqcj2GDr843DVzl65C64r+Zw0NJWImpJgkFoH9gA/QeIxgUu+wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwVaveJ4;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lVd3YPEB;
+	arc=none smtp.remote-ip=95.215.58.239
+Received: from out-239.mta1.migadu.com (out-239.mta1.migadu.com [95.215.58.239])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB847606A31A
-	for <brcm80211@lists.linux.dev>; Thu, 24 Dec 2026 19:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB847606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C38606A31F
+	for <brcm80211@lists.linux.dev>; Fri, 25 Dec 2026 05:15:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C38606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwVaveJ4
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so28934895e9.2
-        for <brcm80211@lists.linux.dev>; Thu, 24 Dec 2026 11:53:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798142003; x=1798746803; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NCf8Z03up0+Ipffcia1PDMNvDKOfdnNDi28+UGi6zZE=;
-        b=LwVaveJ451Gqa2IfQMZIIQlmDGR4JmvEXZw51jBoowmtaDHhmk3fgj5OvrdzkT4IEV
-         AZx63tTyIjT3NdjxOfjQpImjXXpsXSoVkhGBdANijAxMxnHKGhcPiapQBMLNKhHhGRfa
-         RuyM8qLJbt39ayJB4LteXf+QckiVupYJ9NPbiYKAQr1ly331u0yHyJ9Gop2Zjum5sry0
-         8ACKz5SGKmrmDPVpuGcEMZHWk2BKrVZ/HkIJlsf02x6YWM6hfbUGI+JPn8xdBX+ZlBC+
-         bWizoqpAHgcJvBK663K7wZa0T7XeBzwzG14/fwHXMbu/SS2D9TbgpxqztM7Ds3NSxfBK
-         F/4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798142003; x=1798746803;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NCf8Z03up0+Ipffcia1PDMNvDKOfdnNDi28+UGi6zZE=;
-        b=vYuuLcWUuwIv99GxTmFWPCuixc1Uj6k+46P27zUtZYeu65ZJdoW+HVucsFfXYemv10
-         01b0R5xcsExK/YadsBudskIxO/HF8yN37FZmXqL4xtJoNwC4Kga0OP6NZkIQ2YZhOPWm
-         ulUh7XPvHlGQVYQkKMCGNs1LTFTwnK1JnCqDVcDXf7tHLKbplAg8B8C6+mt7QXbuHy2l
-         QrUG+p5y5LFMtY27zG2WEx2+pOpmoFknFAmVVcb93o1hvZ0qh4H+mu1l2jRKuavsvZ7F
-         IoMQHMI5Mq5JKOZmgYHhgQUDqFu+cjdEbZe9CD/EMDUGaWy65yeP3GNmfGXJE+LfuGs1
-         s3Sw==
-X-Forwarded-Encrypted: i=1; AL+hErGoHwLmp4KyKI2nBjmaxplxYHtvRzHJJtU7F1hOz11pxh1PvrmJRMyAumzSB8oaXoHPXYl6J39KaaU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGXYmag/jmiG4+bno8OtF4+HqOFaWeZ9b73pQuWDZUWfvvfaywF
-	qAWs/08YYlU+zre8V9/WIHRzAOUPyz+fBCSs7Sz9CYYD2iEXt2hc5pw=
-X-Gm-Gg: AZFdTZcuMImn468c3MWbIS8HCyfPpRdSZL/xAbuwP16dTM+F75w9tCX/AiNA90xvYsT
-	WbzyhDjPdPdb3w2dWvUkHqUQ1YTYCLHkUqZND1rD0eGTajJZ3ZiBJpkvg7AnIUb97f3wa3kGZeb
-	g7toepFQthRMEs5wmff5lRpgxF9palkKLzdFbsVjzK2GdA49GXOSZTze7/46bmS8B4PhXIdTr2s
-	ZeNgEXwOsEvtIbVl3EwB6qREJGb87Hcld80S+snOCzuTglaZFnDow2Mmuus1LkMcCmCeZp25wZg
-	KXZ2KyFkMjKq5H82p4oZoEQ342dAf8hW3zeMvi6Kyb+c5irFBVlMJ413osaEnAH3kKpy1tp21Qk
-	tVN2WucTg00x8VaIqcI5zMZVJYIJ9DujAjGjZIUFgswX10xSz88zzrwDBK/hHGX93yGiO17fFHS
-	tPMdguMF1ip/HaBAvmSdyTzka+3eZwjponV+tyaBhj47T6mgiePrX53mOxIOKvOGDl/zcNENBof
-	N+1KoWRNJZo2oTe5ARXYwspaV8opDw1NRtLjegZACG1GLnVYEs1WqL3KPe7VrVmX9ujk9YQgzwY
-	HGzHcLAGOnoD24204d+pfkv6k58IIWOF/PeRRsvUP1q1WJZZFRreG/g/0KJbrlT4GzutAOdEjzS
-	+lhPDM/IjcHK4Y2oecpBbTN8AmQ1za1VttW0eE1vP1sbk0j6/Rzc44mY/ODHRDsfdiahz7H1hqI
-	uNbfpofcVaQNT/Vq3S1kOt/rXlfvl55w==
-X-Received: by 2002:a05:600d:2:b0:4bd:d38b:41f5 with SMTP id 5b1f17b1804b1-4bdd38b44c4mr118308115e9.35.1798142003037;
-        Thu, 24 Dec 2026 11:53:23 -0800 (PST)
-Received: from sulf.tail786eaf.ts.net ([2a02:2455:84a1:4000:121c:56e5:bcac:230a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm308010165e9.0.2026.12.24.11.53.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 11:53:22 -0800 (PST)
-From: Daniel Betz <dnlbtz@gmail.com>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: Michael Reeves <michael.reeves077@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lVd3YPEB
+X-Envelope-To: brcm80211@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=fCClKx0g7nAM4L6kuoasju52s+Iw3e+MJoCjtQjShBE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798175699; v=1; x=1798780499;
+ b=lVd3YPEBsK269OJqZGiCfADxVpvIU/gMHAm5BXz69z/E00wEnx/aglhwUj3ikJAs6nvYaONb
+ mUd+ZSaru1YKmKAIyi8RDlQFAjJwPpeH7wsJQUEK9ak6gR22Mv5IQVcBZuAwRlQatTIEUtYNHaq
+ cAVSUDYkR6PbsB8n3/XfjNfY=
+X-Envelope-To: brcm80211@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id f3481fdc12b62dc4;
+	Fri, 25 Dec 2026 05:14:59 +0000
+X-Mizu-Trace-ID: f3481fdc12b62dc4
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: arend.vanspriel@broadcom.com
+Cc: linux-wireless@vger.kernel.org,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless] wifi: brcmfmac: pcie: Report the chip revision to the bus
-Date: Thu, 24 Dec 2026 20:53:21 +0100
-Message-ID: <20261224195321.2547887-1-dnlbtz@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	trijalsaha2012@gmail.com,
+	marcus@means.no,
+	luka.gejak@linux.dev,
+	Hector Martin <marcan@marcan.st>,
+	Michael Reeves <michael.reeves077@gmail.com>,
+	Jason Huang <jason.huang2@infineon.com>,
+	Carella Chen <carella.chen@infineon.com>,
+	Darren Li <hsin-hung.li@cypress.com>,
+	Girish Rudrappa <girishbukkasagara.rudrappa@infineon.com>,
+	Daniel Berlin <dberlin@dberlin.org>
+Subject: [PATCH wireless-next 0/6] wifi: brcmfmac: fix the recovery after a reset and resume
+Date: Fri, 25 Dec 2026 06:14:22 +0100
+Message-ID: <20261225051449.432140-1-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -102,42 +76,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 7726f533e634 ("wifi: brcmfmac: pcie: Report the detected
-chip ID to the bus") the PCIe probe sets bus->chip but not
-bus->chiprev. brcmf_c_preinit_dcmds() takes both from the firmware's
-revinfo only while bus->chip is 0, so on PCIe bus->chiprev now stays
-0, and the chip name in the firmware line and in the debugfs revinfo
-shows revision 0. On a BCM43602 of revision 2:
+These patches fix crashes and hangs in brcmfmac when the firmware is
+reset, when the setup of a PCIe device fails, and when a PCIe device
+does not come back after resume. Patches 1 to 3 are for the reset and
+the setup, and patches 4 to 6 are for the resume.
 
-  brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43602-pcie for chip BCM43602/2
-  brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM43602/0 wl0: ...
+The bugs were found while adding support for the BCM4390, which follows
+in a separate series, and the patches were tested with that chip in a
+Pixel 9 Pro XL.
 
-Set bus->chiprev from the detected chip as well, as the SDIO bus
-does. bus->chiprev is read only for that name; the firmware request
-and the chip setup take the revision from the chip info.
+Trijal Saha (6):
+  wifi: brcmfmac: clear the pointers of the wiphy when it is cleaned up
+  wifi: brcmfmac: do not wait for the reset work from itself
+  wifi: brcmfmac: pcie: do not reset the device after a failed setup
+  wifi: brcmfmac: pcie: send the resume message in the up state
+  wifi: brcmfmac: pcie: fix the pointers after a failed resume
+  wifi: brcmfmac: pcie: handle a device that is gone after resume
 
-Tested on a MacBookPro14,3 (BCM43602) with brcmfmac from master
-(a79543c10b20) built against 7.4.0: the firmware line reads
-BCM43602/2.
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c       |  5 +++++
+ .../wireless/broadcom/brcm80211/brcmfmac/core.c  | 12 ++++++++++--
+ .../wireless/broadcom/brcm80211/brcmfmac/pcie.c  | 16 ++++++++++++++--
+ 3 files changed, 29 insertions(+), 4 deletions(-)
 
-Fixes: 7726f533e634 ("wifi: brcmfmac: pcie: Report the detected chip ID to the bus")
-Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
----
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index 00ecb9c..5b5cd94 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -2937,6 +2937,7 @@ brcmf_pcie_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	bus->ops = &brcmf_pcie_bus_ops;
- 	bus->proto_type = BRCMF_PROTO_MSGBUF;
- 	bus->chip = devinfo->ci->chip;
-+	bus->chiprev = devinfo->ci->chiprev;
- 	bus->wowl_supported = pci_pme_capable(pdev, PCI_D3hot);
- 	bus->fwvid = drvdata[id->driver_data].vendor;
- 	devinfo->fwseed = drvdata[id->driver_data].fw_seed;
 -- 
-2.43.0
+2.56.1
 
