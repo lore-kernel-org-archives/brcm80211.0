@@ -1,71 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474661;
-	b=FZdvPkI8ViXHDyuXhdTw23jigRSm6r3YOXb7MkjOPRy9OQ5RwHZnSL9MqbWdeM5oYsr7
-	 vGe03rGqsPDfl8rP0Fnayb8iJCt31nBQXzMvmfRv4TLsuiR1Y0//DqrzrGZNqme2cwPet
-	 d5UuzLaWsCqcMJ82g8eLpdE1719iqP/ehEw3T/+kSyUyjOLler5vgrKyUgD0luevrrwSP
-	 sMRRuu9yTx5xYuhzvGJJI+FsHnuRthkAxWi8R49NNNI3I/LugmjQkvIh/0em2ZPp17Jtp
-	 IVyLVznGrBu9p+J/N29GPyVWSaAQWpuD3mbyHqfq5Jk0Hj8vwbW/wbV1SFqrEvEHkSQ==
+	t=1798483856;
+	b=w0RegK0xVTiZe1gVR+t+x8s7pGx4VabJ2sVKBuDNKuy/J/Zz5pgbYHmRjltMrbL6MaKY
+	 J1QH2up1+E+P/I2ATv8o0mDOW4OJ42ygYNoFiqfCr8MTMX53a15j14Z43leQGJ01ETWea
+	 /KYxbdFJ+U8LuQ02VgSoHTOY2sCjD3gXtOtPPS9IYO1oJvgZ4SC5T1IEMhtUulWAtckmq
+	 x5DPqFGukBw2koTXWhCIDqopDA0+5ddzFhwcziVYx0z1dtN93wnjSjPX37oxfLIoSRXWJ
+	 jg704VnIZrABNkxbOStrESxDJZ4E10q5UlpmEc1sOxBmPHAyWkEsTcZiIeP0X1jNHHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474661;
-	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=aBNb7P9AgrM3UGPoFDUoOQmjW2xa9949SWsfcCMoJHQ=;
-	b=vUZj7RvUvf6EnPiiDCklw4lwIJLSKTSy/kExG9oYL4sFwhUrSQK0TTd4tcG5kdx2HXqG
-	 2r6gJrU79NB1kXgwgHUpQSYr+9Um0pQ9hKbboo2mHsNCb2FqSdmSxgVB22GIdGhQQyIE8
-	 /EIN+BeWjpUgHFLwmI7lblPdeTk3Ok1a4O8RLB9LLsn1FryHICC06Jr3z+IXXAZgb3nAI
-	 FvkuUDT4kX4q0jG9rHyvv2wtL+rBSAEe1xo8KYtTcNZ7sZzjys1iT4PM8JjBmcF1R3REu
-	 tnolMMrgFEaqUAeXY1WOMxziOEp7DZCJuF1ar9reeLYkinFwDFQsEMInokGvRCV8erA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798483856;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=skckDH5DJq5dRhx1II64+cBa4qnAtxa9NQrNUXn4NV4=;
+	b=Ezfzz3qcezCjpr4UmFUwMyNnM56XaHnlGd6zXp/3Sb1zZzDnnvC3H+pnmMKTeZEQ6jch
+	 8FYcvjWg5INwyeLGbUbuxH/U3xZGT2FLysFhwe0C4A9Q/cDrxuwdUqEgH167dcuTv7lAU
+	 aYdo3EdHsjR1LuhZwFUc58SWXtDb7yytX31zy0gQXXhjzIIpaIvAUtFnY07aTUH3micph
+	 ZjGVvQPP62ALned76GrIWVj540Zlm9LMRPrK1sCT5alWu+b6lYvDTUySnNztUwZxSEF9H
+	 76N4ELxxnVz5JENFBOXNiuIetvFKroznyO05Yfqtrw0uU/ViHe8JtE4jJmyKbDDO96g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=LxCPzM54;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/BmTFqa";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB0B606A31F;
-	Mon, 28 Dec 2026 16:17:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95320606A31F;
+	Mon, 28 Dec 2026 18:50:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=LxCPzM54
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=aBNb7P9AgrM3UGPoFDUoOQmjW2xa9949SWsfcCMoJHQ=;
-	t=1798474660; x=1799684260; b=LxCPzM54BJgzk2o9bJOdjua3W+5sppcUm3gfQ9Ei83H83FO
-	BWc6oG2TVqOvfdJWSnFmkv0/NZht/9MnWSO9PluEFQwxhDfe+gHolC2axz1bbtCCuNv5dqb7XD76i
-	kTujWbBtE5gA0JTT76FIU4L957l2lhXAV70cjN088oySLoakfl5X6miCpcLXjtOlrVVXa1b1upq3I
-	burtPSzu13tWTRvcwREwP+f9aBTgl2JdWjDVCm0vKMUuRtNcz/bSQ7voqcF+GDs70xxTF/WiaIWQK
-	CtszUdXAN6StX/AFJt89cG6BXfPvuK8gZFXxy1k9YurLbYW95EPz5TnfGSa3tpNw==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiDPm-0000000DNE6-121x;
-	Mon, 28 Dec 2026 17:17:38 +0100
-Message-ID: <eab9319d37bad32d6b3d0e07258d378284b1f46d.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless] wifi: brcmsmac: fix shift-out-of-bounds in
- wlc_phy_compute_dB()
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>, Yogesh Gaur
-	 <yogeshgaur.83@gmail.com>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, brcm80211-dev-list.pdl@broadcom.com
-Date: Mon, 28 Dec 2026 17:17:37 +0100
-In-Reply-To: <1a2bd6af4a8.2873.9b12b7fc0a3841636cfb5e919b41b954@broadcom.com> (sfid-20261228_171041_314007_D4BA3EE2)
-References: <20261208125930.2171-1-yogeshgaur.83@gmail.com>
-	 <20261218195020.1911671-1-arend.vanspriel@broadcom.com>
-	 <CAG6enPzWO06vZBPaExG+Vtuu=--+QHFZ8huBYu-2-E-oGyyR+Q@mail.gmail.com>
-	 (sfid-20261221_050122_600170_D3BFA0F5) <bfd682c9d50cc17cdabc1b2251a27a10dff751a3.camel@sipsolutions.net>
-	 <1a2bd6af4a8.2873.9b12b7fc0a3841636cfb5e919b41b954@broadcom.com>
-	 (sfid-20261228_171041_314007_D4BA3EE2)
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/BmTFqa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E42821F000D9;
+	Mon, 28 Dec 2026 18:50:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798483856;
+	bh=skckDH5DJq5dRhx1II64+cBa4qnAtxa9NQrNUXn4NV4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I/BmTFqaHNKEzyLijDMW0SlK9kvyHBFYbl7Owzq6aYdmHJPqwFNAYhcL/a3Ob0G8/
+	 WEPqPuDPzwaPBFHc+Jv+A4+XpGkjDjOYGw52oef3rVci+59bEQlWSuyKx/cHwPE/5d
+	 mJ/NEoYY8SUwgmVAdvb3xJZBoZ7KIKi9Wj3s0zZ9GkWLTN2rlyzbkdtqyajWC9m19E
+	 9ff22BmivhuaVSac6EtMNvplQuquVg1GMnf7P2Ju8VdcrbfVV50CpFVFIz+H3lDAGp
+	 vUXR7OLTs7wSi1wNxXI8BsNpBqyQWm8e8ah7TrSfjODz7oiOXmlBW2L0h/Xxx/kUI0
+	 Wus6pWVaS5kkA==
+Message-ID: <e9573677-4d70-4bef-925d-b91bd6a4f010@kernel.org>
+Date: Mon, 28 Dec 2026 19:50:51 +0100
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -75,42 +51,97 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH wireless-next 1/2] wifi: brcmfmac: Add DMI nvram filename
+ quirk for Mobile Demand Flex10A
+To: Mateus Seiboth <mateusseiboth@gmail.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com
+References: <20261228125333.2845252-1-mateusseiboth@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261228125333.2845252-1-mateusseiboth@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 2026-12-28 at 17:10 +0100, Arend van Spriel wrote:
-> Op 28 december 2026 14:14:48 schreef Johannes Berg <johannes@sipsolutions=
-.net>:
->=20
-> > Hi Arend,
-> >=20
-> > > > This long-standing issue should target wireless-next rather than wi=
-reless.
-> >=20
-> > > Johannes, could you please take this via wireless-next. Thanks.
-> >=20
-> > Until we decide that it's OK to let LLMs apply patches unsupervised,
-> > this really doesn't work any more, it still means I have to read and
-> > review every patch thread related to the Broadcom drivers.
->=20
-> Right. So do I.
+Hi,
 
-Sure, but we end up doing it twice :)
+On 28-Dec-26 13:53, Mateus Seiboth wrote:
+> The Mobile Demand Flex10A is a rugged Cherry Trail (Atom x5-Z8350)
+> tablet with an Ampak AP6255 (BCM43455) SDIO Wi-Fi module. It has no
+> nvram in an EFI variable, and its DMI strings do not make a usable
+> board name, so brcmfmac finds no nvram file and the firmware load
+> fails with "HT Avail timeout".
+> 
+> The nvram file of the MINIX NEO Z83-4 mini PC, which uses the same
+> module and is already in linux-firmware, makes Wi-Fi work. The nvram
+> file used on the Flex10A is byte for byte identical to
+> brcmfmac43455-sdio.MINIX-NEO Z83-4.txt, so add a DMI quirk that points
+> the Flex10A at it.
+> 
+> The vendor was only seen in the DMI modalias, which drops spaces
+> ("MobileDemand"), so match it on "Mobile", together with the exact
+> product and board names.
+> 
+> Closes: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/294
+> Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
 
-> I guess that could be arranged. Does it matter where my git tree resides.=
-=20
-> We used to have a Broadcom group account on github. Would that be ok?
+Thanks, patch looks good to me:
 
-Sure, that's fine.
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-> What are the requirements for sending pull requests?
+Regards,
 
-Not really all that much: have a (ideally signed) tag summarising the
-changes (so I can further summarise for PR to net), and don't defer to
-the last minute before release :)
+Hans
 
-Check out the 'git log --merges --author=3Djohannes' in wireless/-next, I
-guess.
 
-Thanks!
 
-johannes
+> ---
+> 
+> Notes:
+>     Tested by the reporter on the Flex10A (Wi-Fi works) with a downstream
+>     7.2.15 based kernel that gives this board the same nvram content under
+>     a file name of its own. On linux-next itself the change was only compile
+>     checked.
+> 
+>  .../wireless/broadcom/brcm80211/brcmfmac/dmi.c | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+> 
+> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
+> index 1eb69bd33..0169dd6fc 100644
+> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
+> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
+> @@ -46,6 +46,14 @@ static const struct brcmf_dmi_data meegopad_t08_data = {
+>  	BRCM_CC_43340_CHIP_ID, 2, "meegopad-t08"
+>  };
+>  
+> +/* The Mobile Demand Flex10A uses the exact same nvram file as the
+> + * MINIX NEO Z83-4 mini PC. Since the nvram for the MINIX NEO Z83-4 is
+> + * already in linux-firmware we just point to that here.
+> + */
+> +static const struct brcmf_dmi_data mobiledemand_flex10a_data = {
+> +	BRCM_CC_4345_CHIP_ID, 6, "MINIX-NEO Z83-4"
+> +};
+> +
+>  static const struct brcmf_dmi_data pov_tab_p1006w_data = {
+>  	BRCM_CC_43340_CHIP_ID, 2, "pov-tab-p1006w-data"
+>  };
+> @@ -162,6 +170,16 @@ static const struct dmi_system_id dmi_platform_data[] = {
+>  		},
+>  		.driver_data = (void *)&meegopad_t08_data,
+>  	},
+> +	{
+> +		/* Mobile Demand Flex10A rugged tablet */
+> +		.matches = {
+> +			/* Seen as "MobileDemand" in the modalias, which drops spaces */
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Mobile"),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Flex10A"),
+> +			DMI_EXACT_MATCH(DMI_BOARD_NAME, "02.PMA.EMH88111V03"),
+> +		},
+> +		.driver_data = (void *)&mobiledemand_flex10a_data,
+> +	},
+>  	{
+>  		/* Point of View TAB-P1006W-232 */
+>  		.matches = {
+
