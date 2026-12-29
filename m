@@ -1,47 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798483871;
-	b=pUt7reGOV8JUa3ZoZFhiO9T2FMws8ZRByfX+/TMd6qDWuSVDq8eALDue6J+RNY+WmVux
-	 PbYer38djIKeHz7vVJLc8N8XgsLMvyacpF/qmNQVl/XLldS0juDfoukWxwdgz3SoauRi9
-	 RHNwikm2AVXgsLs2PaKyGDbj2MtDO+7IlY7l9lYcVXGWVQYfNDBgauR/h3gXpQVUVDa97
-	 SBfmZICo4+esO/VmtOHsZ6Mv9nCdTl7Tr9050iXCWsgNUoNuNSYDPCIOxVHgiM/YuL/py
-	 yum4FuLXiMxWFQC7TN/lZeSnApMdXxqvSlyvLptrEq3/9R8TjuxS9GuyeevmyItnNgQ==
+	t=1798516592;
+	b=bIh70/MfSfHkXxatynm/VLqcv/Kev+5kRFY4YByu6xGcl5Z9+IvOLqvSKBl3NpwPE4/U
+	 uh7OVgvpjskE4NJ98dOE9nQXT1TNGMcRqwwgUkNBi0YJWwDSHF5T//XhO0QYIDVNNAlEO
+	 RnIJ7iI8Fq3Vdcv9aURSpn/4ButQXKDuL5e8/fNLPy1RHXCVZEu8qTzce9FYhwa5zi0I6
+	 CYCdFZDUDtNIKJPS+1pgsqNXzzb3OzuLPu140Yxek+y0WFRT+EjzY6QoyK1k8MXUUnr0D
+	 ewB6ai1kFk0YyVeZfA/JNf6j/Ov/gkdPRyTHB4hllpNYQEA3kXNslGu10EqTYks/K/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798483871;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VIVyUOhrgGWHH1ZFWUurCZ4YdfrIWGulCQr5qDbxwmI=;
-	b=OQ73kgNbqF3kleffE8XWYneg/JG09sIOYdc8pFJHPItP33KaqgPf99FQMwtuQ7nzkoLC
-	 Y+z8PmlEyoLAU1OdsRSF+3BjgeY97nWS98xz3NHpVozkwVf5eiqGQELYywO6maUxu60F5
-	 u0rN2IPmiV/WC1SqrdWqnf8B/8MEKjlv7JoDe6uQMKL5vaYTQPjv9fXg6GiGSalWzePQ3
-	 bJEr9pcqABmlKWqo5QTZ902gwe/TiJzcQNhsIat3Fr5l13LikyhZTu/pmOZoKrjSFrexA
-	 0jlLwrbky3Uu0Kx2EajuL179AhXnHa9Ec5UtdgUhtpGM5sIiJk1PZv2H8tteY+PEdoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=TQyrciNT6ut/BXq1gWBVVxisAhaBsz0kyhZREaWW+GU=;
+	b=K+OVQbP+wwsJnhukWvKM2vJlGz/Bbp6BmANyQyfgahacXtnpy0kMVcj6crSPdSlj8v49
+	 IS32lRSQribgwAILFAX8RjPo010Vmo7GY6VxhsLxMPOOEoS5CoO5+cmUNgJfDWGzoPQ2D
+	 wAkqH+y1gZVeFS6nMGTgm5jR2fbR4Mg+mNNZEeH51dB+DjvyaPz7jxmVbNR7QJ7Rfjc1F
+	 xKZVLQCovKsyLcowrNWwWaOrk7BE6Z01ROhfDwPC9diKXX72wFfeAZyEfNQDuvKC/apaX
+	 AWRVvpoVy4xVEvOI08R/LBnbGQBPhbj9w1owZigF/oBdp8LNSQL0YFsUKU/cI+b7ehA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPuM3rDM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njfimuV2;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5D7606A31F;
-	Mon, 28 Dec 2026 18:51:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB21606A330
+	for <brcm80211@lists.linux.dev>; Tue, 29 Dec 2026 03:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB21606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPuM3rDM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 113721F000D9;
-	Mon, 28 Dec 2026 18:51:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798483871;
-	bh=VIVyUOhrgGWHH1ZFWUurCZ4YdfrIWGulCQr5qDbxwmI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BPuM3rDMzdJnnlacumE68Ha5qVNA6LhY5n/aUMtqcLb/VB0Z23bzLfzgBBhXf4lOW
-	 pqMGOy2gNU9kqLGVivYwOMHUC1xA3WAI5GsRmp7Z6a3b+fqsTjEX4h/mVknK9ksl5U
-	 MNttK0jL0G+Iq8bphTQT+vNAMUb/1m5ibXxZGuN8wLyAYd1L0G4PaBRpoWQPFj4sM5
-	 QdtsuUbGgMTLLj9pO4vSmzJmzTOtKcmm3d0cRVyjOpTZqahcpj8VT43V9j9DWIhmk6
-	 ERVPpM8LUT8gkbQqXeKSZydSBBWgOg0zjmHHJTcFhxvPdXB2EjjV4j21CvzxpHv9XE
-	 StBrhRQtrsvXg==
-Message-ID: <74d4600c-c0be-45fa-96ab-8b0a1ce4359c@kernel.org>
-Date: Mon, 28 Dec 2026 19:51:08 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njfimuV2
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f554371927so32914005ad.1
+        for <brcm80211@lists.linux.dev>; Mon, 28 Dec 2026 19:56:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798516592; x=1799121392; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TQyrciNT6ut/BXq1gWBVVxisAhaBsz0kyhZREaWW+GU=;
+        b=njfimuV2TpRKMjRhD0VLBp7OG5AJlCI2XYIM2QwCWmFnEsxkfZ55dpPica/EE8DP7Y
+         o64tvFhxLMb79ZfT4amxZRezJA6lT5ZKcNMzrXXOF/ItQoScy4+xs9Kqo/ur5Xi9a9fe
+         HYOkyxphrIsAR4Tb11ox8iuQftcJVHZbdSSW40NncwW/r+BdXLMvzCOX0E9tuKghfW0z
+         jdhoRpQecYfVEhaLUJG2rlJliE9EH4Nvb77Ft0aB0g1FPoKmJMJh6Eq3KCR2TivhfZTS
+         mhJHDOlgVvLliqsIgNMKNycSi0hU4y95l84zMA9mQCK4ELcAT6OaZgGmZiekre5liYwV
+         r94A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798516592; x=1799121392;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TQyrciNT6ut/BXq1gWBVVxisAhaBsz0kyhZREaWW+GU=;
+        b=tzNeAKmk9+sIgt+xweW0xvMg4VMVvCgTZLQWt1ICc3mJ+2xZwN/WAaZ5w4QIqWrkHH
+         AGOM5/tEm1b5CxcHo9+xiltj58p5g8Ngk5hf5H4N7ibmPi+kQZn/+aaju7mqKdfEvR9L
+         aHYhZkr2jRGdAxThwOU7mo8bSWtS4igiCRFb+HUFWlFXS7LO63mEW6sGHyzP/AvAJKUJ
+         W/0J2HSgp0pTyVqq2H2GUFtUsasMml/TCpdDcubOzpX8xVUZPKjbwPUbRiLPh0hVkktX
+         q6IWzTUF9RsXjdwxhMxdK6+Avujz3hpfC7imTDooxZHpMohA0ouYOh50o5qqXUhe/0p7
+         IMsQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6mxcUbrpzp49u8cRsG0M9i1p7kXo5dmr05rU5nJYwGl6o+7rVRIOWV4p1RpP+5eWS+t2vCqQ1tPo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uExn73tJRKiimK8n0zurUChbSsPK4AbCMNRstPwOw2fs9paTCXK
+	7xO4iVUSDfro/vqerkWarl+KlO5QOW7Y8n/V5xUvZK8pNcfucIKK/8tV
+X-Gm-Gg: AZFdTZe+IxkL5SY9GXUiEveROsWCJ+4Y1+XHkKEg1BnTub72MTmfAMcc5tCrJ6I7gWv
+	zPe9GHLQ81LEFDbWIe19cm0C2XSHv7WI9RDxUF1JFnWvFiJSQ/NXCG6GFIxl7AQDnDpMkUV0ZU/
+	6SETPMYtD0F7dWAUXrf3gAtYCfWtkdl+U90gsY+jiaHadbMko2kXwKNeAhcZ+kjGetk0NbNSTQ8
+	JFaL3PQVOKvNOEHuRPCNkycdjkfQiAI/nWt02jR0og1NFvfq+1FrqiqnB5Em54We1IQt/ZZrNaO
+	Mw1eb20hM/om+MzotlMUvblidh2nUGqAczGyH3bK2FXc6ph/KRD8A0lUO2v0Wt2X3nF/pd5RjLr
+	B5uwVvTKkkHliphG/ogZg+Db/lTsm6WGj2Frn6UixxuTU9cLf0l+FXADzg+y9uCwamw1x9DMLur
+	9qbE5tR1CATtlqzBCjmY+lOELOewgOaxmAmm3RY8cOIPr0qVZqQoym6FT7PV180Dvi4rdvFZ+3t
+	hNx54Rdp34cHcxFulfqJu0cF5JeGE6U6/upsFGlNcWoVG0aey1WinSXhKLfoZ7XTMmwVT7y6h7n
+	QmDJZOCY1ekurgBapFGnVY05rBEk1ZUy1welDIjUBw+Tq6VUly9NiC2dwS/NUNmpO5Rqoff2NVo
+	L03ZGlZCz66RyQLvHEDepThJwQ0OI88ckUYC2BpwAoYKQfkHRFA5ZHkkG+kwG9IvyNwcTIpiSai
+	SfhT9KKnYrM1aT1s+T5JRQ
+X-Received: by 2002:a17:90a:e7ce:b0:3b9:5197:dcbe with SMTP id 98e67ed59e1d1-3bbada25d7amr13220841a91.9.1798516591619;
+        Mon, 28 Dec 2026 19:56:31 -0800 (PST)
+Received: from [127.0.1.1] (125-227-154-99.hinet-ip.hinet.net. [125.227.154.99])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce478d45112sm4829396a12.22.2026.12.28.19.56.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 19:56:30 -0800 (PST)
+From: LiangCheng Wang <zaq14760@gmail.com>
+Subject: [PATCH wireless-next 0/4] wifi: brcmfmac: fix P2P and management
+ frame protection on BCM43752
+Date: Tue, 29 Dec 2026 11:56:26 +0800
+Message-Id: <20261229-brcmfmac-p2p-43752-v1-0-3f5260229115@gmail.com>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -51,96 +95,61 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH wireless-next 2/2] wifi: brcmfmac: Add DMI nvram filename
- quirk for Mobile Demand Flex10
-To: Mateus Seiboth <mateusseiboth@gmail.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com
-References: <20261228125333.2845252-1-mateusseiboth@gmail.com>
- <20261228125333.2845252-2-mateusseiboth@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261228125333.2845252-2-mateusseiboth@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGovM2sC/x3MwQqDMAyA4VeRnBewserwVYYHrekWmLUksgniu
+ 6/s+B3+/wRjFTYYqhOUP2KypQJ3qyC8pvRklKUYqKbOEd1x1rDGdQqYKaNv+pawWVrfeVf7fo5
+ Qwqwc5fhPH/AV5TebYeJjh/G6fvZ89SZzAAAA
+X-Change-ID: 20261228-brcmfmac-p2p-43752-3d54641047bf
+To: Arend van Spriel <arend.vanspriel@broadcom.com>, 
+ Angus Ainslie <angus@akkea.ca>, Kalle Valo <kvalo@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Hector Martin <marcan@marcan.st>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
+ brcm80211-dev-list.pdl@broadcom.com, LiangCheng Wang <zaq14760@gmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516589; l=1719;
+ i=zaq14760@gmail.com; h=from:subject:message-id;
+ bh=4lNnZ2wZZbve5towgPkkCOM+2acMUXBt7SBaYnIQpHQ=;
+ b=sVtiyAkqtiIWJ2ZvH6S99X1SLVcxzTOrqZRlIQjSAA0L/iDKXBGnbgZ2MTm6bM5sjii7YAxGg
+ MQWSnIaIcPyDQ3+vv+t/Ysmjms+riNAlaXudD32om1c84LmKAhe4ZVb
+X-Developer-Key: i=zaq14760@gmail.com; a=ed25519;
+ pk=5IaLhzvMqasgGPT47dsa8HEpfb0/Dv2BZC0TzSLj6E0=
 
-Hi,
+P2P does not work on the BCM43752, and connections that require management
+frame protection fail, both as station and as AP.
 
-On 28-Dec-26 13:53, Mateus Seiboth wrote:
-> The first Mobile Demand Flex10 is a rugged Bay Trail tablet with a
-> BCM43241B4 SDIO Wi-Fi chip. It has no nvram in an EFI variable and its
-> DMI strings are all "To be filled by O.E.M." / "Aptio CRB", so
-> brcmfmac finds no nvram file and the firmware load fails with
-> "HT Avail timeout".
-> 
-> The Advantech MICA-071 rugged tablet has the same chip with the same
-> 37.4 MHz crystal, and its nvram is already in linux-firmware. With
-> that nvram, Wi-Fi on the Flex10 is detected and connects. Add a DMI
-> quirk that points the Flex10 at it. The sys_vendor and board_name
-> strings are generic, so also match on the BIOS version and date; the
-> entry is only used for a BCM43241 rev 5, as brcmfmac also checks the
-> chip id and revision.
-> 
-> Closes: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/407
-> Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
+Patches 1 to 3 fix P2P: creating the P2P device, scanning for peers, and a
+firmware trap when joining a group. Patch 4 fixes management frame
+protection, which wpa_supplicant on the test board also enables when it
+starts a P2P group owner.
 
-Thanks, patch looks good to me:
+The BCM43752 is the only chip I could test, so patches 1, 3 and 4 are
+limited to it. Patch 2 applies when the firmware reports version 2 scan
+parameters; versions 3 and 4 are not handled.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Tested on i.MX8MP with an AMPAK AP6275S (SDIO, firmware 18.35.387.23.108)
+at 2.4 GHz, as P2P client, P2P group owner, station and AP. The board
+cannot run a current mainline kernel, so brcmfmac from this series was
+built for NXP's 6.18 vendor kernel, with small compatibility changes.
 
-Regards,
+Signed-off-by: LiangCheng Wang <zaq14760@gmail.com>
+---
+LiangCheng Wang (4):
+      wifi: brcmfmac: create the P2P device without IF_ADD event on BCM43752
+      wifi: brcmfmac: use v2 scan parameters for the P2P scan
+      wifi: brcmfmac: skip ARP/ND offload on secondary BCM43752 interfaces
+      wifi: brcmfmac: use the BIP algorithm id for the IGTK on BCM43752
 
-Hans
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c         |  5 +-
+ .../wireless/broadcom/brcm80211/brcmfmac/core.c    |  4 ++
+ .../net/wireless/broadcom/brcm80211/brcmfmac/p2p.c | 66 +++++++++++++++++++++-
+ .../broadcom/brcm80211/include/brcmu_wifi.h        |  1 +
+ 4 files changed, 72 insertions(+), 4 deletions(-)
+---
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+change-id: 20261228-brcmfmac-p2p-43752-3d54641047bf
 
-
-
-> ---
-> 
-> Notes:
->     Tested by the reporter on the Flex10 (Wi-Fi is detected and works) with
->     a downstream 7.2.15 based kernel that carries this change. On linux-next
->     itself the change was only compile checked.
-> 
->  .../broadcom/brcm80211/brcmfmac/dmi.c         | 19 +++++++++++++++++++
->  1 file changed, 19 insertions(+)
-> 
-> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
-> index 0169dd6fc..a35c08a00 100644
-> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
-> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
-> @@ -46,6 +46,14 @@ static const struct brcmf_dmi_data meegopad_t08_data = {
->  	BRCM_CC_43340_CHIP_ID, 2, "meegopad-t08"
->  };
->  
-> +/* The first Mobile Demand Flex10 has a BCM43241B4 with a 37.4 MHz crystal,
-> + * like the Advantech MICA-071 rugged tablet, whose nvram is already in
-> + * linux-firmware, so use that.
-> + */
-> +static const struct brcmf_dmi_data mobiledemand_flex10_data = {
-> +	BRCM_CC_43241_CHIP_ID, 5, "Advantech-MICA-071"
-> +};
-> +
->  /* The Mobile Demand Flex10A uses the exact same nvram file as the
->   * MINIX NEO Z83-4 mini PC. Since the nvram for the MINIX NEO Z83-4 is
->   * already in linux-firmware we just point to that here.
-> @@ -170,6 +178,17 @@ static const struct dmi_system_id dmi_platform_data[] = {
->  		},
->  		.driver_data = (void *)&meegopad_t08_data,
->  	},
-> +	{
-> +		/* Mobile Demand Flex10 rugged tablet, first (Bay Trail) model */
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "To be filled by O.E.M."),
-> +			DMI_MATCH(DMI_BOARD_NAME, "Aptio CRB"),
-> +			/* Above strings are too generic, also match on BIOS version and date */
-> +			DMI_MATCH(DMI_BIOS_VERSION, "5.6.5"),
-> +			DMI_MATCH(DMI_BIOS_DATE, "03/28/2014"),
-> +		},
-> +		.driver_data = (void *)&mobiledemand_flex10_data,
-> +	},
->  	{
->  		/* Mobile Demand Flex10A rugged tablet */
->  		.matches = {
+Best regards,
+-- 
+LiangCheng Wang <zaq14760@gmail.com>
 
