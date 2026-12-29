@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516598;
-	b=qAf0cUghwB9b0+LLyKjCE3O6gcU7mc/X3pQWM+POioGAoaWu/coFnvSu4kVJXktPHEoD
-	 EGdqzJi7Enmfg+R7PlnjrbOdkW5YZURnpc0a6Nv9q8BX3ucg9NnQJXTJ5ylih5QDtShKa
-	 FfuVaJOeXdFXVJoHSxcQ4CT3IgHlsRRIq8a20FhZQdNuI3BbtCLiP6XxhEEw+V0/aP/x6
-	 XYGB85xmPQ2xStOgUWd00hQGca4fpOEcRDg+EJX99NlbpgeFeVoBx75mTZO1r1TD3mOWP
-	 GvvzrhDDEfW6ZsGDPuw68Z3C7exGes5XRy4HxpMp/3kzLhp/D1Ppur4zmgl8Pl5XTcw==
+	t=1798516601;
+	b=yCkjh1vRgsFUXS+YVUzYDrefYiRWJhC3jCoCnqZY5kFf1kkAXFSvNSwg35LFp4OOG+HW
+	 9WBGgp6pOCy+q7uvsYZREHxisv7IlwQ50iFOfUN8wsCn4OqgLvJKsSsnzUbMSNx0CvAPU
+	 fYW5vjcrpjvqXKw2h36ZokVdmMB64pNQoheOEOTOlr76oky1rfa3HLC2Ka/Eb2kwMpqEV
+	 nfiIgvGu9dQqtlbN7y1qtvhVeTeULN29QXAODxJIS3814xRmNm/mNI8oKP8tl0A4pO2VN
+	 Nmduf6bvce64kB0BlxFH0SxG2dirbfMGwF3qkqfS037Z66ag7IH9hSNgxkNEaV0nthQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=3MTsGebhWJjK77lN3+yrsl/HMzgKnVYEbVYm/XmEJuo=;
-	b=cghQiCTH79gbeRcA9LrAWtaYtftsOY8JRJopYYwxNbHxnsRyG6lFFwiI9I8DFRMNU12y
-	 pZPtYXHtLipLWL0jWo3hn/CtiO+Y7UDgS598q4CYnQzdTWSTo9Qtu428AZJPLusGSDx1G
-	 Dlk0qFEWYXvdV7rkhX6Xo75Ys1dtC30VH5EigN77lG7taN63GXDQHyOVE/PcBWDBKBhbh
-	 U+dXJFI3kRAWcH/3JGE35knsTeleLs3G/ziigEkqtLUgkyOiB3ceaMpS/LKCBW7WLjPCN
-	 QVkw9WQRXCIjabeOn4aPQwymD2MWCz4ayVDSgApvH0P0eON3RsbJHlvgN1oA/ErsqiA==
+	bh=4NS0Q7g+nq33ERbplKUDLQMgR59U2n3JTJEff+QbO40=;
+	b=N5jNhqMsvtlm2SH+CpspIAUaVUZ0GeLcRxiWmQoE/1MtLzs7bfnLdnQnTfxreX6YhTUu
+	 qES3zVVCNBlmBAXVM86VDTiNzE87eaW5/punA3je6txBty4ACY83esDy6RrH6adLjgjKD
+	 uVhgsc4ICfjexn9VWQS0LSbzOxMoA+d0x5S0uS0QDJu42HxktCX3KK0cXpwFZy6XW1BPn
+	 6Gsl0G7NYuyRojxWujDqERyrWgdGJOAZW7I3ENmUsN4RMqYjnazSaf6Hc1ZTKs/jnX7A3
+	 M80HH8FhkdwoLo9lvLUry6G7+OBE6p9Y7HSSbYPYd2etlwrRvNgeVJ83osyFwmkZqVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fA3o80em;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eo7DcAK5;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727E1606A31F
-	for <brcm80211@lists.linux.dev>; Tue, 29 Dec 2026 03:56:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 727E1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC93606A685
+	for <brcm80211@lists.linux.dev>; Tue, 29 Dec 2026 03:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC93606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fA3o80em
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce3cb325425so2299714a12.1
-        for <brcm80211@lists.linux.dev>; Mon, 28 Dec 2026 19:56:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eo7DcAK5
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so2267670a12.0
+        for <brcm80211@lists.linux.dev>; Mon, 28 Dec 2026 19:56:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798516598; x=1799121398; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798516600; x=1799121400; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3MTsGebhWJjK77lN3+yrsl/HMzgKnVYEbVYm/XmEJuo=;
-        b=fA3o80em1n1T9X+l0HWQxGmLoBf8C23eR/OVzFkhc/sVbFzRrhYE1qRdN5G2WtsCo6
-         SXZMo9z7jcd5xHeKPxSf3/wmisdyKq785QB3MF/+MSB7jnddi84MghgMtoupFod8v/1J
-         djGhIKr4tMlh0T9bHVij88MHBoBeRv7GQl20gI11tijLe7PQQ+YX4JIoHqUiv/6Tr8Fy
-         L++PgMa0jgv/iTMWiZrhODL/Wvx9aHozKYfsrwANrnKlUS7vseI/bTRFx6gNB6TkS19e
-         xP0OmY0uYBupL2mQHiP6ya4a7j1lcrunA34RpSldSDrg04VC/MOkxWwsLJ8LssxcgRT5
-         7Q7A==
+        bh=4NS0Q7g+nq33ERbplKUDLQMgR59U2n3JTJEff+QbO40=;
+        b=eo7DcAK5bV1tid5lAe41Yv1RdRDVdQPRUggPhOInKDbdckuFMuS7LdzI7BFHaKBBg7
+         Thr4iBXqoVGxFTQ3OAUHOal5GVeViwaqGtJx+Lc+v7Ylzzoak23UbxPM5HJ9ohXRRnU1
+         Uu85wj+aEsHlaZCqQK0Y2xoDbnHyiKZWugDfDHU25Cayap1XjHBUGRSuGALevCiv+qDO
+         JIOhRi/4/j2/K8yuebU/ujAAYn02VWUlh4NVNTKtP0wcKGbrhMj49iU4owR2HlEVe1HQ
+         N/ZS1re2hTrOxV0iqSxz3Nd8qh/vflvNNw8WWh64B83NAOFU9QDVTRUGPln2o3PBehly
+         QZfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516598; x=1799121398;
+        d=1e100.net; s=20260707; t=1798516600; x=1799121400;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3MTsGebhWJjK77lN3+yrsl/HMzgKnVYEbVYm/XmEJuo=;
-        b=rg25Lp3xTQ4wAJ6or0PNkE50m47M3yfkn2kW8zjzE31oCXHiDyu2lcceT3LOZSqAAI
-         +2P79hfA2oBIkSCv7xBACIGipFGrClboLckfE1m24B6amyxhNCZhJdhJFdxGWwxDYi1H
-         /OO+/U/oJgQlyZcg2c4w7qJfshOCwPkEYLGLJU9uc5k33CVKEXhHDNhVXQwt76arOzH8
-         Fe7yYRK3wJr7A+Xn0s1zjJl0fsYcaSGmW4hYBjdc1Plwb39YonIiySmzD0gk8wtaYN9W
-         kzwjpDV1hboXw6FF2bYUt7Uq67RrhK08rwcXQxPqJRc4lQBMERPAaJw8SJ67eqwhXNW3
-         6LWA==
-X-Forwarded-Encrypted: i=1; AL+hErHj9HA31jAMdEIxGeCOyFIme/XPKlcDtNsgOceWu8CODh8aL7Fj8aDMKHCRnO/DxebOnKbfHkf8qVI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHze2k7SqN+mK0Rjh6MwJgIH8739k5H5u6k46qaWf0AB7toALrB
-	Kt840ebat5auYrKHgk6M+Qa/X4oYlD3VBkHyeDBRii++zMdYR9d1iUIE
-X-Gm-Gg: AZFdTZdOmH2ngVxkbFtelAfVfgdV/hHA3R2Ic4hGj7Q98GfMp5N7sRRWXwM6MuMx4Gu
-	TbQmY7i0zyrcWN2J/jltuKLla9weSFycQlcffuBVpOMqS7s0VfLzHif8qVleTaXOdKu5Nv38ikE
-	DpxAUoJ/Y7y27aZ99QUh92cm9v5YZzSV4PeQSvF9MT1GmLdj846KrU9aq8VGoQk1JnsLU2MYBLu
-	CFdDHpMuUZz8LKVtxdAJYDhJ1+0IqLuJO9yrM9LltSTkVzdAhoj2KPmOFxGMNNgy0wrl5q2YAD9
-	8Pgv5A4vYXevsR4NBvzU0ASmmThbujpx36wskV2ACybFB/DFyfHSzmdYAdHEJUjspZVYxKy1KTb
-	s1MAqGoe8nb8MNB3EWoC7uVx7WvNZ55rm+VFe1Lxs21RTCPrI3Oru9lvlb8zWh2qUbdG8gtqWKs
-	IP8au56bxqgwvYySr71blhs78POYC7KBclffFYMu5y/2Er0l0rttdXvtPZKaBx1RSEO/oQl4SYL
-	wZW/NFp24XitMnIosZGH6lqvFJ60ZBSE+vMu+qn1GD2pb148m9vr/g8HI/xACrm5viqEA6uQ7ZF
-	V410ntnwuf0syUj17UPtMy30oeeL7F2gf5FWVeBqA+uOiqvjNhuX1dPlQjwASqWKSSDqzw/nXtD
-	oVnAUmCFZS+ltiRJq8umMYf6AY0ii7NyjsZZ/26nUmiIN0VM6O1+dy3IcfKveltX525EcUf085Z
-	VXh0dp+daWq78WH7kIDA0K
-X-Received: by 2002:a05:6a20:3d26:b0:3fa:c74c:756d with SMTP id adf61e73a8af0-430dece5c12mr19418652637.73.1798516597825;
-        Mon, 28 Dec 2026 19:56:37 -0800 (PST)
+        bh=4NS0Q7g+nq33ERbplKUDLQMgR59U2n3JTJEff+QbO40=;
+        b=tJttVlK+7A+PNB6VC6rfbc4pRL9T/j7nxpX+h/r+Um8Zk8nprSWpjUKTwTEt4q5aa+
+         lgXbAolt6YEnbH1ldqxu+ZS78lOr+UOYy162c5zhHNg+1xRnHu2dvH/ryjxqqEX31+nY
+         UDVX33RQ1kyUryFvr+OVm6jq6op3YJqCyIjvVSY8eZUTXtv5xArgU5h3Lmo/c/mhdbbG
+         vltA/KNiSN5QgYGuR62D8FGKwNI9/9IpMId2RKOKkyn9aeH/GEUGMe9JjZXUddLQ4QL5
+         gObEeeEyPyfgccPb263/MnzXubcbJhbnTjZP46vd9432q0KJFTxMW9XfoszQyhVuD+qO
+         e1zg==
+X-Forwarded-Encrypted: i=1; AL+hErGlIQBjKjnISIx8nwqiETlyDiXCc+laclYK7foSXlDvsgKm+8dS+uKmdf3C/vbm2csU52YI+O+El/E=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFJ38QgOgJfooJm96Qs6wxB6UZLMUd3aLLwfcoj8HnuzYkY12HI
+	7vpwEC0sHsrjPKejTNZ27zcXf5CsnBmea/G1lVXvztgECyuFdr5CePy2
+X-Gm-Gg: AZFdTZcrqWeEkXhwBbM70XkAXbHteCxxE3GmzsvaEq1A4SISVn/8LIA9B3LOaNhIyo3
+	/xc/1JybCqc6AU/JPfF+AMCpdU39CL7DKStPVXM5R4w2sUkEnO/m4YiPiPZ+FQE9Mr3fYfMbP3u
+	EEQ4/qfmeZ4hcKxHZXhXQUfRUb8nlPRNgcvHSvQtc75BrvPa0B0ZBhQumimc65377me63WEGQmJ
+	KAqUTv98bfhMmLdSQ+Cxhu2W3oyqW3vAw4Ltk5yq37/7zt8VK1ntenj/yNnuMfRXumyjNwsmm+h
+	0txJYQNsJJhhybpEX9wSdSIdvByvFT0hnNVNsaIh4Z8J3T7PoFl6zNOJOiLOcQIVoq89z4kbEMX
+	O22sli9Oom18qNOoYShgLv+gDTtEBcJemPzO91DSOGV6C+zTgknamVqPr7vOrizHEv3vkDZyyb3
+	Xp1Jq6yGlxAky8UaFBiq7VJ1F5+4crLkBDykmamA2RJGjPXhkprE+b4dt0aNP1F/7xWYXUkkCwq
+	sEyM3m90OVqeKrlWy0AyVKoxgn8BwFgqfo3gPy7YaO+dmp+kSKQCODojRen+ZRFy9Qb8BXCVgtY
+	rr8NMHVhWo8985OGsrP+BiUXRBIv1CUyvA7cCWWSmAcmjNHTUftDXPFpyYukkMQ9rHA+0XhQZl8
+	+OtoYypJrZsX3dEXBrZUFpld0y7MAZ0xNc9n+XelkK5PjNcJ55PJ1yNIcJLjeONDqqyek3yh4oN
+	HB2lEFs2+p03CUY/ToyGix
+X-Received: by 2002:a05:6a20:7491:b0:3e2:3392:53f1 with SMTP id adf61e73a8af0-430dade047dmr20664327637.5.1798516599788;
+        Mon, 28 Dec 2026 19:56:39 -0800 (PST)
 Received: from [127.0.1.1] (125-227-154-99.hinet-ip.hinet.net. [125.227.154.99])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce478d45112sm4829396a12.22.2026.12.28.19.56.35
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce478d45112sm4829396a12.22.2026.12.28.19.56.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:56:37 -0800 (PST)
+        Mon, 28 Dec 2026 19:56:39 -0800 (PST)
 From: LiangCheng Wang <zaq14760@gmail.com>
-Date: Tue, 29 Dec 2026 11:56:29 +0800
-Subject: [PATCH wireless-next 3/4] wifi: brcmfmac: skip ARP/ND offload on
- secondary BCM43752 interfaces
+Date: Tue, 29 Dec 2026 11:56:30 +0800
+Subject: [PATCH wireless-next 4/4] wifi: brcmfmac: use the BIP algorithm id
+ for the IGTK on BCM43752
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-brcmfmac-p2p-43752-v1-3-3f5260229115@gmail.com>
+Message-Id: <20261229-brcmfmac-p2p-43752-v1-4-3f5260229115@gmail.com>
 References: <20261229-brcmfmac-p2p-43752-v1-0-3f5260229115@gmail.com>
 In-Reply-To: <20261229-brcmfmac-p2p-43752-v1-0-3f5260229115@gmail.com>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>, 
@@ -106,41 +106,60 @@ To: Arend van Spriel <arend.vanspriel@broadcom.com>,
 Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
  brcm80211-dev-list.pdl@broadcom.com, LiangCheng Wang <zaq14760@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516589; l=1217;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516589; l=2213;
  i=zaq14760@gmail.com; h=from:subject:message-id;
- bh=r7CBZPR+IY7b4whTYNoL4//cTHETXhecEIeVjCyaa6U=;
- b=E6U+cS/6+eZ6vBs4hOiZk5H/3AmXLAsB9FHPxyzTq5RAhMjrsRQBQrKsWoBW/fJ81RniOI2ef
- zRz+VT3lzyBBbqK29TLbuI5/F7+Yw7jZ7FtNNcMfXT2by6skRA8/XxW
+ bh=+E9jhojYgwNRH3vZZyLrY4Cdt0nTHhDTtMSCO4Pycj4=;
+ b=cLvZGXGm+2zo5cODk1zwr2W3z211uck0vkVusuHu7DPtX3764k9Np27iizgjbuyXJ4hu2jK2E
+ u2zZCmcMqL1Bq3TCN5XRh/ml+EwsjCPbqbj9N0Qz1CFkAGbn7p6wq/z
 X-Developer-Key: i=zaq14760@gmail.com; a=ed25519;
  pk=5IaLhzvMqasgGPT47dsa8HEpfb0/Dv2BZC0TzSLj6E0=
 
-The BCM43752 firmware traps when the "ndoe" iovar is set on a P2P client
-interface, which takes down WLAN when joining a P2P group.
+The BCM43752 firmware rejects an IGTK installed as CRYPTO_ALGO_AES_CCM:
 
-On this chip, configure the offload on the primary interface only, like
-the vendor driver (bcmdhd) does.
+  send_key_to_dongle: wsec_key error (-52)
+
+As a result, connections that require management frame protection fail,
+both as station and as AP. Starting a P2P group owner fails as well when
+wpa_supplicant enables management frame protection for the group.
+
+On this chip, use the BIP algorithm id, like newer versions of the vendor
+driver (bcmdhd) do.
 
 Fixes: d2587c57ffd8 ("brcmfmac: add 43752 SDIO ids and initialization")
 Signed-off-by: LiangCheng Wang <zaq14760@gmail.com>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c  | 5 ++++-
+ drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h | 1 +
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index d1810dcf4a74367cc7822b36ee28d44fd1767e4a..da5189d13f164f055e86494f3a9350b44d9f992e 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -115,6 +115,10 @@ void brcmf_configure_arp_nd_offload(struct brcmf_if *ifp, bool enable)
- 	s32 err;
- 	u32 mode;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 28a94d94b6ca2410cd92183866c94fd4dd89f836..b633bfb3bdc3184e3dad2182f3126b675f9504c9 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -2872,7 +2872,10 @@ brcmf_cfg80211_add_key(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 		brcmf_dbg(CONN, "WLAN_CIPHER_SUITE_TKIP\n");
+ 		break;
+ 	case WLAN_CIPHER_SUITE_AES_CMAC:
+-		key->algo = CRYPTO_ALGO_AES_CCM;
++		if (drvr->bus_if->chip == BRCM_CC_43752_CHIP_ID)
++			key->algo = CRYPTO_ALGO_BIP;
++		else
++			key->algo = CRYPTO_ALGO_AES_CCM;
+ 		val = AES_ENABLED;
+ 		brcmf_dbg(CONN, "WLAN_CIPHER_SUITE_AES_CMAC\n");
+ 		break;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
+index c465208c4331824a57fc6e69df340b46d66e603e..a00a37d11acdafb4ea62394cdfc89661037e3379 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
++++ b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
+@@ -200,6 +200,7 @@ static inline bool ac_bitmap_tst(u8 bitmap, int prec)
+ #define CRYPTO_ALGO_AES_RESERVED1	5
+ #define CRYPTO_ALGO_AES_RESERVED2	6
+ #define CRYPTO_ALGO_NALG		7
++#define CRYPTO_ALGO_BIP			13
  
-+	if (ifp->bsscfgidx &&
-+	    ifp->drvr->bus_if->chip == BRCM_CC_43752_CHIP_ID)
-+		return;
-+
- 	if (enable && brcmf_is_apmode_operating(ifp->drvr->wiphy)) {
- 		brcmf_dbg(TRACE, "Skip ARP/ND offload enable when soft AP is running\n");
- 		return;
+ /* wireless security bitvec */
+ 
 
 -- 
 2.34.1
