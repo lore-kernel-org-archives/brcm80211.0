@@ -1,69 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573338;
-	b=5k+1GJMeI6Ok4Wk3XZQzuMDWTDGwMvEdqMncsrGUMNTl1YJmlMsF87G54GCND4nyNAXt
-	 vkCBUml5bq/uhFN7yRk44+MxIZzOXK3TkVmr0fj1IGX21Z71STtuXNmxiytceYjVKItad
-	 nkklUuIHLbVaRMm3scpT9HvNXQXaCmgM1+JfDDiY8c3FScF3KK/so/7Z3Hc8cKH8K0MzE
-	 7XRYoxiOdqZudv6v2EyqxC+cyWsaRpaVwRsrFRJfPEtVM4QKG6e9eV/bQY9BD1/zsw1yb
-	 7oFWfMga8CLlJGfLjih+8W2OITXc1E2s0y3H0gxlsQIPvllfMHhJ+AO0sVfNLli+k8Q==
+	t=1798681181;
+	b=q4Iqyp1WqeIciyVFSKemqqbAMTMLyR+jCI8OVI20zInmKSY+3Nvt7ocVaJg7MpDGCZI8
+	 7z/P2d9ZCGV4CHpuhOsIKet1cHLUcC3D8NSIaS5AkF6vIrFk1uaAdTiiTyeJceLDOluk6
+	 cr9UFrvMQ6vSeNj+VBTwCwwpQ8DvNDeOy17W5yGqPOIyvqxOyFQyhRH/aP7eRGlfImQZr
+	 xx3AMeN11mDo1JXMvlGXufK23pWqwLBiGfVQs5Uy0JOoe/UJ82sE2OHdZ6WKvEW0KTp3G
+	 I01BaXLzpBoe1mh43lWhofm0OwR6xUCwzwxrFZqk6wxsgkYBLUU/QpG9UY2X7k6jgkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573338;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681181;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=y+I5d10HcRRBCDv5vyjcW91q7oNMaPGwSe+4o3fc0Lo=;
-	b=gwtXprV12cPMketGdNVJhrg03jbZ/NFS28ZXMKSL8WVJSvHbjXtIalBEEnoFv5oAhaDy
-	 ezrMkMOuMLPkABO/SLXrKgL6Gx4QD/6LlFNrfbwMeoaXgd6N2c8TsnHiJtNuruQYyi1ZY
-	 lEIjUcoxaDnKC0+53sMZwSMKAthRfDwAYd26z8N1+8kvAhPs94jxQZoYCEJlNuhtexTbC
-	 9Ja92W0Npz2CW6ZmY3ZuBBi40E/fg37s2s26RfPP/ad8q4HgFzpgvf9AbYPZ3UnZWdtFQ
-	 BJD4dbJq3JB2jZ0xiAoP6HuUAOaJAWFaAps+6Of1ABfsjf7URycWjRi2Uojpu4TOa0Q==
+	bh=GNIMeKsQlnxURgDScPREhqYx5+J3zlNEGRHo0N8r6mY=;
+	b=WAQsEJ7Y3LS4Soj+E8CV42VQsVLA1sBNxvforLNoOpYx10g3e00AEtn9L/LBe0bAGYX1
+	 jOuQSJCXy5SuTzyjT3ZAtJASIhembiYUFEooJcGPatZaKo+gFVr78zt/PYsfoSEMI+zQG
+	 qvylLqhV6H+05F2Znet3AmnJqEpWuglni5t6aDsmSHPyRZHiXlRS3yqoqaxhFJ8mPlgnO
+	 z+qEKNW1oLRwHK9KvdSjdqfNXQdFeSaU151Sg2NXMIXziKYaH3fiAceZ7hI/xY9V3dIRQ
+	 nLX74Q6Cnfb5IQb7PLH/nDDP2Wzuz1Ke+xXkIoII4yCpUwVM8trN2o9QbiAYApHWf5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uKPm4Q7V;
-	arc=none smtp.remote-ip=95.215.58.116
-Received: from out-116.mta1.migadu.com (out-116.mta1.migadu.com [95.215.58.116])
+	dmarc=fail header.from=vbfox.net;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B181606A335
-	for <brcm80211@lists.linux.dev>; Tue, 29 Dec 2026 19:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B181606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uKPm4Q7V
-X-Envelope-To: brcm80211@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=QV15fiIqYYaLQQUw2aor297ivwaiKLtpvxPGWSC+Yhg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798573335; v=1; x=1799178135;
- b=uKPm4Q7V8IqLYuYXx8RaYRnxRKNnj0wN0paFQGCDnerr3mtJhXmag/OzJWZI21j6LJdcYnqY
- kwU/rmXpOI1rghs+rwQjvO352g44MGLcrjMdecgzVbpo41J7ofZqZ8zL/JxZIwVoUwVsyB50gJ8
- UCyayJZq6U/6/DfG2slEF0Ww=
-X-Envelope-To: brcm80211@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id ff1ff4625c94d86d;
-	Tue, 29 Dec 2026 19:42:15 +0000
-X-Mizu-Trace-ID: ff1ff4625c94d86d
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 29 Dec 2026 20:42:12 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Kordian Chmielewski <kudzo51@gmail.com>
-CC: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- trijalsaha2012@gmail.com, marcus@means.no, Hector Martin <marcan@marcan.st>,
- Michael Reeves <michael.reeves077@gmail.com>,
- Jason Huang <jason.huang2@infineon.com>,
- Carella Chen <carella.chen@infineon.com>,
- Darren Li <hsin-hung.li@cypress.com>,
- Girish Rudrappa <girishbukkasagara.rudrappa@infineon.com>,
- Daniel Berlin <dberlin@dberlin.org>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_wireless-next_1/6=5D_wifi=3A_brcmfmac=3A_cle?=
- =?US-ASCII?Q?ar_the_pointers_of_the_wiphy_when_it_is_cleaned_up?=
-In-Reply-To: <20261229192146.853299-1-kudzo51@gmail.com>
-References: <20261225051449.432140-2-luka.gejak@linux.dev> <20261229192146.853299-1-kudzo51@gmail.com>
-Message-ID: <A121BCCD-FA63-4F86-A632-8ACC8690B34D@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B53606A683
+	for <brcm80211@lists.linux.dev>; Thu, 31 Dec 2026 01:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B53606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=vbfox.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f151f8c807so4587394f8f.3
+        for <brcm80211@lists.linux.dev>; Wed, 30 Dec 2026 17:39:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798681180; x=1799285980;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GNIMeKsQlnxURgDScPREhqYx5+J3zlNEGRHo0N8r6mY=;
+        b=Q8MW6yLtF7OOPmzQA8gFPlfPPdF+OXSWg/rOzG8BvFhJQ/whhczUiE04GBB8Xmr8QY
+         EfiAxNjBwwPBV7wLyCJMQ/wRGKod5BsoxbiqMevkJTx6uW7bx3P6T9r7503ZwiPBD1rh
+         Mvoa/HtqOb49YL1vFQ1u4xt3JOuw/iHkxOeejtibSPNzLGaW4LGwpp7ZHPoAmx2NK9DX
+         /m6ZvYHhr8EFBxTmdLYr2sLgkU0rdN4kmmWqFtTdmqe4PTpnjLP2SXTa4u7pZYElBj1Z
+         FvjsthbKDciO5ScbZVx/6wgaWUfMp7ikEb381APi/Z+mZIjMAH2B4bMaPsYXPnX9qwqM
+         oTsQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbpHD7J97eyt9xPNhrDLR0l2Nd5yWySBvorl/10ezoj29Gq+Fur3HKkiRgs8bHPdJEw37g/MlIZCA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFxda1GCWLWEJKA6KaXsXarPOARyeq+tjXlEBYfrYNkL2oxDxPJ
+	UfB10iuy59FiYfnwweNJcOTdD4ilOSCNYNbLqN03pE54gfKfQ+tinTqY
+X-Gm-Gg: AZFdTZeWy15oDkXgtKzqQXwuwCRFpTHXzvlzj19NT1VNI3OIGfr2O4jdmMC3SHhLthf
+	yany9or3/YpjmqGr8KTW1bob5t7CdgnWqQVknLh9FTDnMvMsVTWucqxGuoovHay5/XXbmeFDrWE
+	j3H5uQMxohFHqKq5PxiiT7p+Rb2xCdD6t9E0GRxe8KQqAxIfcsj11uubdy3QptTka/SVGcAgWKO
+	+zKg9ysauAsUH7xe1HERkMO8H8giimlq57gY3UBw02aHh0Fu/6n8o0parBlZKFk3Tb0FV0aDUbI
+	2I/svPudOGpP0GSrTsTxlCtfPUu3TNXIQZdP0ox3lG4FyuZpIdIIjfqOxwECIM4IAKsxaJEBPJf
+	GfJjgnuAJw4d8zJl9KmVl4idcwbBiSq+PVrjywM1GaS9tYSfD4UvfXNYViJO7NeAaWZLLx2sgHF
+	0uQKpKJ/V90/QkaHeEOTKPdYOs1XpBlAVKZgtMInxY85MDvDHOxevk4/vNVwwQOaOJq0xajYzxz
+	0xsZcemwlCRJzWcZJWJbLu9sxZ7/gXhFxxCdYO43u/jOj9qhaHb/mEcnkc+6wR7IoHAhNV0bRBk
+	/NXYLT/tlOOgEHpNoZjzrHMYlWPeWQDejNkY09DmmsSLICEy1aQ4Wj0lHkn6Jbf5BJmt5B0x/MZ
+	Tl+OXcb8=
+X-Received: by 2002:a05:6000:2002:b0:4f1:51f8:c476 with SMTP id ffacd0b85a97d-4f151f8c69dmr32573806f8f.29.1798681179515;
+        Wed, 30 Dec 2026 17:39:39 -0800 (PST)
+Received: from localhost (2a01cb040579f9f1000000000000060f.ipv6.abo.wanadoo.fr. [2a01:cb04:579:f9f1::60f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm51500944f8f.45.2026.12.30.17.39.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 17:39:38 -0800 (PST)
+From: Julien Roncaglia <fox@vbfox.net>
+To: richardlanedev@gmail.com
+Cc: arend.vanspriel@broadcom.com,
+	brcm80211-dev-list.pdl@broadcom.com,
+	brcm80211@lists.linux.dev,
+	carella.chen@infineon.com,
+	dberlin@dberlin.org,
+	girishbukkasagara.rudrappa@infineon.com,
+	hsin-hung.li@cypress.com,
+	hzamani.cs91@gmail.com,
+	jason.huang2@infineon.com,
+	johannes@sipsolutions.net,
+	kvalo@kernel.org,
+	linux-wireless@vger.kernel.org,
+	marcan@marcan.st,
+	michael.reeves077@gmail.com
+Subject: Re: [PATCH wireless-next] wifi: brcmfmac: probe VHT80-capable regrev on, BCM43602 ISO3166 fallback
+Date: Thu, 31 Dec 2026 02:39:20 +0100
+Message-ID: <20261231013920.126585-1-fox@vbfox.net>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <e303b3b7-8f2a-4059-9ca4-e7e3095ed241@gmail.com>
+References: <e303b3b7-8f2a-4059-9ca4-e7e3095ed241@gmail.com>
 X-Mailing-List: brcm80211@lists.linux.dev
 List-Id: <brcm80211.lists.linux.dev>
 List-Post: <mailto:brcm80211@lists.linux.dev>
@@ -73,43 +95,43 @@ List-Unsubscribe: <mailto:brcm80211+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:brcm80211+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi Kordian,
+Hi Richard,
 
-On December 29, 2026 8:21:46 PM GMT+01:00, Kordian Chmielewski
-<kudzo51@gmail.com> wrote:
->> A reset of the firmware detaches the driver and attaches it again with
->> the same wiphy. The bands are freed in between, but the wiphy still
->> points to them.
->
->I ran into the same bug on a BCM43684 last week. My fix would have
->been nearly the same, so I tested yours instead.
->
->Without the patch, the first reset through debugfs ends in a panic:
->
->  WARNING: CPU: 2 PID: 378 at net/wireless/core.c:972 wiphy_register+0x510/0x8bc
->  ieee80211 phy0: brcmf_cfg80211_attach: Could not register wiphy device (-22)
->  Internal error: Oops: 0000000096000005 [#1]  SMP
->  pc : kfree+0x38/0x23c
->  lr : brcmf_free_wiphy+0x90/0xc8 [brcmfmac]
->
->With it, six resets in a row worked, three on each of the two radios,
->without a warning.
->
+I have the same chip in a MacBookPro11,5 (106b:0152) and also wanted to
+be able to use 80 MHz channels, but needed to find which country
+revision to use.
+So I had Claude (Opus 5.6) write scripts that list the channels and
+maximum power used by macOS, and the same for each country revision
+in Linux :
 
-Glad it was helpful.
+https://github.com/vbfox/brcmfmac-country-tables
 
->This was on a TP-Link Archer AX6000 v1 (arm64) with no network running.
->The driver was the one from wireless-next with my RFC patches for the
->BCM43684, built for the 6.18.67 kernel of OpenWrt.
->
->Tested-by: Kordian Chmielewski <kudzo51@gmail.com>
->
+I ran them on my Mac and the results are in the repository.
 
-Thanks for the Tested-by. I will carry it in v2 (if there is one).
+For me (in France) it finds that macOS is using FR/204 and that FR/261
+on Linux has the same channels and maximum power, so it's a match.
+Revision 2 also has 80 MHz, but it isn't the same as macOS.
 
-Best regards,
-Luka Gejak
+Could you run them on your iMac? It is a different board, so the result
+may be different.
+
+In macOS recovery, from a USB stick (nothing is installed):
+
+  perl ask-macos.pl GB DE > macos.tsv
+
+In Linux:
+
+  sudo ./ask-linux.py --versions all GB DE > linux.tsv
+  ./compare.py macos.tsv linux.tsv
+
+The README has the details. The two .tsv files are all that is needed,
+and you can send them by mail or send a PR on the repo.
+
+I have a patch I'm testing with the values extracted for my MacBook
+and I hope that this method will make it easier to upstream, as the
+channels and maximum power are the ones macOS uses.
+
+Thanks,
+Julien
